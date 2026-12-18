@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>C 盘瘦身第二轮报告</title>
+<style>
+body{margin:0;background:#f4f6fa;color:#1c2330;font-family:'Microsoft YaHei','PingFang SC',sans-serif;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:25px;margin:0 0 6px}.sub{color:#6b7588;font-size:13px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:16px 18px}
+.kpi .k{font-size:12px;color:#6b7588}.kpi .v{font-size:24px;font-weight:700;margin:2px 0}.kpi .d{font-size:12px;color:#6b7588}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.card h2{font-size:17px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:#6b7588;font-weight:600;border-bottom:1px solid #e3e7ef;padding:8px;font-size:12px}
+td{padding:7px 8px;border-bottom:1px solid #f0f2f6}td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:#fff7e8;border-left:3px solid #ea8a1e;padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;color:#5a4a2a;margin-top:14px}
+.note.blue{background:#eef3ff;border-color:#2f6fed;color:#25365a}
+ol li{margin:6px 0;font-size:13px}
+code{background:#f1f4f9;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace}
+footer{color:#6b7588;font-size:12px;text-align:center;margin-top:24px}
+</style></head><body><div class="wrap">
+<h1>C 盘瘦身 · 第二轮执行报告（清单 1~14 项 + DISM 清理）</h1>
+<div class="sub">执行前快照：2026-12-16 12:08:42 · 执行后快照：2026-12-16 12:14:42</div>
+<div class="kpis">
+<div class="kpi"><div class="k">C 盘可用</div><div class="v" style="color:#16a34a">63.14 → 59.88 GB</div><div class="d">净变化 -3.26 GB（删除的文件进了回收站，尚未释放）</div></div>
+<div class="kpi"><div class="k">使用率</div><div class="v">68.4% → 70.1%</div><div class="d">已用 136.9 → 140.1 GB</div></div>
+<div class="kpi"><div class="k">清理项减少合计</div><div class="v">5.76 GB</div><div class="d">WinSxS：7.52 → 7.52 GB（未变，需管理员权限）</div></div>
+</div>
+<div class="card"><h2>逐项结果</h2><table><thead><tr><th>清理项</th><th class="num">执行前</th><th class="num">执行后</th><th class="num">减少</th><th>状态</th></tr></thead><tbody>
+<tr><td>豆包 旧安装包缓存 update_download</td><td class='num'>0.80 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.80 GB</td><td>已清空</td></tr>
+<tr><td>豆包 内置浏览器缓存 gecko_cache</td><td class='num'>0.28 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.28 GB</td><td>已清空</td></tr>
+<tr><td>豆包 Default\Cache</td><td class='num'>0.11 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.11 GB</td><td>已清空</td></tr>
+<tr><td>豆包 Default\Code Cache</td><td class='num'>0.00 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.00 GB</td><td>已清空</td></tr>
+<tr><td>通义千问 remote_resource_cache</td><td class='num'>1.01 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+1.01 GB</td><td>已清空</td></tr>
+<tr><td>通义千问 Default\Cache</td><td class='num'>0.35 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.35 GB</td><td>已清空</td></tr>
+<tr><td>旧版微信 XPlugin（部分被占用）</td><td class='num'>0.95 GB</td><td class='num'>0.38 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.58 GB</td><td>部分残留</td></tr>
+<tr><td>CCVoiceHub 浏览器缓存</td><td class='num'>0.53 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.53 GB</td><td>部分残留</td></tr>
+<tr><td>CrashDumps 崩溃转储</td><td class='num'>0.35 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.35 GB</td><td>已清空</td></tr>
+<tr><td>pip 下载缓存</td><td class='num'>0.59 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.59 GB</td><td>已清空</td></tr>
+<tr><td>QClaw Download</td><td class='num'>0.37 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.37 GB</td><td>已清空</td></tr>
+<tr><td>QQ 内置浏览器缓存</td><td class='num'>0.40 GB</td><td class='num'>0.02 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.38 GB</td><td>部分残留</td></tr>
+<tr><td>Edge 缓存</td><td class='num'>0.12 GB</td><td class='num'>0.03 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.09 GB</td><td>部分残留</td></tr>
+<tr><td>Windows WebCache</td><td class='num'>0.05 GB</td><td class='num'>0.05 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.00 GB</td><td>部分残留</td></tr>
+<tr><td>腾讯电脑管家缓存</td><td class='num'>0.31 GB</td><td class='num'>0.00 GB</td><td class='num' style='color:#16a34a;font-weight:700'>+0.31 GB</td><td>已清空</td></tr>
+</tbody></table></div>
+<div class="card"><h2>需要你处理的两件事</h2>
+<ol>
+<li><b>清空回收站</b>：刚才删除的文件现在都在回收站（当前约 5.17 GB，其中也包含之前删的内容）。清空后才能把空间真正放出来。</li>
+<li><b>DISM 组件清理没有成功</b>：DISM 需要管理员权限（当前会话是普通权限，报错 740「需要提升权限才能运行 DISM」）。请手动操作：右键开始菜单 →「终端(管理员)」或「Windows PowerShell(管理员)」，运行：<br><code>Dism /Online /Cleanup-Image /StartComponentCleanup</code><br>等待几分钟，完成后显示「操作成功完成」，届时 WinSxS 旧组件会被清掉（预计再省 3~5 GB）。</li>
+</ol></div>
+<div class="card"><h2>附带发现</h2>
+<div class="note blue">位置：<code>C:\ProgramData\ASUS\ARMOURY CRATE Diagnosis</code> 下有一个 MBLedSDK.log 日志，当前已 1.06 GB 且还在持续写入（华硕 Armoury Crate 灯效诊断日志，12:16 仍在增长）。可以删除该日志，但会被继续写入，建议在 Armoury Crate 设置里关闭诊断日志或重装该组件。</div>
+</div>
+<footer>快照文件：round2_before.json / round2_after.json / round2_summary.json · 生成于 2026-12-16 12:18</footer>
+</div></body></html>

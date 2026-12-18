@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIOS 更新执行手册 · TX GAMING B760M WIFI</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1b2430;--sub:#5c6b7a;--line:#e3e9f0;--blue:#1d6fe0;--red:#d3372c;--green:#1a8a5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:30px 18px 70px}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:25px;margin:0 0 4px}
+.sub{color:var(--sub);font-size:13px;margin-bottom:20px}
+.danger{background:#fff5f4;border:1px solid #f3c8c4;border-left:5px solid var(--red);border-radius:10px;padding:16px 20px;margin-bottom:20px}
+.danger b{color:var(--red)}
+.danger ul{margin:8px 0 0;padding-left:20px}
+.bar{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.track{flex:1;min-width:180px;height:9px;background:#e9eef5;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--green);transition:width .25s}
+#pct{font-weight:700;color:var(--green);min-width:46px}
+button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--sub)}
+button:hover{border-color:var(--blue);color:var(--blue)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:0;margin-bottom:12px;overflow:hidden}
+.step>label{display:flex;gap:14px;padding:16px 20px;cursor:pointer;align-items:flex-start}
+.step input{width:19px;height:19px;margin-top:4px;flex:none;accent-color:var(--green);cursor:pointer}
+.step .body{flex:1}
+.step .t{font-weight:700;font-size:15.5px}
+.step .d{color:var(--sub);font-size:13.5px;margin-top:4px}
+.step.done .t{color:var(--sub);text-decoration:line-through}
+.step.done{background:#fafcfb}
+.num{display:inline-block;background:#eef3fa;color:var(--blue);font-size:12px;font-weight:700;min-width:24px;text-align:center;border-radius:5px;padding:1px 5px;margin-right:8px}
+pre{background:#1e2733;color:#e6edf5;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.6 Consolas,monospace;margin:10px 0 0;white-space:pre-wrap}
+code{background:#eef2f7;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px}
+.k{color:#f0c674}.c{color:#8fa3b8}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 22px;margin:18px 0}
+.card h2{font-size:16px;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.card ul{margin:0;padding-left:20px}.card li{margin:6px 0}
+.tip{font-size:13px;color:var(--sub);background:#f7f9fc;border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin-top:10px}
+.foot{font-size:12px;color:var(--sub);text-align:center;margin-top:24px}
+@media print{body{background:#fff;padding:0}.bar,button{display:none}.step{break-inside:avoid}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>BIOS 更新执行手册</h1>
+<div class="sub">目标：华硕 TX GAMING B760M WIFI（DDR5） 1663 → 1840，把 CPU 微码从 0x129 提到 0x12F 或更新 · 生成于 2026-11-07</div>
+
+<div style="background:#eaf7f0;border:1px solid #b9e2cd;border-left:5px solid #1a8a5a;border-radius:10px;padding:16px 20px;margin-bottom:20px">
+<b style="color:#1a8a5a">已验收通过 · 2026-11-07 21:24</b>
+<div style="font-size:13.5px;margin-top:6px">实测：BIOS <b>1840</b>（2026/09/18）、CPU 微码 <b>0x133</b>（≥ 要求的 0x12F）、内存 <b>6000 MHz</b>（XMP 已生效）、Secure Boot 保持关闭、连续运行 8 小时 20 分无异常，游戏启动提示已消失。P0 已完成，本手册保留作回滚与排错参考。</div>
+</div>
+
+<div class="danger">
+<b>动手前先看：这一步有硬件风险</b>
+<ul>
+<li>台式机没有电池，<b>刷写过程中断电、强制关机、重启都可能让主板变砖</b>。挑供电稳定的时段，插稳电源线，别用排插开关，全程不要碰电源键。</li>
+<li>全程约 5–10 分钟，机器可能自动重启 2–3 次，屏幕黑一阵是正常的，<b>不要因为看着没反应就长按电源键</b>。</li>
+<li>刷完 BIOS 所有设置会清空（XMP、风扇曲线、启动顺序等），提前记一下当前设置。</li>
+<li><b>BitLocker / 设备加密：已确认关闭（2026-11-07 12:30，控制面板自查）</b>。不用备份恢复密钥、不用挂起保护，本条跳过，直接按第 1 步开刷。</li>
+<li>这一步必须你本人在机器前操作，我只能把文件备好、校验好，不能代刷。</li>
+</ul>
+</div>
+
+<div class="bar">
+<span style="font-size:13px;color:var(--sub)">完成进度</span>
+<div class="track"><div class="fill" id="fill"></div></div>
+<span id="pct">0%</span>
+<button onclick="resetAll()">重置勾选</button>
+</div>
+
+<div id="steps">
+
+<div class="step"><label><input type="checkbox" data-k="s0"><div class="body">
+<div class="t"><span class="num">0</span>准备一个 FAT32 格式的 U 盘</div>
+<div class="d">容量 1GB 以上就够，FAT32 格式。<b>刷写用的是解压出来的 .CAP 文件</b>，放在 U 盘根目录。原因：本机 BIOS 还是 1663，自带的 EZ Flash 3 文件列表只列 .CAP、不显示 .ZIP；1840 官网说明里「EZ Flash 支持 ZIP」是新版 EZ Flash 才有的能力，从旧版往新版刷时正好用不上。</div>
+<div class="d" style="margin-top:6px;color:#1a8a5a;font-weight:600">已就位（2026-11-07 12:48）：<code>E:\TX-GAMING-B760M-WIFI-ASUS-1840.CAP</code>（17 MB）已放入 U 盘根目录，与官方 ZIP 内的 CAP 哈希一致（<code>b76c7c11…60a848</code>）；ZIP 与 BIOSRenamer.exe 也留着备用。<b>进 EZ Flash 后选 .CAP 那个。</b>文件列表是进入时扫描的，刚拷进去要退出 EZ Flash 重进一次才看得到。</div>
+</div></label></div>
+
+<div class="step"><label><input type="checkbox" data-k="s1"><div class="body">
+<div class="t"><span class="num">1</span>重启进 BIOS，打开 ASUS EZ Flash 3</div>
+<div class="d">开机反复按 <code>Del</code>（或 <code>F2</code>）进 BIOS → 按 <code>F7</code> 切到高级模式 → 「工具 / Tool」 → 「ASUS EZ Flash 3 Utility」。<br>另一个更快的方式：开机时直接按 <code>Alt + F2</code> 进 EZ Flash。U 盘先插好再开机。</div>
+</div></label></div>
+
+<div class="step"><label><input type="checkbox" data-k="s2"><div class="body">
+<div class="t"><span class="num">2</span>选中 ZIP，确认开刷</div>
+<div class="d">左侧选 U 盘（E: / ESD-USB），右侧选 <code>TX-GAMING-B760M-WIFI-ASUS-1840.CAP</code>，回车确认。<b>再核对一次文件名里的主板型号是 TX-GAMING-B760M-WIFI</b>，不要刷成 D4 版。列表里没有文件就按 <code>F5</code> 或退出 EZ Flash 重进一次重新扫描；仍不显示就把 U 盘换到主板后置 USB 2.0 口（黑色）再试；连 .CAP 都看不到，就回系统运行 U 盘上的 <code>BIOSRenamer.exe</code>，它会把 CAP 改成主板要求的短名。确认后程序会读文件、校验、写入，中途不要动机器。</div>
+<div class="tip">用 .CAP 刷不会自动同步 Intel ME（只有新版 EZ Flash 直读 ZIP 才会），但 CPU 微码 0x12F 就在 CAP 本体里，本次目标不受影响；ME 以后可在 Windows 里单独更新，不急。</div>
+</div></label></div>
+
+<div class="step"><label><input type="checkbox" data-k="s3"><div class="body">
+<div class="t"><span class="num">3</span>等它自己走完，直到正常进系统</div>
+<div class="d">过程中会黑屏、重启数次，属正常。等首次进 Windows 后，先别急着开游戏，做下一步验证。若中途报错，<b>保持通电</b>，按屏幕提示操作，可尝试重新选择一次 ZIP。</div>
+</div></label></div>
+
+<div class="step"><label><input type="checkbox" data-k="s4"><div class="body">
+<div class="t"><span class="num">4</span>验证 BIOS 版本和微码（关键）</div>
+<div class="d">在 PowerShell 里粘贴这一段，两行都要看到达标：</div>
+<pre><span class="c"># BIOS 版本应为 1840</span>
+(Get-CimInstance Win32_BIOS).SMBIOSBIOSVersion
+<span class="c"># 微码应为 0x12F 或更大（十六进制数值 >= 12F）</span>
+$u=(Get-ItemProperty <span class="k">'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0'</span>).<span class="k">'Update Revision'</span>
+$rev=$u[4]+$u[5]*256+$u[6]*65536+$u[7]*16777216
+<span class="k">"0x{0:X}"</span> -f $rev</pre>
+<div class="tip">也可以用 HWiNFO 看「Microcode Update Revision」。如果 BIOS 已是 1840 但微码还低于 0x12F，先重刷一次；仍不对就反馈给我，别直接开游戏硬扛。</div>
+</div></label></div>
+
+<div class="step"><label><input type="checkbox" data-k="s5"><div class="body">
+<div class="t"><span class="num">5</span>回 BIOS 设置正确的功耗档</div>
+<div class="d">重启按 <code>Del</code> → 按 <code>F5</code> 恢复默认 → 找到并选择 <b>Intel Default Settings</b>（有的版本叫 Intel Baseline / 默认档）→ 关掉主板自带的「多核增强 / 解除功耗墙 / 自动超频」类选项 → 顺手确认 <b>Intel PTT（TPM 2.0）</b> 为开启，为以后升 Win11 留路 → <code>F10</code> 保存重启。</div>
+<div class="d" style="margin-top:6px"><b>这一步先不要开 XMP。</b>排查期间保持内存默认频率，先确认系统稳不稳。</div>
+</div></label></div>
+
+<div class="step"><label><input type="checkbox" data-k="s6"><div class="body">
+<div class="t"><span class="num">6</span>稳定后再单独开一次 XMP</div>
+<div class="d">正常用一两天没问题后，再进 BIOS → Ai Tweaker → <b>AI Overclock Tuner 选 XMP I / DOCP</b> → <code>F10</code> 保存。进系统看任务管理器「性能 → 内存 → 速度」，不应再是 4800 MT/s 了。</div>
+<div class="d" style="margin-top:6px"><b>顺序陷阱：</b>刷 BIOS 会清空设置，XMP 必须在刷完之后设；反过来先设了会被清掉，白折腾一次。</div>
+</div></label></div>
+
+<div class="step"><label><input type="checkbox" data-k="s7"><div class="body">
+<div class="t"><span class="num">7</span>验收：开游戏看提示是否消失</div>
+<div class="d">启动原来弹窗的游戏，那条「英特尔第13代或第14代BIOS已过期」应该不再出现。之后再连续玩几天留意有无闪退、着色器编译失败、蓝屏。</div>
+<div class="d" style="margin-top:6px"><b>如果刷完仍持续崩溃</b>：微码只阻止继续退化，修不好已经受损的 CPU。在 Intel 默认档、XMP 关闭的状态下仍崩，就带着购买凭证走售后——Intel 对受影响的 13/14 代型号延长了保修（最长到购买日起 5 年），整机先找整机卖家。</div>
+</div></label></div>
+
+</div>
+
+<div class="card">
+<h2>回滚与异常处理</h2>
+<ul>
+<li><b>不建议回滚到 1663</b>：等于主动退回有问题的 0x129 微码。而且 1840 会同步把 Intel ME 升到 16.1.40.2765，官网明确写了「即使之后回滚到旧 BIOS，ME 仍保持新版」，所以回滚不是完全可逆的。</li>
+<li><b>刷完点不亮 / 反复重启</b>：先断电，清 CMOS（主板上的 CLR_CMOS 跳线或扣主板电池 1 分钟），再开机看能否进 BIOS；能进就再重刷一次 1840。</li>
+<li><b>进系统后蓝屏</b>：先回 BIOS 关掉 XMP、关掉任何超频，只留 Intel 默认档；大多数是旧的内存超频参数残留。</li>
+<li><b>启动项丢了 / 找不到系统盘</b>：进 BIOS 检查启动顺序和 CSM/UEFI 模式，按原来的设置改回去。</li>
+<li>实在拿不准，别硬来，直接找主板或整机售后；刷 BIOS 属于保修范围内的正常维护。</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>文件与校验记录</h2>
+<ul>
+<li>官方页面：<code>asus.com.cn → TX GAMING B760M WIFI → 服务支持 → BIOS</code>（已确认是 DDR5 版，D4 版 BIOS 不通用）</li>
+<li>已下载：<code>优化包/BIOS/TX-GAMING-B760M-WIFI-ASUS-1840.zip</code> · 11.52 MB · 2026/09/23 正式版</li>
+<li>备用 CAP：<code>优化包/BIOS/1840/TX-GAMING-B760M-WIFI-ASUS-1840.CAP</code></li>
+<li>SHA256 实测 <code>6CBDFCCA5C11BB1BD7C33EA153E048BB6D4CAD325A0335D5BA5608DBAF18B1E2</code>，与官网公布值逐字一致</li>
+</ul>
+</div>
+
+<div class="foot">勾选状态保存在本机浏览器里，关掉页面不会丢 · 本手册仅为操作清单，未对系统做任何改动</div>
+
+<script>
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox]'));
+function paint(){var n=boxes.filter(function(b){return b.checked}).length;boxes.forEach(function(b){b.closest('.step').classList.toggle('done',b.checked)});document.getElementById('pct').textContent=Math.round(n/boxes.length*100)+'%';document.getElementById('fill').style.width=(n/boxes.length*100)+'%'}
+boxes.forEach(function(b){var k=b.dataset.k;if(localStorage.getItem('bios_'+k)==='1')b.checked=true;b.addEventListener('change',function(){localStorage.setItem('bios_'+k,b.checked?'1':'0');paint()})});
+function resetAll(){boxes.forEach(function(b){b.checked=false;localStorage.removeItem('bios_'+b.dataset.k)});paint()}
+paint();
+</script>
+</div></body></html>

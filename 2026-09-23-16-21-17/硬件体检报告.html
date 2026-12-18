@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="NPoI8IDqATIMqu7MbgFpv9">
+<head data-page-node-id="hGKpakRMkQOA6hUhEdbGWO">
+<meta charset="UTF-8" data-page-node-id="kj3fcE9dAHGSvA0dgNuDzD">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="qNPrya3x3JewaSjCLjFBD2">
+<title>电脑硬件体检报告 · 2026-09-23</title>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --ink:#1a1d21;
+    --ink2:#4a5158;
+    --ink3:#868e96;
+    --line:#e3e6ea;
+    --blue:#2f6feb;
+    --green:#12a150;
+    --amber:#e8912d;
+    --red:#d93b3b;
+    --purple:#7b5cf0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.65;
+    padding:40px 20px 80px;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+
+  /* header */
+  header{margin-bottom:32px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:8px 0 10px}
+  .sub{color:var(--ink2);font-size:14px}
+  .sub b{color:var(--ink);font-weight:600}
+
+  /* verdict */
+  .verdict{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin-bottom:28px;
+    border-left:4px solid var(--amber);
+  }
+  .verdict h2{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+  .verdict p{color:var(--ink2);font-size:14px}
+  .verdict p+p{margin-top:6px}
+
+  /* score cards */
+  .tier{display:flex;gap:14px;margin-bottom:32px;flex-wrap:wrap}
+  .tier .t{
+    flex:1 1 200px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;border-top:3px solid var(--line);
+  }
+  .t.p0{border-top-color:var(--red)}
+  .t.p1{border-top-color:var(--amber)}
+  .t.p2{border-top-color:var(--blue)}
+  .t .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink3)}
+  .t.p0 .lbl{color:var(--red)}
+  .t.p1 .lbl{color:var(--amber)}
+  .t.p2 .lbl{color:var(--blue)}
+  .t .num{font-size:24px;font-weight:700;margin:6px 0 2px;letter-spacing:-.02em}
+  .t .cap{font-size:12.5px;color:var(--ink2)}
+
+  h2.sec{font-size:19px;font-weight:700;margin:36px 0 16px;letter-spacing:-.01em}
+  h2.sec span{color:var(--ink3);font-weight:500;font-size:13px;margin-left:8px}
+
+  /* table */
+  .tbl{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{
+    text-align:left;padding:11px 16px;background:#fafbfc;
+    font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--ink3);
+    text-transform:uppercase;border-bottom:1px solid var(--line);
+  }
+  td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.k{color:var(--ink2);width:120px;white-space:nowrap}
+  td.v{font-weight:600}
+  td.n{color:var(--ink3);font-size:12.5px}
+  .tag{
+    display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;
+    letter-spacing:.02em;white-space:nowrap;
+  }
+  .tag.ok{background:#e7f7ee;color:#0c7a3d}
+  .tag.warn{background:#fdf2e2;color:#a76510}
+  .tag.bad{background:#fdeaea;color:#b02828}
+
+  /* actions */
+  .act{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin-bottom:12px;position:relative;padding-left:20px;
+  }
+  .act::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0}
+  .act.p0::before{background:var(--red)}
+  .act.p1::before{background:var(--amber)}
+  .act.p2::before{background:var(--blue)}
+  .act .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+  .act .idx{
+    font-size:11px;font-weight:800;color:#fff;border-radius:5px;
+    padding:2px 7px;letter-spacing:.03em;
+  }
+  .act.p0 .idx{background:var(--red)}
+  .act.p1 .idx{background:var(--amber)}
+  .act.p2 .idx{background:var(--blue)}
+  .act .ttl{font-size:15.5px;font-weight:700}
+  .act .why{font-size:13.5px;color:var(--ink2)}
+  .act .how{
+    font-size:13px;color:var(--ink2);margin-top:9px;padding-top:9px;
+    border-top:1px dashed var(--line);
+  }
+  .act .how b{color:var(--ink);font-weight:600}
+  code{
+    background:#f2f4f7;border:1px solid var(--line);border-radius:4px;
+    padding:1px 5px;font-size:12px;font-family:ui-monospace,Consolas,monospace;color:#b02828;
+  }
+  .gain{
+    display:inline-block;font-size:11.5px;font-weight:700;color:var(--green);
+    background:#e7f7ee;border-radius:5px;padding:2px 7px;margin-left:4px;
+  }
+
+  /* bars */
+  .bars{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .bar{margin-bottom:15px}
+  .bar:last-child{margin-bottom:0}
+  .bar .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+  .bar .top .nm{font-weight:600}
+  .bar .top .vl{color:var(--ink3);font-size:12.5px}
+  .track{height:9px;background:#eef1f4;border-radius:5px;overflow:hidden}
+  .fill{height:100%;border-radius:5px}
+
+  .note{font-size:12.5px;color:var(--ink3);margin-top:10px;line-height:1.7}
+  footer{
+    margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--ink3);
+  }
+</style>
+</head>
+<body data-page-node-id="2ZXRF7DXLVkdr44p6FDFzC">
+<div class="wrap" data-page-node-id="EN8eEIlNzn1fBJcnHeyPq5">
+
+  <header data-page-node-id="FVW4BUsjp1UmZq78M0Pzzz">
+    <div class="eyebrow" data-page-node-id="XuoAJBhI0eae3LZX5SzaWU">Hardware Health Check</div>
+    <h1 data-page-node-id="rQWZRMOOmsgKdDhyy8u8vs">电脑硬件体检报告</h1>
+    <div class="sub" data-page-node-id="HzrAi3rNfOSCPiCL3iruMf">生成时间 <b data-page-node-id="m5AXKUQ6k2UtN5yIbDXVuk">2026-09-23 16:25</b> · 设备 <b data-page-node-id="Cf4JrsJxruMzWJc7hT2YKz">ASUS TX GAMING B760M WIFI</b> 组装台式机 · Windows 10 专业版 22H2</div>
+  </header>
+
+  <div class="verdict" data-page-node-id="iRaahkWyaf8qFU0kFujZTL">
+    <h2 data-page-node-id="nm8abvaUCT5irxtk0KnRWq"><span class="dot" data-page-node-id="Uhi552TPNh9kJBXqCoTtFR"></span>总体判断</h2>
+    <p data-page-node-id="BWG8cerVJCThG8AqkUTmYn">主力配置不弱——<b data-page-node-id="RPSS1fCDJeo6trRnEG29AA">i5-14600KF + 32G DDR5 + 1TB PCIe4.0 NVMe</b>，日常电商办公、图片处理、轻度游戏都够用，<b data-page-node-id="zNx5zfG50SyLT2UYTi8djG">暂时不需要换核心硬件</b>。</p>
+    <p data-page-node-id="sZEgCLuXukGas9rfwS7NCF">但有 <b data-page-node-id="zZF7rPMG83aQgp5tB3VewH">2 个必须处理的隐患</b>：① CPU 微码还停在旧版本，13/14 代酷睿有电压退化风险；② 显卡驱动 19 个月没更新。这两条不花钱，但影响稳定性和寿命。</p>
+    <p data-page-node-id="xcAJNnop2ct5llSIdpGbFY">另外 <b data-page-node-id="myGFAwC1eKQ3tCv2Jn6hc8">C 盘只剩 51.9GB</b>，其中光 AppData 就吃掉 64GB —— 有约 10GB 是可以立刻回收的垃圾。</p>
+  </div>
+
+  <div class="tier" data-page-node-id="55KDkFtPB0CMFPeHo88S9I">
+    <div class="t p0" data-page-node-id="xwsy8Da5ZoiPgsO6P3xg90">
+      <div class="lbl" data-page-node-id="zAKvZRNnnur6GrDUWKXZVw">P0 · 必须做</div>
+      <div class="num" data-page-node-id="TL5V1pDXRcC4w7cJdlkmoh">2 项</div>
+      <div class="cap" data-page-node-id="Kqg8jeDptcoTwrzie2N36z">BIOS 微码升级、显卡驱动更新</div>
+    </div>
+    <div class="t p1" data-page-node-id="54udIyVOjFW34FP7w719Xn">
+      <div class="lbl" data-page-node-id="cfyo1hGZEUo7AoJ6hRBP2Y">P1 · 免费性能</div>
+      <div class="num" data-page-node-id="wyUyEVFb1iBcAoqx1vp46r">1 项</div>
+      <div class="cap" data-page-node-id="kXusYeSwuOPExQZKE6EZhX">内存 XMP 大概率没开</div>
+    </div>
+    <div class="t p2" data-page-node-id="Kcte94bywvfB4PUiBh7pa8">
+      <div class="lbl" data-page-node-id="FkKB7yiGqe8EotehYFU80b">P2 · 存储与系统</div>
+      <div class="num" data-page-node-id="Ex5PRhJhtHUxVoSLkbdbHA">4 项</div>
+      <div class="cap" data-page-node-id="zhBnMa4jjoWQ5oNeWPELgm">C 盘瘦身、加 M.2、系统升级</div>
+    </div>
+  </div>
+
+  <h2 class="sec" data-page-node-id="JZEWFES8NnaGp3jbYAiCKu">配置清单 <span data-page-node-id="aog1iyuutQ0xPxffg7ndu8">实际读取结果</span></h2>
+  <div class="tbl" data-page-node-id="xnjDhmRG1Ct8yHKmC7IIz3">
+    <table data-page-node-id="Pq4neFF0vSCgP8yTxaSTnq">
+      <thead data-page-node-id="wcr5jgH8mXpz2u1jb4JZDN">
+        <tr data-page-node-id="GBcsdrN4y3z0sEu9ygxUtX"><th data-page-node-id="hbsInHDxOMIYXq93p21ITC">部件</th><th data-page-node-id="mVMP1FxmHfp666scdMmyZQ">型号 / 规格</th><th data-page-node-id="7IFjEbNy03Z3eHfENbuij2">状态</th></tr>
+      </thead>
+      <tbody data-page-node-id="XtGFrY8q3p88ouH7own5bn">
+        <tr data-page-node-id="ceTOCB8IpEzGpzogdIux4D">
+          <td class="k" data-page-node-id="wVYjEYTflWFbBsPK6tossA">CPU</td>
+          <td class="v" data-page-node-id="AceaknvnH3Iq08q6tzvEaY">Intel Core i5-14600KF<br data-page-node-id="jI8ouwOhpOP1MwoZPnHFHH"><span class="n" data-page-node-id="EXTR2uGXjd3AP8d9Jjemh2">14 核 20 线程（6P+8E）· LGA1700 · 基准 3.5GHz</span></td>
+          <td data-page-node-id="06sFsjVjGL7Is7FwoK8GKo"><span class="tag ok" data-page-node-id="Q9RdnNhmyJcHzZgM4I23PB">正常</span></td>
+        </tr>
+        <tr data-page-node-id="2FUOGeZBjhL33uvJb9GJ8q">
+          <td class="k" data-page-node-id="JpSNbbTBynEVSHL24zCnud">主板</td>
+          <td class="v" data-page-node-id="HkYv8Jub0EpCURrvIcpfZd">ASUS TX GAMING B760M WIFI<br data-page-node-id="3RhD8lTlMDWnX8xHuRXfWa"><span class="n" data-page-node-id="Rq9sP6O4gw5tVixg5ynsUA">BIOS 1663（2024/08/08）· 支持 APE 3.0 解锁功耗墙</span></td>
+          <td data-page-node-id="l7ByZ937BcDn3ELaTgo4EN"><span class="tag bad" data-page-node-id="gBojXq6k5shVyPWMdFRN3I">BIOS 偏旧</span></td>
+        </tr>
+        <tr data-page-node-id="JCPlsR9Wh8xEWgSfNHQS7H">
+          <td class="k" data-page-node-id="ApIlFnAGzjyl7WmmWuQ4gx">内存</td>
+          <td class="v" data-page-node-id="JbPMyCkfwMRxMSFvZ19T9G">KingBank DDR5 16GB × 2 = 32GB<br data-page-node-id="V2e5yzMlzZE8WrdeP6jWEr"><span class="n" data-page-node-id="LVWBqUBoBP9SwTXTLfYg4u">跑在 4800MT/s · 双通道 · 4 槽占 2 槽（还可加 32GB）</span></td>
+          <td data-page-node-id="PAyQv53vs5VigjkC7QyzmC"><span class="tag warn" data-page-node-id="HSgob0dgylA7yk5BHFP9Sz">XMP 待确认</span></td>
+        </tr>
+        <tr data-page-node-id="cw5qB7CE6zF7tqAo7IVyTO">
+          <td class="k" data-page-node-id="Bs2pNl8XI4IzJve1mabKY1">显卡</td>
+          <td class="v" data-page-node-id="e1315CpHcHfBTiJxlz9qOi">AMD Radeon RX 6650 XT 8GB<br data-page-node-id="9M64Oj2w4MedlvCLFR1YmS"><span class="n" data-page-node-id="vh1LeHtABiH0ZBNOmClheD">驱动 32.0.12033.5029 · 日期 2025/02/10</span></td>
+          <td data-page-node-id="43cTwHBcROrYWWZnQZoM5s"><span class="tag bad" data-page-node-id="N64wyi61wuJdraUdGLDV7q">驱动过时</span></td>
+        </tr>
+        <tr data-page-node-id="Jfob0B5eYdnqrHa9m1QLEJ">
+          <td class="k" data-page-node-id="hHDxKOERnJlPp7Cd0RLLyb">硬盘</td>
+          <td class="v" data-page-node-id="eMA9LwBNaOLvdV9lzKDuaM">致态 TiPlus7100 1TB NVMe（PCIe 4.0）<br data-page-node-id="dtOvyRx8C3pQEECcgWCpQq"><span class="n" data-page-node-id="d275bgJVgIV64BzljytcRv">健康状态正常 · 分 C:200GB / D:753.6GB</span></td>
+          <td data-page-node-id="IKhYvwxL8xnNhermIHkudz"><span class="tag warn" data-page-node-id="Xh5sdAY27IX2NqnpjlNzSF">C 盘偏紧</span></td>
+        </tr>
+        <tr data-page-node-id="wGI9CRa6sQRICb7GVNIEjo">
+          <td class="k" data-page-node-id="xmFVspTyJfSK4Mpu5AOjBW">显示器</td>
+          <td class="v" data-page-node-id="lcJNK7CC6NWoXTR3NhJv3F">2560 × 1440 @ 144Hz<br data-page-node-id="4ewS1MlLtt7hnXe2AqkLLB"><span class="n" data-page-node-id="5GOBGlbsPXgfYSFNCWoa3F">另装 GameViewer 虚拟显示器（网易 UU 远程）</span></td>
+          <td data-page-node-id="M9FcmoCGHqgZbGXASPuV9I"><span class="tag ok" data-page-node-id="3LUaBLVp4B8OA52fhWwpVG">正常</span></td>
+        </tr>
+        <tr data-page-node-id="9PS0dYwEBBKoqHg6Mgi0bo">
+          <td class="k" data-page-node-id="AmoZYtlP0ROsQ5l7b1SEFY">网络</td>
+          <td class="v" data-page-node-id="Z8Utmm8pJhDNDOhPWk27yY">Realtek 2.5G 有线网卡 · Wi-Fi 6 · 蓝牙 5.2<br data-page-node-id="1FT1jw2Of2zVjE2pDRYDUX"><span class="n" data-page-node-id="ZAyCc7hN2ciOmUEuQyKxbu">当前协商速率 1Gbps</span></td>
+          <td data-page-node-id="bdHAUGzepwqAj8V18vdwOl"><span class="tag ok" data-page-node-id="y9FHmqBrbYNY0C3g38oR2H">正常</span></td>
+        </tr>
+        <tr data-page-node-id="dgm0aCOsTpwhO2s3TnVAEw">
+          <td class="k" data-page-node-id="Yf35YdJpo2IR2Zzfpj9g5D">操作系统</td>
+          <td class="v" data-page-node-id="Oto3hZLpww8hfzbxW0yk3T">Windows 10 专业版 22H2（Build 19045）<br data-page-node-id="EEXwyUWBltDpMikVb9kkEg"><span class="n" data-page-node-id="qdWGv8a4FITRzAHIHJFq5j">微软已于 2025/10/14 停止支持 · 最近一次更新 2025/03/16</span></td>
+          <td data-page-node-id="EoOHwFOilQSMDCwWRlBKQX"><span class="tag bad" data-page-node-id="oxTAfAuTVN1mseVaegNo7S">已停止支持</span></td>
+        </tr>
+        <tr data-page-node-id="M9BEM7jp5uPZ4espaKRNTc">
+          <td class="k" data-page-node-id="RKLZT59L3SDg9aRkL0RS0U">电源 / 散热</td>
+          <td class="v" data-page-node-id="XrtSNO19nMW1q2OFKkG7Hb">软件无法读取<br data-page-node-id="hnLaM7CKBlcq5CGmqe7OXs"><span class="n" data-page-node-id="l7wF6ah3eZl8v4CoiQRvOJ">建议用 HWiNFO64 看满载温度与风扇转速</span></td>
+          <td data-page-node-id="TS2uvwA6ALSKAFoYY6Ao8M"><span class="tag warn" data-page-node-id="4UPCsHFMvGam34ELP8noJL">未知</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec" data-page-node-id="pdJ0oQmieE5oYDXyHZWPbc">P0 · 必须处理 <span data-page-node-id="QLHB9egnmK0so0dQLYrgkP">不花钱，但关系到稳定性与硬件寿命</span></h2>
+
+  <div class="act p0" data-page-node-id="OAXqo7PL60wL3TCDDzFKhI">
+    <div class="hd" data-page-node-id="vyHwlgqj3iWFS4rCGrGvgg"><span class="idx" data-page-node-id="HjzgVaGrTeBw4uulACFZJh">P0-1</span><span class="ttl" data-page-node-id="YBAtmKrF0dn6uiFFO50gek">升级主板 BIOS（最关键的一条）</span></div>
+    <div class="why" data-page-node-id="jjCmKYlQefuvEJ2bCe3ov8">你的 BIOS 版本 <b data-page-node-id="HN3BtPSwLKiWZGmBXvEgIM">1663（2024/08/08）</b>，CPU 微码为 <b data-page-node-id="5LGiBYZtB9ilGXgeHBlXDs">0x129</b>。i5-14600KF 属于 Intel 第 14 代 Raptor Lake，这一代存在已确认的 <b data-page-node-id="lWuPkH1JUsPfD0UMJ1zDIu">Vmin Shift 电压漂移问题</b>（俗称"缩肛"）——长期使用会导致不可逆的性能衰减、蓝屏、甚至死亡。Intel 在 2024 年 9 月起发布了 <b data-page-node-id="1KAFKk5E219ZkAoMhlzH6B">0x12B</b> 及后续微码修复，华硕 700 系主板也已陆续推送。你现在停在 0x129，属于"只修了一半"。</div>
+    <div class="how" data-page-node-id="XzsFKP36ZtV22bLtUtkt9L"><b data-page-node-id="DCDqVpeCdxDDpRLBAXaa48">怎么做：</b>去华硕官网该主板支持页下载最新 BIOS（认准日期在 2024/09 之后的版本）→ 解压到 FAT32 格式 U 盘 → 开机按 <code data-page-node-id="iYWsczlJiyuqzogp44HOnM">Del</code> 进 BIOS → <code data-page-node-id="uSCR6g1XE32ATnhbLMN6x5">F7</code> 进高级模式 → <code data-page-node-id="qZiRZAk65b5Yvr0tYpC2Cw">Tool</code> → <code data-page-node-id="bI0zi8XULm66cLHUEyLHU4">ASUS EZ Flash 3</code> → 选 U 盘里的 BIOS 文件刷写。<b data-page-node-id="3Mj8GA0VCW9mv42OPqKJtB">全程别断电，刷完会自动重启。</b></div>
+  </div>
+
+  <div class="act p0" data-page-node-id="PVfmK2827vEw5wJZNeGxHf">
+    <div class="hd" data-page-node-id="SPaa8GsZ6mHk6yXefGxoc2"><span class="idx" data-page-node-id="Xqv7SnwCNHp2pdK4eAqotg">P0-2</span><span class="ttl" data-page-node-id="s0JGxHwicBtLE97mZjKXnU">更新 AMD 显卡驱动</span></div>
+    <div class="why" data-page-node-id="OTqwhq5oPQ2OcoSIkNr2Y2">RX 6650 XT 当前驱动日期是 <b data-page-node-id="mKsBqzicbaqMDHptsTnHjU">2025/02/10</b>，距今约 19 个月没更新。AMD 每月都在推新驱动，里面包含游戏优化、稳定性修复和已知 BUG 修补，长期不更新容易遇到渲染异常、闪退。</div>
+    <div class="how" data-page-node-id="xc8SS4DvcmVnAjIWbn65tT"><b data-page-node-id="hiDEEc0UsGy4ANfXR1Ri5B">怎么做：</b>去 AMD 官网下载最新 Adrenalin 驱动（选 Radeon RX 6000 系列），安装时选"出厂重置"更干净。</div>
+  </div>
+
+  <h2 class="sec" data-page-node-id="HaYbGhhlHzTMs1BDyFhaAZ">P1 · 免费性能 <span data-page-node-id="x5dKdBKp0awiJywgjUv3St">可能白丢 10% 以上的性能</span></h2>
+
+  <div class="act p1" data-page-node-id="BOPmQE8DuHGBKhVlGLlkTK">
+    <div class="hd" data-page-node-id="X71op19KtlmatnHtDQRWd8"><span class="idx" data-page-node-id="h9fSJtnBpxQfL1YMcwVdB1">P1-1</span><span class="ttl" data-page-node-id="ezGJDD5HOsfW1UPwrHazjS">内存疑似没开 XMP，跑在 4800 基础频率</span></div>
+    <div class="why" data-page-node-id="gP5JPSfJWrbua5LPjbyedk">两条金百达 16GB DDR5，<b data-page-node-id="5ckN9TwYIJldC8CGTdGuK5">标称频率和实际运行频率都是 4800MT/s</b> —— 这是 DDR5 的 JEDEC 基础频率。如果你买的是 6000 或 6400 的条子，说明 <b data-page-node-id="gCTvAcca9120Ty9kA9oEm1">BIOS 里 XMP 没打开</b>，等于白丢 10~15% 的内存性能（游戏帧数、大文件处理都能感觉到）。插槽位置是对的（双通道 A2/B2），这点没问题。</div>
+    <div class="how" data-page-node-id="Ogs0IWEtV3NFn8dIFba53n"><b data-page-node-id="Jz11RNFha2zD12rV7Nbqw6">先确认：</b>打开任务管理器 → 性能 → 内存，看"速度"一栏。如果显示 4800 但你的条子标称是 6000，就去开 XMP。<br data-page-node-id="rywxEMaZyF9faV608mw88u"><b data-page-node-id="cgDxN5UVo2C4XZoNJUb0vS">怎么做：</b>开机按 <code data-page-node-id="4ihqtcEY11syIGW2A8Wo9i">Del</code> 进 BIOS → <code data-page-node-id="xE8gAxX6WlI8xEteeCyETN">Ai Tweaker</code> 页 → 找 <code data-page-node-id="YJvASje31UDAJbJSLwUX2h">Ai Overclock Tuner</code> → 改成 <code data-page-node-id="vhzBR29ixQc8ksYGtWrRVA">XMP I</code> → <code data-page-node-id="QIscBKYBn2z8I9WgQcyQ7Y">F10</code> 保存重启。开完若无法开机，清 CMOS 恢复即可。</div>
+  </div>
+
+  <h2 class="sec" data-page-node-id="xG3Fx81BglHTdXEfs31Hkh">P2 · 存储与系统 <span data-page-node-id="60B1NDqtUnLey32S2oCd9a">空间、扩展、安全</span></h2>
+
+  <div class="act p2" data-page-node-id="EbBRarQNJeMcGV7aWmzGsV">
+    <div class="hd" data-page-node-id="cLaJMZOdPvNjuDwfzJUPrw"><span class="idx" data-page-node-id="lstjOiMV0BWH6mO6dmTnOP">P2-1</span><span class="ttl" data-page-node-id="wG141DnS1sRZhEHJUOVE6F">C 盘清理 —— 可立刻回收约 10GB<span class="gain" data-page-node-id="2CizPp9AzshLytBwLeZoBn">+10 GB</span></span></div>
+    <div class="why" data-page-node-id="z0FOwlqOjzSTmKRe3cU2jT">C 盘 200GB 只剩 <b data-page-node-id="uCWmerzZ0XGq3VGnGrYjMt">51.9GB（25.9%）</b>，而 D 盘 753GB 只用了 152GB、还空 601GB。C 盘里 <b data-page-node-id="FfgFrYKNAmCPvoQEfNbkYt">AppData 一个目录就占 64GB</b>。下面这几项是纯缓存垃圾，删掉不影响任何数据：</div>
+    <div class="how" data-page-node-id="zNUAO0e2gFwyZvaexCyV77">
+      <b data-page-node-id="ejzfHLV9Vehrux77KSY9QG">千牛工作台临时文件</b> <code data-page-node-id="cSSOheOjOCOrQhveeb4uVe">AppData\Local\QianniuTemp</code> + <code data-page-node-id="bxuDv5fRthYtWINYEOLJu9">QNCEF1301Temp</code> — <b data-page-node-id="JlhYLo9BJFXvjssTgJEun0">6.1 GB</b>（关掉千牛后整目录可删，会自动重建）<br data-page-node-id="a9My0trIsTFAmZpEoEfpdq">
+      <b data-page-node-id="amZHnHBdFcWBCeANgcSiP0">崩溃转储</b> <code data-page-node-id="mIOnCWw23TD8HorhlCUlqv">AppData\Local\CrashDumps</code> — <b data-page-node-id="In134jwvCo66a3Kb65VsLn">0.42 GB</b><br data-page-node-id="DXWVNxPoLlbEhXzev3ROmq">
+      <b data-page-node-id="gOn2vpQy7qZidAv4ZibMnq">系统临时文件</b> <code data-page-node-id="5CZgABLHzY4q6YsYyZXXYW">AppData\Local\Temp</code> — <b data-page-node-id="UDMnANwFEFQsxlMCjGvr4D">0.86 GB</b><br data-page-node-id="B3wicAmckwbwomNWEQaOCm">
+      <b data-page-node-id="1CEpcFwHgt3HFNyY5ARQoD">应用更新器旧版本缓存</b> <code data-page-node-id="UZhqBLGnICIIJ1es5gBe26">@genieworkbuddy / @guanjia / @phoenix-updater</code> — <b data-page-node-id="WOAsafNB0rsdTRfwJjXHhE">1.7 GB</b><br data-page-node-id="6YrgqzPu55GHVDKqfzpRCD">
+      <b data-page-node-id="R3S5tQEed42DYxHgbGRr7h">Python 包缓存</b> <code data-page-node-id="w0WYkb7nAgS8kuhYoz7o7G">AppData\Local\pip</code> — <b data-page-node-id="im5AF5xXIOsxtwc1B6JE1v">0.42 GB</b>（或执行 <code data-page-node-id="gUBw99zFdsCkksHoD3ftXJ">pip cache purge</code>）
+    </div>
+  </div>
+
+  <div class="act p2" data-page-node-id="5JIo5VqngPAI4G8gssR1im">
+    <div class="hd" data-page-node-id="Zl6UIPN4XcqbdOWTiU9lOM"><span class="idx" data-page-node-id="1wYKo3JXohP4FyzYIn3Ufi">P2-2</span><span class="ttl" data-page-node-id="BXfkOZRA3Yr46XJ53JX4wZ">把微信 / QQ 存储目录迁到 D 盘</span></div>
+    <div class="why" data-page-node-id="OJHDLpZDD97pDDOnmHrmVE"><code data-page-node-id="ZBATut3hpWDhG1XBUfDmEu">AppData\Roaming\Tencent</code> 占 <b data-page-node-id="oHnX697UqlA2hPYJgsaqbD">8.15GB</b> 且会持续增长（聊天记录、图片、视频缓存）。你还有抖店工作台 2.5GB、1688 工作台 3.5GB、飞书 2.4GB、WPS 2.4GB —— 这些工作软件都在 C 盘。把微信/QQ 的文件保存路径改到 D 盘，能一次性解决"越用越满"的问题。</div>
+    <div class="how" data-page-node-id="Ki6iuWXdhFeQfsXu2PG3mj"><b data-page-node-id="xmFVF41onHgOXUPbF9HlAt">怎么做：</b>微信 → 设置 → 文件管理 → 更改文件保存位置到 <code data-page-node-id="knn03hCZpQ88rXLbLlQiwJ">D:\WeChatFiles</code>。QQ 同理。另外 C 盘的 <code data-page-node-id="b5hJB1EEZTYVOfWtmUWwxC">pagefile.sys</code> 手动设了 12GB，因为 D 盘和 C 盘是同一块 NVMe 的不同分区，把虚拟内存挪到 D 盘几乎无性能损失，能再省 12GB。</div>
+  </div>
+
+  <div class="act p2" data-page-node-id="l41dPlvWo6U7jyVq2BnooP">
+    <div class="hd" data-page-node-id="NH9rlhAbJ3hkwAGzbe4Y6x"><span class="idx" data-page-node-id="n0SzjPPqgJ50DCIXFffyMX">P2-3</span><span class="ttl" data-page-node-id="YJdBBRU8THgXz5rxg1ufRq">加装第二条 M.2 固态 —— 最实在的硬件升级<span class="gain" data-page-node-id="4lBXW4mBDGjrWgiHbKvDrM">推荐</span></span></div>
+    <div class="why" data-page-node-id="7WU8Pi6a94heg0d2WtkJsY">主板有 <b data-page-node-id="ItsDxzORQtk7Z5mkqPO3WQ">2 个 M.2 插槽（都是 PCIe 4.0 ×4）</b>，你现在只用了 1 个，还有 1 个空着。这是解决存储问题最彻底的方案：加一条 1TB / 2TB NVMe，把工作文件、素材库、软件缓存全部指过去，C 盘再也不会紧张。成本约 <b data-page-node-id="ZNDTaMQEfcE9GzCSUX6Vda">400~600 元</b>。</div>
+    <div class="how" data-page-node-id="e8GH9dIx6ZbpMJwUlGSglH"><b data-page-node-id="6nfSH9QerbYlvGMMRG5cJT">怎么做：</b>买一条 PCIe 4.0 NVMe（如致态 TiPlus7100、三星 990 EVO 同级别都行）→ 关机断电 → 装到主板第二个 M.2 插槽 → 开机进"磁盘管理"初始化分区即可。主板自带 M.2 Q-Latch 卡扣，不用拧螺丝。</div>
+  </div>
+
+  <div class="act p2" data-page-node-id="Nii5G2MFfAX9AruzAXzClj">
+    <div class="hd" data-page-node-id="9FuEvVGVG1xavUoTTzQ1JC"><span class="idx" data-page-node-id="8BCK0XHiGDLntWP7mAHXxZ">P2-4</span><span class="ttl" data-page-node-id="x8D1a2fgkVMl0cyJ9VyVda">升级到 Windows 11 + 精简开机自启</span></div>
+    <div class="why" data-page-node-id="jGwybptlTvZV32DdOxaRJV">Win10 22H2 已于 <b data-page-node-id="bImhnuIKBDp9m0lE2SzQqA">2025/10/14 停止安全更新</b>，而且你系统最近一次补丁是 2025/03/16 —— 等于近一年没有安全防护。你的硬件（14600KF + B760 + UEFI 引导）完全支持 Win11，升级没有障碍。同时开机自启挂了 <b data-page-node-id="ylyvZz0HDYijCF2jXirMPq">12 项</b>，其中好几项并不需要常驻。</div>
+    <div class="how" data-page-node-id="KAxGTfJXobFG81NaXlD9m5"><b data-page-node-id="RcbrqhYi3EoDIRCrhDL9ye">可关掉的自启：</b>Canon LBP2900 状态窗口（不用打印机时）、<code data-page-node-id="CKPVutfDcWFf1ufWqSOhQD">koal_local_sign_server_zjrc</code>（浙江农商银行签名服务，不办公时）、GoogleUpdater、Marvis、网易 UU 远程 GameViewer、通义千问。路径：任务管理器 → 启动。<br data-page-node-id="jKI3EDHhpRbUOWjWqt5mRH">保留：ctfmon、RtkAudUService、SecurityHealth。</div>
+  </div>
+
+  <h2 class="sec" data-page-node-id="vPeF8V7xxbBLpfqUTSu20Z">C 盘空间去向 <span data-page-node-id="HyY3XRA3AjEDRcMp5ymlYD">已用 148.1GB / 200GB</span></h2>
+  <div class="bars" data-page-node-id="x6i28As8qgvokz3E3LY6gR">
+    <div class="bar" data-page-node-id="1G7sINJZGHckiFcra6G2tl">
+      <div class="top" data-page-node-id="k9Jvfu0NzHvRS4jaSV9CJX"><span class="nm" data-page-node-id="bF5CnpG2jWKRi8YTc0EKkb">AppData（用户数据与缓存）</span><span class="vl" data-page-node-id="W8XbVz5O3A7JSmfxehTfNB">64.1 GB · 43%</span></div>
+      <div class="track" data-page-node-id="4imrSgCRky8f6mOuE0CMQM"><div class="fill" style="width:43%;background:linear-gradient(90deg,#d93b3b,#e8663b)" data-page-node-id="lqJP6AXKl0IaieSSoW6trL"></div></div>
+    </div>
+    <div class="bar" data-page-node-id="4qTz0KGDko6HimXq46cde5">
+      <div class="top" data-page-node-id="KaP5A63DwOoxYj0sSdwcmG"><span class="nm" data-page-node-id="WBnPx9gEuvNmrWsf5AG5QA">Windows 系统</span><span class="vl" data-page-node-id="ncjG9ZaS9A7Z8L7rar0n0C">18.9 GB · 13%</span></div>
+      <div class="track" data-page-node-id="k3GXCYzKZPvRJHWLau1cz4"><div class="fill" style="width:13%;background:#7b5cf0" data-page-node-id="anRcKeN6rNBiJbSV9JscB4"></div></div>
+    </div>
+    <div class="bar" data-page-node-id="CjbIeSFKvLQxiD3KSg3YyR">
+      <div class="top" data-page-node-id="HIyp93NsOSsDeb9X9wXGWF"><span class="nm" data-page-node-id="nyfuM6d6kLUqKKA2pAnnGx">Program Files（含 32 位）</span><span class="vl" data-page-node-id="7u33XslpQFDePNRYdadR1z">11.5 GB · 8%</span></div>
+      <div class="track" data-page-node-id="cqth2JrytLSaTweDOd4b0t"><div class="fill" style="width:8%;background:#2f6feb" data-page-node-id="PGZkCMnGeXpa4QDmAiv8sb"></div></div>
+    </div>
+    <div class="bar" data-page-node-id="pAlKt0gRRgypzRfg5YJs6Q">
+      <div class="top" data-page-node-id="v837nRbDDNHx7UkUHLaVfj"><span class="nm" data-page-node-id="n1cKacH0liqgoku8tqS3XO">pagefile.sys（虚拟内存）</span><span class="vl" data-page-node-id="DX2c2TFXaNYOispV2ARGFb">12.0 GB · 8%</span></div>
+      <div class="track" data-page-node-id="WyfbofLQ3EJoBnSi3SVLmf"><div class="fill" style="width:8%;background:#e8912d" data-page-node-id="ykYSZox44gqh9ll1GCD3OA"></div></div>
+    </div>
+    <div class="bar" data-page-node-id="cj2Twxjj5Pl5sTx7BAuVPs">
+      <div class="top" data-page-node-id="BXvrHDBo5yiijqp51kvVpE"><span class="nm" data-page-node-id="5SShZ3kdyfeLTM1liaL7vF">ProgramData</span><span class="vl" data-page-node-id="iA2954aLgZUoXJ8HmLmFnH">2.9 GB · 2%</span></div>
+      <div class="track" data-page-node-id="Ynujeaz78pRwfELGvfHg8R"><div class="fill" style="width:2%;background:#12a150" data-page-node-id="rbCc7y5xPrOpJR15F2tu2e"></div></div>
+    </div>
+    <div class="bar" data-page-node-id="i3ManbTq8S8EsXX5ZHsvEX">
+      <div class="top" data-page-node-id="XJbBL0PiXftNelisoKZNxu"><span class="nm" data-page-node-id="zNnxaXpCAjGKJQdcGGfqWz">Documents / Downloads / Desktop</span><span class="vl" data-page-node-id="edwwfdI77VPG7i6UZAO0je">2.8 GB · 2%</span></div>
+      <div class="track" data-page-node-id="hdZDNrTPxPlYuTQZZ0sW0c"><div class="fill" style="width:2%;background:#868e96" data-page-node-id="93tA0eFeduExUdqGyOhwTi"></div></div>
+    </div>
+    <div class="bar" data-page-node-id="tfEz8cjNzCfpKKUbKCSjgL">
+      <div class="top" data-page-node-id="q40JdCZKczrcxOtVuddEFz"><span class="nm" data-page-node-id="iypYLoaUPxvwGZd3u99ioO">剩余可用</span><span class="vl" data-page-node-id="g1AjuPweiGmGw90pGk076X">51.9 GB · 26%</span></div>
+      <div class="track" data-page-node-id="rYuldeV5mCTOtalibrgUWo"><div class="fill" style="width:26%;background:#c8cdd3" data-page-node-id="LNmUEXrz6mbTC3faseqni0"></div></div>
+    </div>
+  </div>
+  <div class="note" data-page-node-id="SqNH4H3fulQKBOLB0T29Rb">
+    AppData 内部前三名：Tencent 8.2GB（微信/QQ 记录）、Programs 5.6GB、Doubao 4.1GB、SodaMusic 3.9GB、duowan 3.7GB、千牛临时缓存 6.1GB。<br data-page-node-id="Q5NfNPVIqqw7eflUTwR9Ee">
+    其中 <b data-page-node-id="QEZ9btZvo9xBvvJqm3menp">千牛缓存 + 崩溃转储 + Temp + 旧版更新器 = 约 9.5GB 属于纯垃圾</b>，可直接清理。
+  </div>
+
+  <h2 class="sec" data-page-node-id="7vF7jOBgJve4teoGiTp90K">不建议动的地方 <span data-page-node-id="f3lTpc7vkxiLh6udplfS0s">别花冤枉钱</span></h2>
+  <div class="tbl" data-page-node-id="HcBSUELnt32shX6jraprRu">
+    <table data-page-node-id="PwPuTqfScC3IFRwGCEk1wu">
+      <tbody data-page-node-id="1YNvOUkeIy1ASPzy7w1dPi">
+        <tr data-page-node-id="xKSlProtk65Ele0LuyqeF7"><td class="k" data-page-node-id="hxsuOD4ZLwZ6NdXnhzoG78">CPU</td><td class="n" data-page-node-id="MNjuM5BszdkQNfi50QC9Nr">14600KF 14 核 20 线程，办公+中度游戏绰绰有余，没有升级必要。B760 主板本身也锁死 CPU 超频，不用折腾。</td></tr>
+        <tr data-page-node-id="vHdV7ZfNxt0YOnfpI3PLDH"><td class="k" data-page-node-id="yhA4LCI3XHoOwO08oFLQQH">内存容量</td><td class="n" data-page-node-id="oWzVceumzJtPIQ00imZsCA">32GB 目前占用约 65%，属于"够用但不算宽松"。只有当你经常同时开千牛+抖店+1688+微信+几十个浏览器标签时，才考虑再加 2×16GB（约 300~400 元）。注意 4 条 DDR5 内存频率会更难拉高，性价比一般。</td></tr>
+        <tr data-page-node-id="LWqqPTbIflwd8f7xX8OuoD"><td class="k" data-page-node-id="5BI3toiODlyUYCvmyBZZ4p">显卡</td><td class="n" data-page-node-id="r4bBZPd3dIbFaaZiVmmCvK">RX 6650 XT 8GB 属于 1080P/2K 中端水平，不追 3A 大作高画质的话够用，先更新驱动就好，不必换卡。</td></tr>
+        <tr data-page-node-id="FgvZWIqlaCFCtYiCXO7NRi"><td class="k" data-page-node-id="FjQDBepGvM6al5UongN4Aw">电源</td><td class="n" data-page-node-id="QNUwAOfMZynNXHTwC88wwV">软件读不到。如果整机是几年前的电源，建议下次开机时看一眼铭牌瓦数（14600KF + 6650XT 建议 550W 以上、金牌）。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec" data-page-node-id="Tkx0LOd8RN2IYC8ZUMiI3X">行动顺序 <span data-page-node-id="z6EEi0mAf4JEGdNvCYS4o7">按这个顺序做最省事</span></h2>
+  <div class="tbl" data-page-node-id="m3bYyCFgh5oSSc9U8DpPmV">
+    <table data-page-node-id="fMP7OQ548l1IycFz8qSwch">
+      <thead data-page-node-id="CJCEDR91Xp9gcUrgvvp6kL"><tr data-page-node-id="ImtujEmQvCSgXD4v7fYE2t"><th style="width:60px" data-page-node-id="W4ZV4HWKbhJAxCTWToOF0b">顺序</th><th data-page-node-id="YdtIgjMUJya6x5fbLwQeQ4">动作</th><th style="width:110px" data-page-node-id="yW4X02Z2cojZIykCctE63M">耗时/成本</th></tr></thead>
+      <tbody data-page-node-id="m1QnPUakLDnwn3b42MvOnI">
+        <tr data-page-node-id="FXLKSYrsvFuSDDQydUH75C"><td class="k" data-page-node-id="CeqGRkGZsYmO4yTDzQEgCt">1</td><td data-page-node-id="c2INHfEDomODVhGYM92l1w">清 C 盘垃圾（千牛缓存 6.1G + Temp 0.9G + CrashDumps 0.4G + 更新器 1.7G）</td><td class="n" data-page-node-id="j2KIXyFXn7ldJsYY1qXeWa">10 分钟 · 免费</td></tr>
+        <tr data-page-node-id="JCKFMPADHUy15s1nuaHRjS"><td class="k" data-page-node-id="4H1JGmY4TIHDAreoktIiAt">2</td><td data-page-node-id="DDNYCvP7v5hij0jYWTkRHP">更新 AMD 显卡驱动</td><td class="n" data-page-node-id="1OfGNPZo1gNGNXh6LT6qKx">15 分钟 · 免费</td></tr>
+        <tr data-page-node-id="mHAXPpqqUZX2NMNIPh9WHD"><td class="k" data-page-node-id="Ezft7xYlgYeC11V2B8Blx1">3</td><td data-page-node-id="37Q0BvoqqeCc1fkNv4p2jg">进 BIOS 检查 XMP 是否可开 + 顺便把 BIOS 刷到最新（一次搞定两件事）</td><td class="n" data-page-node-id="MWHgzGPPliklwUhHsH0xX1">30 分钟 · 免费</td></tr>
+        <tr data-page-node-id="LvfitDvP0LNu2TFr6HXyJ4"><td class="k" data-page-node-id="xy4ifO9rUKQAuoSTo3uClT">4</td><td data-page-node-id="rxKGQwwSkkBMbv4DXe9lBl">把微信/QQ 文件目录 + 虚拟内存迁到 D 盘</td><td class="n" data-page-node-id="nNSPR0HEosVlAu2SNV313P">20 分钟 · 免费</td></tr>
+        <tr data-page-node-id="KpQECWQ3vRkcbNiIPlBBRE"><td class="k" data-page-node-id="9CvIETCiEzvcJ4Uktr8cZo">5</td><td data-page-node-id="eorB6S1JA0oGUSbeP5Psnm">清理开机自启项</td><td class="n" data-page-node-id="w0GyILSo81FnmOse6Jlr2U">5 分钟 · 免费</td></tr>
+        <tr data-page-node-id="nRya9UGobnoGSRGcWltS7j"><td class="k" data-page-node-id="HJUge0HUPU2V1kztH5Pgrw">6</td><td data-page-node-id="Z0OZI6tjbVtAKhCTKVp6sZ">（可选）加装 1TB M.2 固态</td><td class="n" data-page-node-id="7cb0di3TwyLxFUZYa7RQJm">400~600 元</td></tr>
+        <tr data-page-node-id="2ZNs9sMoiz52DZtP7XPNnA"><td class="k" data-page-node-id="EbR08iJRE8RGt0p4NIGW0a">7</td><td data-page-node-id="j0SutwvoB2rHHoiEeP8u8v">（可选）升级 Windows 11</td><td class="n" data-page-node-id="D6qIsWt12LYgVaKi6cRSdH">1 小时 · 免费</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer data-page-node-id="a3pLSZYjCLrNSr9GnYxwaz">
+    数据来源：本机 WMI / CIM 实时读取（CPU 微码、SMBIOS 内存信息、磁盘健康、分区容量、启动项）。<br data-page-node-id="n4M6rOcCuSRTyMTJN2rGUh">
+    温度与电源功率无法通过软件准确读取，标注为"未知"的项目表示未能获取，未做推测。显卡显存标注为 8GB（RX 6650 XT 实际规格），Windows 接口因 32 位限制会误报 4GB。
+  </footer>
+
+</div>
+</body>
+</html>

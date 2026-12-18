@@ -1,0 +1,95 @@
+{
+ "captured_at": "2026-12-15 23:54:44",
+ "disk": {
+  "total": 214749409280,
+  "used": 192142049280,
+  "free": 22607360000
+ },
+ "dirs": {
+  "QNCEF_Temp": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\QNCEF1301Temp1",
+   "bytes": 3662999906,
+   "files": 60030
+  },
+  "Ali1688_Update": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Ali1688Workbench\\Update",
+   "bytes": 2798841954,
+   "files": 6350
+  },
+  "aliworkbench_Update": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\aliworkbench\\Update",
+   "bytes": 2441300171,
+   "files": 2724
+  },
+  "NewBeeBoxCache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Programs\\NewBeeBoxCache",
+   "bytes": 6665004249,
+   "files": 1442
+  },
+  "NewBeeBox_Roaming": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\NewBeeBox",
+   "bytes": 1451176169,
+   "files": 1665
+  },
+  "JianyingPro": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\JianyingPro",
+   "bytes": 2549199769,
+   "files": 24757
+  },
+  "Chrome_Cache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Google\\Chrome",
+   "bytes": 2235957698,
+   "files": 7319
+  },
+  "CloudMusic": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\NetEase\\CloudMusic",
+   "bytes": 1537720611,
+   "files": 414
+  },
+  "sogoupdf": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\sogoupdf",
+   "bytes": 1308022076,
+   "files": 1716
+  },
+  "Local_Temp": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Temp",
+   "bytes": 4149878627,
+   "files": 1698
+  },
+  "DingTalk": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\DingTalk_133",
+   "bytes": 892995753,
+   "files": 5820
+  },
+  "DingTalk_Roaming": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\DingTalk",
+   "bytes": 1052318213,
+   "files": 1438
+  },
+  "SodaMusic": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\SodaMusic",
+   "bytes": 996859787,
+   "files": 1395
+  },
+  "YY_duowan": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\duowan",
+   "bytes": 4144658155,
+   "files": 8774
+  },
+  "WPS_addons": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\kingsoft\\wps\\addons",
+   "bytes": 2699315583,
+   "files": 49899
+  },
+  "xwechat": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\xwechat",
+   "bytes": 7100440737,
+   "files": 14842
+  },
+  "WeChat_old": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\WeChat",
+   "bytes": 1093330305,
+   "files": 1777
+  }
+ }
+}

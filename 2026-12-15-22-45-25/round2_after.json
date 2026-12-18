@@ -1,0 +1,66 @@
+{
+ "captured_at": "2026-12-16 12:14:42",
+ "disk": {
+  "total": 214749409280,
+  "used": 150452465664,
+  "free": 64296943616
+ },
+ "items": {
+  "Doubao": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Doubao",
+   "bytes": 3542695570,
+   "files": 32667
+  },
+  "Qianwen": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Qianwen",
+   "bytes": 2724928743,
+   "files": 42921
+  },
+  "WeChat_old_XPlugin": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\WeChat\\XPlugin",
+   "bytes": 406147392,
+   "files": 257
+  },
+  "CCVoiceHub": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\CCVoiceHub",
+   "bytes": 1517516,
+   "files": 42
+  },
+  "CrashDumps": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\CrashDumps",
+   "bytes": 0,
+   "files": 0
+  },
+  "pip_cache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\pip\\cache",
+   "bytes": 0,
+   "files": 0
+  },
+  "QClaw_Download": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\QClaw\\Download",
+   "bytes": 0,
+   "files": 0
+  },
+  "QQ_Partitions": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\QQ\\Partitions",
+   "bytes": 22417384,
+   "files": 587
+  },
+  "Edge_Default": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default",
+   "bytes": 32095173,
+   "files": 313
+  },
+  "WebCache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Microsoft\\Windows\\WebCache",
+   "bytes": 50348032,
+   "files": 4
+  },
+  "QQPCMgr": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\QQPCMgr\\radiumv3",
+   "bytes": 0,
+   "files": 0
+  }
+ },
+ "winsxs": 8077953972
+}

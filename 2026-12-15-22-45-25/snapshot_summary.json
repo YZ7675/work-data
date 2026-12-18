@@ -1,0 +1,149 @@
+{
+ "before_captured": "2026-12-15 23:54:44",
+ "after_captured": "2026-12-16 00:25:01",
+ "disk_before": {
+  "total": 214749409280,
+  "used": 192142049280,
+  "free": 22607360000
+ },
+ "disk_after": {
+  "total": 214749409280,
+  "used": 190000148480,
+  "free": 24749260800
+ },
+ "rows": [
+  {
+   "key": "NewBeeBoxCache",
+   "path": "C:\\Users\\derek\\AppData\\Local\\Programs\\NewBeeBoxCache",
+   "before": 6665004249,
+   "after": 0,
+   "saved": 6665004249
+  },
+  {
+   "key": "xwechat",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\xwechat",
+   "before": 7100440737,
+   "after": 3318252539,
+   "saved": 3782188198
+  },
+  {
+   "key": "QNCEF_Temp",
+   "path": "C:\\Users\\derek\\AppData\\Local\\QNCEF1301Temp1",
+   "before": 3662999906,
+   "after": 0,
+   "saved": 3662999906
+  },
+  {
+   "key": "YY_duowan",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\duowan",
+   "before": 4144658155,
+   "after": 520085709,
+   "saved": 3624572446
+  },
+  {
+   "key": "Local_Temp",
+   "path": "C:\\Users\\derek\\AppData\\Local\\Temp",
+   "before": 4149878627,
+   "after": 573565129,
+   "saved": 3576313498
+  },
+  {
+   "key": "Ali1688_Update",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Ali1688Workbench\\Update",
+   "before": 2798841954,
+   "after": 0,
+   "saved": 2798841954
+  },
+  {
+   "key": "aliworkbench_Update",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\aliworkbench\\Update",
+   "before": 2441300171,
+   "after": 0,
+   "saved": 2441300171
+  },
+  {
+   "key": "JianyingPro",
+   "path": "C:\\Users\\derek\\AppData\\Local\\JianyingPro",
+   "before": 2549199769,
+   "after": 110372900,
+   "saved": 2438826869
+  },
+  {
+   "key": "WPS_addons",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\kingsoft\\wps\\addons",
+   "before": 2699315583,
+   "after": 534639618,
+   "saved": 2164675965
+  },
+  {
+   "key": "CloudMusic",
+   "path": "C:\\Users\\derek\\AppData\\Local\\NetEase\\CloudMusic",
+   "before": 1537720611,
+   "after": 89234032,
+   "saved": 1448486579
+  },
+  {
+   "key": "Chrome_Cache",
+   "path": "C:\\Users\\derek\\AppData\\Local\\Google\\Chrome",
+   "before": 2235957698,
+   "after": 862800979,
+   "saved": 1373156719
+  },
+  {
+   "key": "SodaMusic",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\SodaMusic",
+   "before": 996859787,
+   "after": 22586148,
+   "saved": 974273639
+  },
+  {
+   "key": "NewBeeBox_Roaming",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\NewBeeBox",
+   "before": 1451176169,
+   "after": 563583826,
+   "saved": 887592343
+  },
+  {
+   "key": "sogoupdf",
+   "path": "C:\\Users\\derek\\AppData\\Local\\sogoupdf",
+   "before": 1308022076,
+   "after": 478451783,
+   "saved": 829570293
+  },
+  {
+   "key": "DingTalk",
+   "path": "C:\\Users\\derek\\AppData\\Local\\DingTalk_133",
+   "before": 892995753,
+   "after": 153056343,
+   "saved": 739939410
+  },
+  {
+   "key": "DingTalk_Roaming",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\DingTalk",
+   "before": 1052318213,
+   "after": 530729524,
+   "saved": 521588689
+  },
+  {
+   "key": "WeChat_old",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\WeChat",
+   "before": 1093330305,
+   "after": 1093330305,
+   "saved": 0
+  },
+  {
+   "key": "LarkShell",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\LarkShell",
+   "before": 0,
+   "after": 379458717,
+   "saved": -379458717
+  },
+  {
+   "key": "doudian",
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\抖店工作台",
+   "before": 0,
+   "after": 514366741,
+   "saved": -514366741
+  }
+ ]
+}

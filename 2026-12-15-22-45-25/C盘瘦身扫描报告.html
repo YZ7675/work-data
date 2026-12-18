@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C 盘瘦身扫描报告 · 2026-12-15</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e7ef; --text:#1c2330; --muted:#6b7588;
+    --green:#16a34a; --orange:#ea8a1e; --red:#dc3d3d; --grey:#8b95a5; --blue:#2f6fed;
+    --bar-track:#eef1f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13px}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+  .b-green{background:var(--green)} .b-orange{background:var(--orange)} .b-red{background:var(--red)} .b-grey{background:var(--grey)} .b-blue{background:var(--blue)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
+  .card h2{font-size:17px;margin:0 0 4px}
+  .card .desc{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .kpi .k{font-size:12px;color:var(--muted)}
+  .kpi .v{font-size:24px;font-weight:700;margin:2px 0}
+  .kpi .d{font-size:12px;color:var(--muted)}
+  .diskbar{height:26px;border-radius:8px;overflow:hidden;display:flex;height:30px;font-size:12px;font-weight:600;color:#fff;line-height:30px}
+  .diskbar .used{background:linear-gradient(90deg,#e2574c,#d23c3c);text-align:right;padding-right:10px}
+  .diskbar .free{background:#2aa56a;text-align:left;padding-left:10px;flex:1}
+  .legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin-top:8px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+  .bar-row{display:grid;grid-template-columns:250px 1fr 92px 30px;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+  .bar-row .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-row .name small{color:var(--muted);font-size:11px;margin-left:6px}
+  .bar-row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .track{height:14px;background:var(--bar-track);border-radius:7px;overflow:hidden}
+  .fill{height:100%;border-radius:7px;background:var(--blue)}
+  .f-green{background:#2aa56a}.f-orange{background:#ef9a2a}.f-red{background:#d9554a}.f-grey{background:#8b95a5}.f-blue{background:#2f6fed}
+  .bar-row .ico{font-size:14px;text-align:center;font-weight:700}
+  .ico-g{color:var(--green)} .ico-o{color:var(--orange)} .ico-r{color:var(--red)} .ico-grey{color:var(--grey)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px 8px;font-size:12px}
+  td{padding:8px;border-bottom:1px solid #f0f2f6;vertical-align:top}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .path{color:var(--muted);font-size:12px;font-family:Consolas,monospace}
+  .plan{display:grid;grid-template-columns:46px 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .plan:last-child{border-bottom:none}
+  .plan .no{width:46px;height:46px;border-radius:12px;background:#eef3ff;color:var(--blue);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .plan h3{margin:0 0 2px;font-size:15px}
+  .plan .gain{color:var(--green);font-weight:700;font-size:13px;margin-left:6px}
+  .plan ul{margin:6px 0 0 18px;padding:0;font-size:13px;color:#3a4457}
+  .plan li{margin:3px 0}
+  .tag{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;margin-right:6px;font-weight:600}
+  .t-safe{background:#e6f7ed;color:#0f7a3c}.t-care{background:#fff3e2;color:#b4690e}.t-manual{background:#fdeaea;color:#b32424}
+  .note{background:#f6f8fc;border-left:3px solid var(--blue);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;color:#36415a;margin-top:12px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
+  @media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.bar-row{grid-template-columns:150px 1fr 72px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>C 盘瘦身扫描报告</h1>
+    <div class="sub">扫描时间：2026-12-15 23:39（只读扫描，未删除/未修改任何文件）· 机器：Windows · 用户目录 91.73 GB</div>
+  </div>
+  <div>
+    <span class="badge b-red">C 盘使用率 89.4%</span>
+    <span class="badge b-blue">已出执行方案</span>
+  </div>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><div class="k">C 盘总容量</div><div class="v">200.0 GB</div><div class="d">214,749,409,280 字节</div></div>
+  <div class="kpi"><div class="k">已使用</div><div class="v" style="color:#d23c3c">178.9 GB</div><div class="d">89.4% 已占用</div></div>
+  <div class="kpi"><div class="k">剩余可用</div><div class="v" style="color:#16a34a">21.1 GB</div><div class="d">10.6%，已接近爆红</div></div>
+  <div class="kpi"><div class="k">用户目录占比</div><div class="v">91.7 GB</div><div class="d">占已用空间一半以上</div></div>
+</section>
+
+<section class="card">
+  <h2>C 盘容量概览</h2>
+  <div class="desc">红色为已用，绿色为剩余。可用空间只剩两成不到，系统更新、虚拟内存扩展和软件缓存增长时容易直接写满报错。</div>
+  <div class="diskbar">
+    <div class="used" style="width:89.4%">已用 178.9 GB</div>
+    <div class="free">可用 21.1 GB</div>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:#d23c3c"></i>已使用 178.9 GB</span>
+    <span><i class="dot" style="background:#2aa56a"></i>可用 21.1 GB</span>
+    <span>系统盘：C:\</span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>一、C 盘各区域占用排行（哪里被吃掉了）</h2>
+  <div class="desc">下面按占用体积从大到小排列，圆点颜色是清理风险：<b style="color:#0f7a3c">绿=放心清</b> · <b style="color:#b4690e">橙=可清/需留意</b> · <b style="color:#b32424">红=需手动确认/谨慎</b> · <b style="color:#6b7588">灰=系统与程序本体</b></div>
+
+  <div class="bar-row"><div class="name">pagefile.sys（虚拟内存文件）</div><div class="track"><div class="fill f-grey" style="width:100%"></div></div><div class="val">22.51 GB</div><div class="ico ico-grey">●</div></div>
+  <div class="bar-row"><div class="name">用户目录 AppData\Local <small>应用缓存/数据</small></div><div class="track"><div class="fill f-orange" style="width:89.1%"></div></div><div class="val">45.22 GB</div><div class="ico ico-o">●</div></div>
+  <div class="bar-row"><div class="name">用户目录 AppData\Roaming <small>应用配置/数据</small></div><div class="track"><div class="fill f-red" style="width:68.1%"></div></div><div class="val">34.55 GB</div><div class="ico ico-r">●</div></div>
+  <div class="bar-row"><div class="name">用户其他文件 <small>下载/文档/工作区/桌面</small></div><div class="track"><div class="fill f-orange" style="width:22.0%"></div></div><div class="val">11.16 GB</div><div class="ico ico-o">●</div></div>
+  <div class="bar-row"><div class="name">Windows\WinSxS（系统组件库）</div><div class="track"><div class="fill f-grey" style="width:14.8%"></div></div><div class="val">7.52 GB</div><div class="ico ico-grey">●</div></div>
+  <div class="bar-row"><div class="name">Program Files (x86)</div><div class="track"><div class="fill f-grey" style="width:11.4%"></div></div><div class="val">5.78 GB</div><div class="ico ico-grey">●</div></div>
+  <div class="bar-row"><div class="name">Program Files</div><div class="track"><div class="fill f-grey" style="width:9.6%"></div></div><div class="val">4.85 GB</div><div class="ico ico-grey">●</div></div>
+  <div class="bar-row"><div class="name">ProgramData（公共程序数据）</div><div class="track"><div class="fill f-grey" style="width:8.7%"></div></div><div class="val">4.39 GB</div><div class="ico ico-grey">●</div></div>
+  <div class="bar-row"><div class="name">其他目录（游戏/系统文件等）</div><div class="track"><div class="fill f-grey" style="width:16.0%"></div></div><div class="val">~8.1 GB</div><div class="ico ico-grey">●</div></div>
+  <div class="note">关键发现：<b>真正把 C 盘吃满的不是 Windows 系统本身，而是「用户目录 91.7 GB + 虚拟内存 22.5 GB」</b>，其中 AppData 两个目录就占了 79.8 GB，里面绝大多数是各类软件的缓存、更新包和旧数据。</div>
+</section>
+
+<section class="card">
+  <h2>二、AppData 里谁最占地方（Top 20）</h2>
+  <div class="desc">只列大于 0.4 GB 的目录。风险标记：绿=缓存/临时/更新包，可放心清；橙=应用数据，清理前确认；红=可能是聊天记录/办公数据，务必保留。</div>
+  <table>
+    <thead><tr><th>目录（AppData 下）</th><th class="num">占用</th><th>性质判断</th><th>风险</th></tr></thead>
+    <tbody>
+      <tr><td>Local\Programs\NewBeeBoxCache</td><td class="num">6.21 GB</td><td>NewBeeBox 缓存（模块 5.02G + 下载包 0.83G）</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Roaming\Tencent\xwechat</td><td class="num">6.61 GB</td><td>微信 4.x 数据（用户 2.20G、web 1.45G、日志 1.12G、更新包 1.01G）</td><td><span class="tag t-manual">红</span>慎删</td></tr>
+      <tr><td>Local\Doubao</td><td class="num">5.03 GB</td><td>豆包客户端数据（User Data 5.04G）</td><td><span class="tag t-care">橙</span>需确认</td></tr>
+      <tr><td>Roaming\LarkShell</td><td class="num">4.41 GB</td><td>飞书数据（aha\users 4.30G，2026-11-18 后未更新）</td><td><span class="tag t-manual">红</span>慎删</td></tr>
+      <tr><td>Local\Qianwen</td><td class="num">3.90 GB</td><td>通义千问客户端数据（qwen-agent 2.16G、Default 1.38G）</td><td><span class="tag t-care">橙</span>需确认</td></tr>
+      <tr><td>Roaming\duowan\yy</td><td class="num">3.86 GB</td><td>YY 语音：商店/缓存/日志 约 2.5G 可清</td><td><span class="tag t-care">橙</span>可清</td></tr>
+      <tr><td>Roaming\kingsoft\wps</td><td class="num">2.73 GB</td><td>WPS 插件与加载项（addons\pool 2.02G）</td><td><span class="tag t-care">橙</span>可清</td></tr>
+      <tr><td>Local\QNCEF1301Temp1</td><td class="num">3.41 GB</td><td>千牛工作台临时缓存（instance_1~4，约 60000 个文件）</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Roaming\Ali1688Workbench\Update</td><td class="num">2.61 GB</td><td>1688 工作台更新包</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Roaming\抖店工作台\Partitions</td><td class="num">2.11 GB</td><td>抖店工作台分区缓存（Cache 1.47G）</td><td><span class="tag t-care">橙</span>可清</td></tr>
+      <tr><td>Roaming\aliworkbench\Update</td><td class="num">2.27 GB</td><td>千牛工作台更新包</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Local\JianyingPro</td><td class="num">2.37 GB</td><td>剪映：Log 1.44G + Cache 0.83G</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Local\Google\Chrome</td><td class="num">2.07 GB</td><td>Chrome 缓存（Service Worker 0.80G、Cache 0.25G、Code Cache 0.22G）</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Local\NetEase\CloudMusic</td><td class="num">1.43 GB</td><td>网易云音乐 Cache</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Local\sogoupdf</td><td class="num">1.22 GB</td><td>搜狗 PDF 更新包（ktool_update 0.47G、update 0.31G）</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Local\Programs\NewBeeBox</td><td class="num">2.85 GB</td><td>NewBeeBox 程序本体</td><td><span class="tag t-grey">灰</span>程序</td></tr>
+      <tr><td>Roaming\Angry / Ali1688...其他更新器</td><td class="num">~2.5 GB</td><td>各客户端 updater 缓存（@xxx-updater 等）</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Local\DingTalk_133 + Roaming\DingTalk</td><td class="num">1.81 GB</td><td>钉钉缓存 + 同步升级包</td><td><span class="tag t-care">橙</span>可清</td></tr>
+      <tr><td>Roaming\NewBeeBox</td><td class="num">1.35 GB</td><td>NewBeeBox 缓存与备份插件</td><td><span class="tag t-safe">绿</span>可清</td></tr>
+      <tr><td>Local\Microsoft</td><td class="num">2.09 GB</td><td>Edge/OneDrive/Windows 系统缓存</td><td><span class="tag t-care">橙</span>部分可清</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>三、其他值得注意的占用</h2>
+  <table>
+    <thead><tr><th>位置</th><th class="num">占用</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>C:\pagefile.sys</td><td class="num">22.51 GB</td><td>虚拟内存（页面文件），可调小或迁移到其他盘，但会影响系统稳定性，需谨慎</td></tr>
+      <tr><td>用户\Downloads（下载）</td><td class="num">2.34 GB</td><td>下载文件，看有无旧安装包/视频可删</td></tr>
+      <tr><td>用户\.workbuddy + WorkBuddy</td><td class="num">3.40 GB</td><td>WorkBuddy 会话缓存与工作区（别乱删，可单独清理旧会话）</td></tr>
+      <tr><td>用户\.cache / .codex / .agent-hub / .deskclaw 等</td><td class="num">~3.0 GB</td><td>各类 AI 工具缓存目录，可让工具自清</td></tr>
+      <tr><td>C:\Windows\WinSxS</td><td class="num">7.52 GB</td><td>系统组件库，可用 `Dism /Online /Cleanup-Image /StartComponentCleanup` 清理旧组件，不要手动删</td></tr>
+      <tr><td>C:\Windows\Temp / SoftwareDistribution</td><td class="num">0.08 GB</td><td>系统临时文件，已很小，随手清即可</td></tr>
+      <tr><td>C:\$Recycle.Bin（回收站）</td><td class="num">0.16 GB</td><td>回收站，清空即可</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>四、执行方案（按「省心程度 → 收益」排序）</h2>
+  <div class="desc">以下方案我还没执行，你确认哪些要做，我再动手。每项都标了预计释放空间，合计可释放约 <b>45~55 GB</b>。</div>
+
+  <div class="plan"><div class="no">1</div><div>
+    <h3>第一档 · 零风险缓存清理 <span class="gain">预计释放 ≈ 22 GB</span></h3>
+    <ul>
+      <li>千牛临时缓存 <code>Local\QNCEF1301Temp1</code>（3.41G，建议先关掉千牛）</li>
+      <li>1688/千牛工作台更新包 <code>Ali1688Workbench\Update</code> + <code>aliworkbench\Update</code>（4.88G）</li>
+      <li>NewBeeBox 缓存 <code>Programs\NewBeeBoxCache</code> + <code>Roaming\NewBeeBox</code>（约 7.5G，程序本体不动）</li>
+      <li>剪映日志与缓存（2.37G）、Chrome 缓存（2.07G）、网易云音乐缓存（1.43G）</li>
+      <li>搜狗 PDF 更新包（1.22G）、各客户端 updater 缓存（约 2.5G）</li>
+      <li><code>AppData\Local\Temp</code> 里的旧更新包（3.86G，跳过正在使用的文件）</li>
+    </ul>
+  </div></div>
+
+  <div class="plan"><div class="no">2</div><div>
+    <h3>第二档 · 应用内清理（更安全的方式） <span class="gain">预计释放 ≈ 8~12 GB</span></h3>
+    <ul>
+      <li>微信：打开微信 → 设置 → 存储空间管理，清理「缓存」；<b>不要</b>清聊天记录（数据在 Roaming\Tencent\xwechat 与 WeChat 两个目录，约 7.6G）</li>
+      <li>飞书：设置里清缓存；<code>LarkShell\aha\users</code> 4.3G 是账号数据，若不用可卸载飞书或手动确认后删</li>
+      <li>YY 语音：清理缓存/商店（约 2.5G）；WPS 插件池 2.02G 可清</li>
+      <li>豆包 / 通义千问 / 剪映：在各自设置里清缓存，不动登录态和数据</li>
+    </ul>
+  </div></div>
+
+  <div class="plan"><div class="no">3</div><div>
+    <h3>第三档 · 系统级清理（需管理员 PowerShell） <span class="gain">预计释放 ≈ 8~10 GB</span></h3>
+    <ul>
+      <li>组件清理：<code>Dism /Online /Cleanup-Image /StartComponentCleanup</code>（清 WinSxS 旧组件，可回收数 GB）</li>
+      <li>清空回收站（0.16G）+ Windows 更新缓存 <code>SoftwareDistribution\Download</code></li>
+      <li>虚拟内存 <code>pagefile.sys</code> 22.5G：可调小（如固定 8~16G）或迁移到 D 盘，能释放 10G 左右，但属于系统设置改动，我建议放到最后做</li>
+    </ul>
+  </div></div>
+
+  <div class="plan"><div class="no">4</div><div>
+    <h3>第四档 · 不清理、直接搬家/卸载 <span class="gain">预计释放 5~20 GB</span></h3>
+    <ul>
+      <li>看 <code>Downloads</code>、<code>Desktop</code>、<code>WorkBuddy</code> 里有不用的素材/安装包，移到 D 盘或删掉</li>
+      <li>不常用的大软件（如 1688 工作台、抖店工作台等若已用不到）直接卸载</li>
+      <li>把剪映草稿/微信文件目录改到 D 盘</li>
+    </ul>
+  </div></div>
+
+  <div class="note"><b>安全提示：</b>我的扫描是只读的，没有删任何东西。执行前建议先关掉相关软件（千牛、1688、NewBeeBox、微信、飞书等），删缓存只删各软件的 Cache/Log/Update 目录，<b>聊天记录、账号数据、文档一律不动</b>。你告诉我选哪几档，我就按方案执行并在完成后复扫给你对比。</div>
+</section>
+
+<footer>数据来源：本机只读扫描（2026-12-15 23:39–23:45）· 本机快照 cdisk_before.json · 报告为离线分析，不代表已执行清理</footer>
+</div>
+</body>
+</html>

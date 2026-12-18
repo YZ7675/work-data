@@ -1,0 +1,117 @@
+﻿=== 时间范围: 2026-11-12 10:00 至今 ===
+错误/警告总记录数: 747
+
+=== 按 Provider + 事件ID 聚合 (Top 30) ===
+   373 次 | Microsoft-Windows-DistributedCOM / ID=10005 / 错误 | 最近 11-16 10:47 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+   122 次 | Microsoft-Windows-DistributedCOM / ID=10016 / 警告 | 最近 11-19 09:54 | 应用程序-特定 权限设置并未向在应用程序容器 不可用 SID (不可用)中运行的地址 LocalHost (使用 LRPC) 中的用户 DESKTOP-MRTBV9A\derek SID (S-1-5
+    60 次 | Microsoft-Windows-DistributedCOM / ID=10010 / 错误 | 最近 11-18 21:53 | 服务器 Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter 没有在要求的超时时间内向 DCOM 注册。
+    35 次 | SideBySide / ID=78 / 错误 | 最近 11-16 11:50 | 生成“D:\电脑管家\QQPCMgr\18.1.30302.212\QQPCTray.exe”的激活上下文失败。在指令清单或策略文件“”的第 行中出现错误。 应用程序所需的组件版本与已处于活动状态的另
+    21 次 | Service Control Manager / ID=7001 / 错误 | 最近 11-16 10:47 | 与 NcaSvc 服务相依的 iphlpsvc 服务因下列错误而无法启动: 依赖服务或组无法启动。
+    21 次 | Microsoft-Windows-TPM-WMI / ID=1796 / 错误 | 最近 11-19 06:00 | 安全启动更新无法更新安全启动变量，错误为 此计算机上未启用安全启动。。有关详细信息，请参阅 https://go.microsoft.com/fwlink/?linkid=2169931
+    16 次 | Application Error / ID=1000 / 错误 | 最近 11-19 00:59 | 错误应用程序名称: Wow.exe，版本: 160.1.7093.8，时间戳: 0x6af601c8 错误模块名称: amdxx64.dll，版本: 32.0.21045.16010，时间戳: 0x6
+    12 次 | Microsoft-Windows-WMI / ID=63 / 警告 | 最近 11-16 10:47 | 已在 Windows Management Instrumentation 命名空间 root\Intel_ME 中注册提供程序 IntelMEProv 以使用 LocalSystem 帐户。此帐户是
+    12 次 | Service Control Manager / ID=7023 / 错误 | 最近 11-16 10:49 | 无法检索事件消息文本。
+     8 次 | CodexSandboxService.OpenAI.Codex / ID=1003 /  | 最近 11-16 10:47 | 
+     8 次 | Windows App Runtime / ID=22 /  | 最近 11-17 18:23 | 
+     5 次 | Microsoft-Windows-AppModel-State / ID=21 / 警告 | 最近 11-16 10:47 | 对程序包 Microsoft.MicrosoftPCManager_8wekyb3d8bbwe 进行的操作 Current 的修复出现错误 -2147024894，返回错误代码: -214702489
+     5 次 | Microsoft-Windows-AppModel-State / ID=24 / 警告 | 最近 11-16 10:47 | 对程序包 Microsoft.MicrosoftPCManager_8wekyb3d8bbwe 进行的操作 Current 的状态位置修复出现错误 -2147024894，返回了错误代码: -2147
+     5 次 | Microsoft-Windows-AppModel-State / ID=23 / 警告 | 最近 11-16 10:47 | 由于对程序包 Microsoft.MicrosoftPCManager_8wekyb3d8bbwe 进行的操作 Current 遇到错误 -2147024894，已触发对状态位置的修复。
+     5 次 | Microsoft-Windows-AppModel-State / ID=20 / 警告 | 最近 11-16 10:47 | 由于对程序包 Microsoft.MicrosoftPCManager_8wekyb3d8bbwe 进行的操作 Current 命中错误 -2147024894，已触发修复。
+     4 次 | Service Control Manager / ID=7000 / 错误 | 最近 11-16 10:47 | 由于下列错误，MarvisSvr 服务启动失败: 系统找不到指定的文件。
+     4 次 | Microsoft-Windows-Dhcp-Client / ID=1004 / 错误 | 最近 11-16 10:47 | 停止 Dhcpv4 客户端服务时出错。错误代码为 0x6D9。关机标记值为 0
+     4 次 | Microsoft-Windows-DHCPv6-Client / ID=1004 / 错误 | 最近 11-16 10:47 | 停止 Dhcpv6 客户端服务时出错。错误代码为 0x6D9。关闭标记值为 0。
+     4 次 | Microsoft-Windows-Kernel-PnP / ID=219 / 警告 | 最近 11-16 10:47 | 为设备 ROOT\DISPLAY\0000 加载驱动程序 \Driver\WudfRd 失败。
+     4 次 | Microsoft-Windows-WLAN-AutoConfig / ID=10002 / 警告 | 最近 11-16 10:46 | WLAN 扩展模块已停止。 模块路径: C:\Windows\system32\IntelIHVRouter14.dll
+     3 次 | Microsoft-Windows-Perflib / ID=1023 / 错误 | 最近 11-16 11:30 | Windows 无法加载可扩展计数器 DLL“C:\Windows\system32\sysmain.dll”(Win32 错误代码 找不到指定的模块。)。
+     3 次 | Microsoft-Windows-Perflib / ID=1008 / 警告 | 最近 11-16 11:30 | DLL“C:\Windows\System32\bitsperf.dll”中“BITS”服务的 Open 过程失败，错误代码为 系统找不到指定的文件。。此服务的性能数据将不可用。
+     3 次 | Microsoft-Windows-WindowsUpdateClient / ID=20 / 错误 | 最近 11-18 19:03 | 安装失败: Windows 安装下列更新失败，错误为 0x80073D02: 9P5Z076K079H-MicrosoftCorporationII.WinAppRuntime.Singleton。
+     2 次 | Service Control Manager / ID=7034 / 错误 | 最近 11-16 18:37 | 服务 QQPCMgr RTP Service 意外停止。这发生了 1 次。
+     2 次 | Microsoft-Windows-Time-Service / ID=134 / 警告 | 最近 11-19 04:31 | NtpClient 无法将手动对等机设置为用作时间源，因为“time.windows.com,0x9”上出现 DNS 解析错误。NtpClient 将在 15 分钟后重试，此后重试间隔增加一倍。错误为
+     1 次 | VSS / ID=13 / 错误 | 最近 11-16 10:46 | 卷影复制服务信息: 无法启动 CLSID 为 {4e14fba2-2e22-11d1-9964-00c04fbbb345} 、名称为 CEventSystem 的 COM 服务器。[0x8007045
+     1 次 | Microsoft-Windows-Search / ID=10023 / 警告 | 最近 11-13 21:46 | 协议主机进程 29804 没有响应并且正在被强制中止{筛选器主机进程 29308}。
+     1 次 | Microsoft-Windows-RestartManager / ID=10010 / 警告 | 最近 11-15 11:40 | 无法重新启动应用程序“C:\Windows\explorer.exe”(pid 6396) - 应用程序 SID 与指挥者 SID 不匹配。。
+     1 次 | Service Control Manager / ID=7031 / 错误 | 最近 11-16 10:47 | Edrservice 服务意外地终止，这种情况已经出现了 1 次。以下的修正操作将在 120000 毫秒内运行: 重新启动服务。
+     1 次 | Application Hang / ID=1002 / 错误 | 最近 11-19 09:57 | 程序 explorer.exe 版本 10.0.19041.5487 已停止与 Windows 交互并关闭。若要查看是否有关于该问题的详细信息，请检查“安全性与维护”控制面板中的问题历史记录。 进程 
+
+=== Critical / Error 明细 (最近80条) ===
+明细条数: 578
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Service Control Manager | ID=7000 | 由于下列错误，MarvisSvr 服务启动失败: 系统找不到指定的文件。
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Service Control Manager | ID=7001 | 与 WinHttpAutoProxySvc 服务相依的 Dhcp 服务因下列错误而无法启动: 终结点映射器中没有更多的终结点可用。
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:06 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:07 | 错误 | Service Control Manager | ID=7001 | 与 NcaSvc 服务相依的 iphlpsvc 服务因下列错误而无法启动: 依赖服务或组无法启动。
+11-16 10:47:07 | 错误 | Service Control Manager | ID=7001 | 与 iphlpsvc 服务相依的 WinHttpAutoProxySvc 服务因下列错误而无法启动: 依赖服务或组无法启动。
+11-16 10:47:07 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:07 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:07 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:07 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:07 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:07 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:07 | 错误 | Microsoft-Windows-DistributedCOM | ID=10005 | DCOM 在尝试使用参数“不可用”启动服务 netprofm 以运行服务器: {A47979D2-C419-11D9-A5B4-001185AD2B89} 时遇到错误“1068”
+11-16 10:47:09 |  | CodexSandboxService.OpenAI.Codex | ID=1003 | 
+11-16 10:47:09 |  | CodexSandboxService.OpenAI.Codex | ID=1003 | 
+11-16 10:47:35 | 错误 | Service Control Manager | ID=7031 | Edrservice 服务意外地终止，这种情况已经出现了 1 次。以下的修正操作将在 120000 毫秒内运行: 重新启动服务。
+11-16 10:49:07 | 错误 | Microsoft-Windows-TPM-WMI | ID=1796 | 安全启动更新无法更新安全启动变量，错误为 此计算机上未启用安全启动。。有关详细信息，请参阅 https://go.microsoft.com/fwlink/?linkid=2169931
+11-16 10:49:11 | 错误 | Service Control Manager | ID=7023 | 无法检索事件消息文本。
+11-16 10:51:06 | 错误 | Microsoft-Windows-TPM-WMI | ID=1796 | 安全启动更新无法更新安全启动变量，错误为 此计算机上未启用安全启动。。有关详细信息，请参阅 https://go.microsoft.com/fwlink/?linkid=2169931
+11-16 11:30:45 | 错误 | Microsoft-Windows-Perflib | ID=1023 | Windows 无法加载可扩展计数器 DLL“C:\Windows\system32\sysmain.dll”(Win32 错误代码 找不到指定的模块。)。
+11-16 11:30:50 |  | Windows App Runtime | ID=22 | 
+11-16 11:50:57 | 错误 | SideBySide | ID=78 | 生成“D:\电脑管家\QQPCMgr\18.1.30302.212\QQPCTray.exe”的激活上下文失败。在指令清单或策略文件“”的第 行中出现错误。 应用程序所需的组件版本与已处于活动状态的另一个组件版本冲突。 冲突的组件包括: 组件 1: C:\Windows\WinSxS\manifests\amd64_m
+11-16 15:15:25 | 错误 | Microsoft-Windows-DistributedCOM | ID=10010 | 服务器 Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter 没有在要求的超时时间内向 DCOM 注册。
+11-16 16:42:59 | 错误 | Application Error | ID=1000 | 错误应用程序名称: Wow.exe，版本: 160.1.7093.8，时间戳: 0x6af601c8 错误模块名称: amdxx64.dll，版本: 32.0.21045.16010，时间戳: 0x6ac74505 异常代码: 0xc0000409 错误偏移量: 0x0000000000dc4e95 错误进程 ID: 
+11-16 17:17:20 | 错误 | Microsoft-Windows-DistributedCOM | ID=10010 | 服务器 Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter 没有在要求的超时时间内向 DCOM 注册。
+11-16 18:00:01 | 错误 | Microsoft-Windows-TPM-WMI | ID=1796 | 安全启动更新无法更新安全启动变量，错误为 此计算机上未启用安全启动。。有关详细信息，请参阅 https://go.microsoft.com/fwlink/?linkid=2169931
+11-16 18:37:24 | 错误 | Service Control Manager | ID=7034 | 服务 QQPCMgr RTP Service 意外停止。这发生了 1 次。
+11-17 06:00:00 | 错误 | Microsoft-Windows-TPM-WMI | ID=1796 | 安全启动更新无法更新安全启动变量，错误为 此计算机上未启用安全启动。。有关详细信息，请参阅 https://go.microsoft.com/fwlink/?linkid=2169931
+11-17 08:50:16 |  | Windows App Runtime | ID=22 | 
+11-17 13:43:38 | 错误 | Microsoft-Windows-DistributedCOM | ID=10010 | 服务器 Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter 没有在要求的超时时间内向 DCOM 注册。
+11-17 17:23:39 | 错误 | Application Error | ID=1000 | 错误应用程序名称: Wow.exe，版本: 160.1.7093.8，时间戳: 0x6af601c8 错误模块名称: amdxx64.dll，版本: 32.0.21045.16010，时间戳: 0x6ac74505 异常代码: 0xc0000409 错误偏移量: 0x0000000000dc4e95 错误进程 ID: 
+11-17 18:00:00 | 错误 | Microsoft-Windows-TPM-WMI | ID=1796 | 安全启动更新无法更新安全启动变量，错误为 此计算机上未启用安全启动。。有关详细信息，请参阅 https://go.microsoft.com/fwlink/?linkid=2169931
+11-17 18:13:19 | 错误 | Application Error | ID=1000 | 错误应用程序名称: handinput.exe，版本: 1.0.0.0，时间戳: 0x6af2e177 错误模块名称: singleEngine.dll_unloaded，版本: 8.9.0.0，时间戳: 0x58c8bb19 异常代码: 0xc0000005 错误偏移量: 0x00008530 错误进程 ID: 0x
+11-17 18:20:17 |  | Windows App Runtime | ID=22 | 
+11-17 18:23:45 |  | Windows App Runtime | ID=22 | 
+11-17 22:03:09 | 错误 | Microsoft-Windows-DistributedCOM | ID=10010 | 服务器 Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter 没有在要求的超时时间内向 DCOM 注册。
+11-17 23:40:23 | 错误 | Application Error | ID=1000 | 错误应用程序名称: Wow.exe，版本: 160.1.7093.8，时间戳: 0x6af601c8 错误模块名称: amdxx64.dll，版本: 32.0.21045.16010，时间戳: 0x6ac74505 异常代码: 0xc0000409 错误偏移量: 0x0000000000dc4e95 错误进程 ID: 
+11-18 06:00:00 | 错误 | Microsoft-Windows-TPM-WMI | ID=1796 | 安全启动更新无法更新安全启动变量，错误为 此计算机上未启用安全启动。。有关详细信息，请参阅 https://go.microsoft.com/fwlink/?linkid=2169931
+11-18 18:00:00 | 错误 | Microsoft-Windows-TPM-WMI | ID=1796 | 安全启动更新无法更新安全启动变量，错误为 此计算机上未启用安全启动。。有关详细信息，请参阅 https://go.microsoft.com/fwlink/?linkid=2169931
+11-18 19:03:22 | 错误 | Microsoft-Windows-WindowsUpdateClient | ID=20 | 安装失败: Windows 安装下列更新失败，错误为 0x80073D02: 9P5Z076K079H-MicrosoftCorporationII.WinAppRuntime.Singleton。
+11-18 21:53:54 | 错误 | Microsoft-Windows-DistributedCOM | ID=10010 | 服务器 Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter 没有在要求的超时时间内向 DCOM 注册。
+11-19 00:59:03 | 错误 | Application Error | ID=1000 | 错误应用程序名称: Wow.exe，版本: 160.1.7093.8，时间戳: 0x6af601c8 错误模块名称: amdxx64.dll，版本: 32.0.21045.16010，时间戳: 0x6ac74505 异常代码: 0xc0000409 错误偏移量: 0x0000000000dc4e95 错误进程 ID: 
+11-19 06:00:00 | 错误 | Microsoft-Windows-TPM-WMI | ID=1796 | 安全启动更新无法更新安全启动变量，错误为 此计算机上未启用安全启动。。有关详细信息，请参阅 https://go.microsoft.com/fwlink/?linkid=2169931
+11-19 09:57:06 | 错误 | Application Hang | ID=1002 | 程序 explorer.exe 版本 10.0.19041.5487 已停止与 Windows 交互并关闭。若要查看是否有关于该问题的详细信息，请检查“安全性与维护”控制面板中的问题历史记录。 进程 ID: 9ba0 开始时间: 01dd767dae8cdabc 终止时间: 0 应用程序路径: C:\Windows\e

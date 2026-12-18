@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天猫新品上线首周推广方案 · 儿童桌椅类目</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: #f5f6f8;
+    color: #1f2329;
+    line-height: 1.6;
+    padding: 32px 16px 64px;
+  }
+  .page { max-width: 1080px; margin: 0 auto; }
+
+  /* ===== Header ===== */
+  .hero {
+    background: linear-gradient(135deg, #4a0d0d 0%, #7a1f1f 60%, #a83232 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 40px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; right: -60px; top: -60px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .badge-tmall {
+    display: inline-block;
+    background: #c40000;
+    color: #fff;
+    font-size: 13px; font-weight: 600;
+    padding: 4px 14px; border-radius: 999px; letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .badge-assume {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #ffd9c2;
+    font-size: 13px; font-weight: 600;
+    padding: 4px 14px; border-radius: 999px; letter-spacing: 1px;
+  }
+  .hero h1 { font-size: 30px; margin-bottom: 10px; }
+  .hero p.sub { color: #f0d9d5; font-size: 15px; max-width: 760px; }
+  .hero p.sub b { color: #fff; }
+  .hero .meta {
+    margin-top: 18px; font-size: 13px; color: #e0bdb4;
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+
+  /* ===== Sections ===== */
+  section { margin-top: 28px; }
+  .section-title {
+    font-size: 20px; font-weight: 700;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-title .dot {
+    width: 8px; height: 22px; border-radius: 4px; background: #c40000;
+    display: inline-block;
+  }
+  .card {
+    background: #fff; border-radius: 14px; padding: 26px 28px;
+    box-shadow: 0 2px 10px rgba(20,30,60,0.05);
+  }
+
+  /* ===== Target users & selling points ===== */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+  .panel {
+    background: #fff; border-radius: 14px; padding: 24px 26px;
+    box-shadow: 0 2px 10px rgba(20,30,60,0.05);
+    border-top: 4px solid #c40000;
+  }
+  .panel.gold { border-top-color: #d48806; }
+  .panel h3 { font-size: 16px; margin-bottom: 12px; color: #c40000; }
+  .panel.gold h3 { color: #d48806; }
+  .panel ul { list-style: none; }
+  .panel li { padding: 6px 0 6px 22px; position: relative; font-size: 14px; color: #3c414e; }
+  .panel li::before {
+    content: ""; position: absolute; left: 4px; top: 14px;
+    width: 7px; height: 7px; border-radius: 50%; background: #e8c8c3;
+  }
+  .panel li b { color: #1f2329; }
+  .assume-tag {
+    font-size: 11px; color: #d48806; background: #fff7e6;
+    border: 1px solid #ffe1a8; border-radius: 4px; padding: 0 5px;
+    margin-left: 4px; white-space: nowrap;
+  }
+
+  /* ===== Timeline ===== */
+  .timeline { position: relative; padding-left: 8px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 22px; top: 8px; bottom: 8px;
+    width: 3px; background: linear-gradient(#c40000, #f0a39a);
+    border-radius: 2px;
+  }
+  .tl-item { position: relative; padding: 0 0 20px 56px; }
+  .tl-item:last-child { padding-bottom: 4px; }
+  .tl-day {
+    position: absolute; left: 0; top: 0;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #c40000; color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; line-height: 1.15;
+    box-shadow: 0 0 0 4px #f5f6f8;
+  }
+  .tl-item.phase-review .tl-day { background: #d48806; }
+  .tl-item.phase-scale .tl-day { background: #2ba471; }
+  .tl-body {
+    background: #fff; border-radius: 12px; padding: 14px 18px;
+    box-shadow: 0 1px 6px rgba(20,30,60,0.05);
+  }
+  .tl-body .tl-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .tl-body .tl-title { font-size: 15px; font-weight: 700; }
+  .phase-tag {
+    font-size: 11px; padding: 2px 10px; border-radius: 999px; font-weight: 600;
+  }
+  .phase-tag.p0 { background: #fde8e6; color: #c40000; }
+  .phase-tag.p1 { background: #fff3d6; color: #ad6800; }
+  .phase-tag.p2 { background: #e2f5ec; color: #1d7a52; }
+  .tl-body .tl-desc { font-size: 13.5px; color: #555b6b; }
+
+  /* ===== Action table ===== */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 960px;
+  }
+  thead th {
+    background: #4a0d0d; color: #fff; text-align: left;
+    padding: 12px 14px; font-size: 13px; white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 10px 0 0 0; }
+  thead th:last-child { border-radius: 0 10px 0 0; }
+  tbody td {
+    padding: 12px 14px; border-bottom: 1px solid #eef0f5;
+    vertical-align: top; color: #3c414e;
+  }
+  tbody tr:hover { background: #fff8f7; }
+  td.day-cell { font-weight: 700; color: #1f2329; white-space: nowrap; }
+  td .ch {
+    display: inline-block; background: #fdecea; color: #b03030;
+    border-radius: 6px; padding: 1px 8px; font-size: 12px;
+    margin: 0 4px 4px 0; white-space: nowrap;
+  }
+  td .ch.free { background: #e2f5ec; color: #1d7a52; }
+  td .ch.paid { background: #fff3d6; color: #ad6800; }
+  td .metric { color: #1d5cb8; }
+  .cost-note {
+    margin-top: 12px; font-size: 12.5px; color: #8a91a5;
+  }
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12.5px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; color: #555b6b; }
+  .legend i {
+    width: 12px; height: 12px; border-radius: 3px; display: inline-block;
+  }
+
+  /* ===== Principles ===== */
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
+  .principle {
+    background: #fff; border-radius: 12px; padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(20,30,60,0.05);
+  }
+  .principle .num {
+    font-size: 22px; font-weight: 800; color: #c40000; margin-bottom: 6px;
+  }
+  .principle h4 { font-size: 15px; margin-bottom: 6px; }
+  .principle p { font-size: 13px; color: #555b6b; }
+
+  .footer-note {
+    margin-top: 28px; text-align: center; font-size: 12.5px; color: #9aa1b5;
+  }
+  .footer-note b { color: #ad6800; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== 头部 ===== -->
+  <div class="hero">
+    <div class="badge-row">
+      <span class="badge-tmall">天猫店铺 · 新品首周</span>
+      <span class="badge-assume">卖点为类目推断 · 待你确认</span>
+    </div>
+    <h1>新品上线首周 7 天推广方案</h1>
+    <p class="sub">
+      适用产品：<b>儿童幼儿园塑料桌椅类新品</b>（按店铺主营类目推断，具体款式待确认后替换）。
+      策略核心：<b>低成本验证优先</b>——先用免费流量（新品期权重、老客、逛逛、小红书）验证卖点与人群，
+      直通车仅小额测款，确认收藏加购信号后再加码。
+    </p>
+    <div class="meta">
+      <span>📅 周期：上架当日（D1）起 7 天</span>
+      <span>🎯 策略：免费流量验证 → 小额付费测款 → 择优放大</span>
+      <span>💰 首周现金预算：≤ ¥2,000（直通车测款为主，可缩放）</span>
+    </div>
+  </div>
+
+  <!-- ===== 目标用户 & 核心卖点 ===== -->
+  <section>
+    <div class="section-title"><span class="dot"></span>目标用户 × 核心卖点</div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>🎯 目标用户（双人群）</h3>
+        <ul>
+          <li><b>B 端采购：</b>幼儿园 / 托育机构 / 早教中心采购负责人，批量下单，关注安全、耐用、价格阶梯</li>
+          <li><b>C 端家庭：</b>3–6 岁孩子宝妈，单件/小套购买，关注环保、颜值、收纳</li>
+          <li><b>B 端触达：</b>搜索「幼儿园桌椅 批发」类精准词、店铺老客复购、问大家/评价口碑</li>
+          <li><b>C 端触达：</b>逛逛短视频、小红书种草回流搜索、猜你喜欢推荐位</li>
+          <li><b>首周策略：</b>B 端靠精准搜索词验证，C 端靠内容种草验证，分开看数据</li>
+        </ul>
+      </div>
+      <div class="panel gold">
+        <h3>⭐ 核心卖点假设<span class="assume-tag">待确认</span></h3>
+        <ul>
+          <li><b>卖点 A（主打安全）：</b>食品级 PP 材质 / 环保无异味，通过检测（详情页放报告）</li>
+          <li><b>卖点 B（防撞设计）：</b>全圆角打磨、加厚稳固承重，幼儿园高强度使用不变形</li>
+          <li><b>卖点 C（省心）：</b>可叠放收纳、桌面易擦洗，老师/家长打理省力</li>
+          <li><b>验证假设：</b>对 B 端「耐用 + 批量价」更有效，对 C 端「环保无异味」更有效——首周用数据检验</li>
+          <li><b>⚠️ 注意：</b>材质/检测类宣传必须有真实质检报告支撑，避免违规风险</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 首周节奏时间线 ===== -->
+  <section>
+    <div class="section-title"><span class="dot"></span>首周节奏时间线（天猫版）</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-day">D1</div>
+        <div class="tl-body">
+          <div class="tl-head"><span class="tl-title">上架日 · 吃满新品期红利 + 老客激活</span><span class="phase-tag p0">免费流量</span></div>
+          <p class="tl-desc">新品上架卡新品标/新品期权重，店铺资源位全量导流，CRM 唤醒老客，破零单、攒首批基础销量与评价。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">D2</div>
+        <div class="tl-body">
+          <div class="tl-head"><span class="tl-title">内容种草 · 逛逛 + 小红书铺量</span><span class="phase-tag p0">免费流量</span></div>
+          <p class="tl-desc">逛逛发短视频展示使用场景，小红书铺 2–3 篇笔记引导回流搜索品牌词，测试卖点 A/C 的内容吸引力。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">D3</div>
+        <div class="tl-body">
+          <div class="tl-head"><span class="tl-title">直通车小额测款 · 关键词 + 人群验证</span><span class="phase-tag p0">小额付费</span></div>
+          <p class="tl-desc">直通车建测款计划，日预算 200–300 元，精准词 + 长尾词分组，重点看点击率与收藏加购率，不看成交。</p>
+        </div>
+      </div>
+      <div class="tl-item phase-review">
+        <div class="tl-day">D4</div>
+        <div class="tl-body">
+          <div class="tl-head"><span class="tl-title">周中复盘 · 砍弱留强</span><span class="phase-tag p1">复盘</span></div>
+          <p class="tl-desc">汇总前 3 天数据：哪些词有点击、哪个人群收藏加购高、哪篇内容有回流。停掉无效词，优化主图和标题。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">D5</div>
+        <div class="tl-body">
+          <div class="tl-head"><span class="tl-title">择优加码 · 万相台/引力魔方介入</span><span class="phase-tag p1">放大</span></div>
+          <p class="tl-desc">对表现好的关键词适度提价，万相台「上新快」小额介入撬推荐流量；同步报名可参与的品类活动/天天特卖。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">D6</div>
+        <div class="tl-body">
+          <div class="tl-head"><span class="tl-title">口碑维护 · 评价 + 问大家 + 买家秀</span><span class="phase-tag p1">放大</span></div>
+          <p class="tl-desc">引导首批买家晒图评价、置顶优质买家秀，主动运营「问大家」解答安全/尺寸疑虑，为转化兜底。</p>
+        </div>
+      </div>
+      <div class="tl-item phase-scale">
+        <div class="tl-day">D7</div>
+        <div class="tl-body">
+          <div class="tl-head"><span class="tl-title">首周总结 · 决策是否进入付费放大期</span><span class="phase-tag p2">决策</span></div>
+          <p class="tl-desc">输出首周复盘：免费流量占比、测款点击率/收藏加购率是否达标、B/C 端哪个人群跑通，决定 D8 起预算加码、维持还是换主推款。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 每日行动表 ===== -->
+  <section>
+    <div class="section-title"><span class="dot"></span>每日行动表（渠道 · 内容 · 产出 · 指标）</div>
+    <div class="card table-wrap">
+      <div class="legend">
+        <span><i style="background:#e2f5ec;"></i>免费渠道</span>
+        <span><i style="background:#fff3d6;"></i>付费渠道（小额）</span>
+        <span><i style="background:#fdecea;"></i>店铺/内部动作</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>渠道</th>
+            <th>内容主题</th>
+            <th>具体产出</th>
+            <th>观察指标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="day-cell">D1<br>上架日</td>
+            <td><span class="ch">店铺首页/详情页关联</span><span class="ch free">CRM 老客短信/专属客服</span><span class="ch free">粉丝群</span></td>
+            <td>「新品首发」上新通知 + 新品礼金/店铺券，老客专属价唤回</td>
+            <td>新品链接上架（卡新品标）；店铺首页海报位 1 张；新品券/礼金设置；老客推送话术 1 套</td>
+            <td class="metric">破零时间、首日访客数、老客下单占比、收藏加购数（只记真实数据，不预设目标）</td>
+          </tr>
+          <tr>
+            <td class="day-cell">D2</td>
+            <td><span class="ch free">淘宝逛逛</span><span class="ch free">小红书</span></td>
+            <td>场景种草：「幼儿园同款桌椅，家用也合适」/「无异味开箱实测」</td>
+            <td>逛逛短视频 1–2 条（15–30s 使用场景）；小红书笔记 2–3 篇（不同封面/角度，可自号 + KOC 置换）</td>
+            <td class="metric">逛逛播放/进店率、小红书笔记互动率、品牌词/店铺名搜索量变化</td>
+          </tr>
+          <tr>
+            <td class="day-cell">D3</td>
+            <td><span class="ch paid">直通车（测款计划）</span></td>
+            <td>关键词分组测试：精准词（幼儿园桌椅/儿童塑料桌椅）vs 长尾词（可叠放/圆角/无异味）</td>
+            <td>测款计划 1 个：2 个单元 × 各 5–8 个词；日预算 ¥200–300；2 张主图轮播测图</td>
+            <td class="metric">分词点击率、收藏加购率、平均点击花费、两张主图 CTR 差异</td>
+          </tr>
+          <tr>
+            <td class="day-cell">D4</td>
+            <td><span class="ch">生意参谋复盘</span></td>
+            <td>第一轮数据检视：渠道 × 关键词 × 人群交叉分析</td>
+            <td>中期复盘表 1 份；暂停低效词/图；标题与主图优化方案（如卖点文案前置）</td>
+            <td class="metric">免费 vs 付费流量占比、整体收藏加购率、跳失率（重点看详情页价格段跳失）</td>
+          </tr>
+          <tr>
+            <td class="day-cell">D5</td>
+            <td><span class="ch paid">直通车加价</span><span class="ch paid">万相台·上新快</span><span class="ch free">活动报名</span></td>
+            <td>放大有效词 + 撬推荐流量 + 蹭活动坑位</td>
+            <td>优质词提价 10%–20%；万相台日预算 ≤ ¥150；报名天天特卖/品类活动（符合门槛则报）</td>
+            <td class="metric">推荐流量 UV、加购成本变化、活动审核结果、自然搜索排名变化</td>
+          </tr>
+          <tr>
+            <td class="day-cell">D6</td>
+            <td><span class="ch">评价/问大家运营</span><span class="ch free">买家秀</span></td>
+            <td>口碑兜底：安全、尺寸、安装三大疑虑集中解答</td>
+            <td>晒图有礼活动 1 个；优质买家秀置顶；问大家预置问答 3–5 条（材质/承重/尺寸/异味）</td>
+            <td class="metric">评价数与晒图率、问大家浏览量、详情页转化率变化</td>
+          </tr>
+          <tr>
+            <td class="day-cell">D7</td>
+            <td><span class="ch">生意参谋复盘</span><span class="ch free">老客二次触达</span></td>
+            <td>首周总结 + 下阶段决策：加码 / 维持 / 换款</td>
+            <td>首周复盘报告 1 份（流量结构、测款结论、B/C 端人群结论）；D8–D14 计划草案；未购加购人群召回券</td>
+            <td class="metric">7 天累计 UV/转化/UV 价值、收藏加购率是否达类目均值、付费 ROI 趋势（仅记录，不编造）</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="cost-note">💡 成本说明：D1、D2、D4、D6、D7 以免费渠道和店铺动作为主，现金成本 ≈ 0（小红书可走 KOC 产品置换）；仅 D3、D5 有小额付费（直通车 + 万相台合计 ≤ ¥2,000），符合低成本验证优先原则。</p>
+    </div>
+  </section>
+
+  <!-- ===== 低成本验证原则 ===== -->
+  <section>
+    <div class="section-title"><span class="dot"></span>低成本验证三原则（天猫新品期打法）</div>
+    <div class="principles">
+      <div class="principle">
+        <div class="num">01</div>
+        <h4>先吃免费红利，再花钱</h4>
+        <p>新品期平台有搜索权重扶持，D1–D2 先用新品标、老客、逛逛、小红书把基础销量和人群标签跑起来，付费投放只在 D3 后小额介入测款。</p>
+      </div>
+      <div class="principle">
+        <div class="num">02</div>
+        <h4>测款看加购，不看成交</h4>
+        <p>新品首周销量基数小，成交数据会骗人。直通车测款阶段只盯点击率和收藏加购率——加购率高说明款和词没问题，成交是时间问题。</p>
+      </div>
+      <div class="principle">
+        <div class="num">03</div>
+        <h4>D4 必砍，D7 必决</h4>
+        <p>D4 复盘砍掉低效词和弱主图，不因沉没成本犹豫；D7 用真实数据做三选一决策——加码放大、维持观察、还是换主推款。</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">
+    说明：目标用户与核心卖点基于店铺主营类目（儿童幼儿园塑料桌椅）推断，<b>标注「待确认」处请替换为真实产品信息</b>；所有指标仅要求记录真实数据，本方案不包含任何编造的预期效果数值。
+  </p>
+
+</div>
+</body>
+</html>

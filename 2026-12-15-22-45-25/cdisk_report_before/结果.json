@@ -1,0 +1,157 @@
+{
+  "comparable": false,
+  "comparison_blockers": [],
+  "metrics_table": [
+    [
+      "平均CPU占用(%)",
+      4.67,
+      "未后测",
+      "不可比较"
+    ],
+    [
+      "峰值CPU占用(%)",
+      7.0,
+      "未后测",
+      "不可比较"
+    ],
+    [
+      "内存占用口径(%)",
+      61.03,
+      "未后测",
+      "不可比较"
+    ],
+    [
+      "磁盘可用空间(GB)",
+      21.11,
+      "未后测",
+      "不可比较"
+    ]
+  ],
+  "alerts": [],
+  "before": {
+    "schema_version": 1,
+    "captured_at": "2026-12-15T15:39:25+00:00",
+    "machine_id": "eba2dbf8f36544fe",
+    "os": "Windows",
+    "method": "windows-cim-v1",
+    "workload": "C盘瘦身前扫描-用户当前桌面负载",
+    "interval_seconds": 1,
+    "sample_count": 3,
+    "samples": [
+      {
+        "cpu_percent": 7,
+        "memory_used_percent": 61.047936094175384
+      },
+      {
+        "cpu_percent": 0,
+        "memory_used_percent": 61.03072546927477
+      },
+      {
+        "cpu_percent": 7,
+        "memory_used_percent": 61.02207812110419
+      }
+    ],
+    "metrics": {
+      "cpu_mean_percent": 4.666666666666667,
+      "cpu_peak_percent": 7,
+      "memory_used_percent": 61.03357989485145,
+      "disk_total_bytes": 214749409280,
+      "disk_free_bytes": 22670458880
+    },
+    "processes": [
+      {
+        "cpu_percent_one_core": 30,
+        "pid": 8368,
+        "name": "WmiPrvSE#1",
+        "rss_bytes": 42377216
+      },
+      {
+        "cpu_percent_one_core": 30,
+        "pid": 15108,
+        "name": "WorkBuddy-app#4",
+        "rss_bytes": 1021091840
+      },
+      {
+        "cpu_percent_one_core": 25,
+        "pid": 35876,
+        "name": "WeChatAppEx#2",
+        "rss_bytes": 177102848
+      },
+      {
+        "cpu_percent_one_core": 20,
+        "pid": 24208,
+        "name": "Weixin",
+        "rss_bytes": 300662784
+      },
+      {
+        "cpu_percent_one_core": 10,
+        "pid": 6192,
+        "name": "MsMpEng",
+        "rss_bytes": 662343680
+      },
+      {
+        "cpu_percent_one_core": 10,
+        "pid": 42212,
+        "name": "WmiPrvSE#2",
+        "rss_bytes": 18096128
+      },
+      {
+        "cpu_percent_one_core": 10,
+        "pid": 2200,
+        "name": "dwm",
+        "rss_bytes": 135163904
+      },
+      {
+        "cpu_percent_one_core": 10,
+        "pid": 1512,
+        "name": "csrss#1",
+        "rss_bytes": 8101888
+      },
+      {
+        "cpu_percent_one_core": 10,
+        "pid": 49284,
+        "name": "GameViewerServer",
+        "rss_bytes": 144175104
+      },
+      {
+        "cpu_percent_one_core": 10,
+        "pid": 30236,
+        "name": "Doubao",
+        "rss_bytes": 819335168
+      },
+      {
+        "cpu_percent_one_core": 10,
+        "pid": 4,
+        "name": "System",
+        "rss_bytes": 11927552
+      },
+      {
+        "cpu_percent_one_core": 5,
+        "pid": 2972,
+        "name": "QQPCRTP",
+        "rss_bytes": 84168704
+      },
+      {
+        "cpu_percent_one_core": 5,
+        "pid": 1044,
+        "name": "svchost#2",
+        "rss_bytes": 13041664
+      },
+      {
+        "cpu_percent_one_core": 5,
+        "pid": 12416,
+        "name": "AliRender",
+        "rss_bytes": 275374080
+      },
+      {
+        "cpu_percent_one_core": 5,
+        "pid": 22644,
+        "name": "WorkBuddy-app",
+        "rss_bytes": 240328704
+      }
+    ],
+    "privacy": "仅进程名、PID、占用；不读取命令行参数、文件内容或凭证。"
+  },
+  "after": null,
+  "conclusion": "这是指定负载下的短时占用对比，不是性能基准，不承诺提速倍数，也不能把CPU下降当作任务速度提高。"
+}

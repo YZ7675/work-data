@@ -1,0 +1,20 @@
+﻿=== 采集时间: 2026-11-19 09:59:56
+机型: ASUS System Product Name
+系统: Microsoft Windows 10 专业版 | Build 19045 | 10.0.19045
+CPU: Intel(R) Core(TM) i5-14600KF
+内存: 31.8GB
+LastBootUpTime: 2026-11-16 10:46:58
+本次已运行: 02d 23h 12m
+
+=== 近5天 开关机/意外断电/睡眠唤醒 时间线 ===
+11-15 01:33:42 | User32 | ID=1074 | 进程 D:\网易UU远程\GameViewer\bin\GameViewerServer.exe (DESKTOP-MRTBV9A) 由于以下原因已代表用户 NT AUTHORIT
+11-15 01:34:53 | EventLog | ID=6006 | 事件日志服务已停止。
+11-15 01:34:58 | Microsoft-Windows-Kernel-Power | ID=109 | 内核电源管理器已启动关机转换。 关机原因: Kernel API
+11-15 01:35:18 | EventLog | ID=6005 | 事件日志服务已启动。
+11-16 10:46:22 | User32 | ID=1074 | 进程 D:\网易UU远程\GameViewer\bin\GameViewerServer.exe (DESKTOP-MRTBV9A) 由于以下原因已代表用户 NT AUTHORIT
+11-16 10:46:42 | EventLog | ID=6006 | 事件日志服务已停止。
+11-16 10:46:47 | Microsoft-Windows-Kernel-Power | ID=109 | 内核电源管理器已启动关机转换。 关机原因: Kernel API
+11-16 10:47:06 | EventLog | ID=6005 | 事件日志服务已启动。
+
+=== 睡眠/唤醒 (Power-Troubleshooter) ===
+无记录

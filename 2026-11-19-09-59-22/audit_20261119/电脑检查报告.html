@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电脑使用频率与显卡驱动异常检查报告</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#15181d; --muted:#6b7280;
+    --line:#e3e7ee; --blue:#2563eb; --blue-l:#dbeafe;
+    --red:#dc2626; --red-l:#fee2e2; --amber:#d97706; --amber-l:#fef3c7;
+    --green:#059669; --green-l:#d1fae5; --slate:#94a3b8;
+  }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.65;
+    -webkit-font-smoothing:antialiased; padding:32px 20px 60px;
+  }
+  .wrap{ max-width:960px; margin:0 auto; }
+
+  header{ margin-bottom:26px; }
+  .kicker{ font-size:12px; letter-spacing:.14em; color:var(--blue); font-weight:700; text-transform:uppercase; margin-bottom:8px;}
+  h1{ font-size:27px; font-weight:800; letter-spacing:-.02em; line-height:1.3; }
+  .sub{ color:var(--muted); font-size:13px; margin-top:8px; }
+  .meta{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .chip{
+    background:#fff; border:1px solid var(--line); border-radius:6px;
+    padding:4px 10px; font-size:12px; color:#374151;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:22px 24px; margin-bottom:18px;
+  }
+  h2{ font-size:17px; font-weight:750; margin-bottom:4px; display:flex; align-items:center; gap:9px;}
+  h2 .num{
+    display:inline-flex; width:22px; height:22px; border-radius:6px;
+    background:var(--ink); color:#fff; font-size:12px; font-weight:700;
+    align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  h3{ font-size:13.5px; font-weight:700; margin:20px 0 10px; color:#111827; }
+  .lead{ color:var(--muted); font-size:13px; margin:6px 0 0; }
+
+  /* 结论 */
+  .verdicts{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media(max-width:760px){ .verdicts{ grid-template-columns:1fr; } }
+  .v{ border-radius:10px; padding:15px 16px; border:1px solid; }
+  .v .tag{ font-size:11px; font-weight:800; letter-spacing:.06em; margin-bottom:6px; }
+  .v .t{ font-size:14px; font-weight:700; line-height:1.45; }
+  .v .d{ font-size:12px; margin-top:5px; opacity:.85; line-height:1.55; }
+  .v.red{ background:var(--red-l); border-color:#fecaca; color:#7f1d1d; }
+  .v.amber{ background:var(--amber-l); border-color:#fde68a; color:#78350f; }
+  .v.green{ background:var(--green-l); border-color:#a7f3d0; color:#064e3b; }
+
+  /* 数据行 */
+  .kv{ display:grid; grid-template-columns:150px 1fr; gap:0; font-size:13px; }
+  .kv > div{ padding:9px 0; border-bottom:1px solid #f1f3f7; }
+  .kv > div:nth-child(odd){ color:var(--muted); }
+  .kv > div:nth-last-child(-n+2){ border-bottom:none; }
+  b.mono, .mono{ font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-weight:600; }
+
+  /* 热力条 */
+  .heat{ margin-top:6px; }
+  .heat-row{ display:flex; align-items:center; gap:10px; margin-bottom:7px; }
+  .heat-day{ width:52px; font-size:12px; color:var(--muted); font-family:ui-monospace,monospace; flex:0 0 auto; }
+  .cells{ display:grid; grid-template-columns:repeat(24,1fr); gap:2px; flex:1; }
+  .c{ height:20px; border-radius:3px; background:#eef1f6; position:relative; }
+  .c.on{ background:#cbd5e1; }
+  .c.work{ background:#3b82f6; }
+  .c.game{ background:#f59e0b; }
+  .c.peak{ background:#1d4ed8; }
+  .axis{ display:flex; align-items:center; gap:10px; margin-top:4px; }
+  .axis .cells{ font-size:9.5px; color:#9aa3b0; }
+  .axis .cells span{ text-align:center; }
+  .legend{ display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; font-size:11.5px; color:var(--muted); }
+  .legend i{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+
+  /* 条形对比 */
+  .bars{ margin-top:8px; }
+  .brow{ display:grid; grid-template-columns:96px 1fr 78px; align-items:center; gap:12px; margin-bottom:9px; font-size:12.5px; }
+  .brow .lab{ color:#374151; }
+  .track{ background:#f0f3f8; border-radius:5px; height:22px; overflow:hidden; }
+  .fill{ height:100%; border-radius:5px; display:flex; align-items:center; padding-left:8px; color:#fff; font-size:11px; font-weight:700; }
+  .brow .val{ text-align:right; font-family:ui-monospace,monospace; color:#111827; font-weight:600; font-size:12px;}
+
+  table{ width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+  th{ text-align:left; font-weight:600; color:var(--muted); font-size:11.5px; padding:8px 10px;
+      border-bottom:1.5px solid var(--line); background:#fafbfd; }
+  td{ padding:9px 10px; border-bottom:1px solid #f1f3f7; vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  td.n{ font-family:ui-monospace,monospace; }
+  .pill{ display:inline-block; padding:1px 7px; border-radius:4px; font-size:10.5px; font-weight:700; }
+  .pill.r{ background:var(--red-l); color:#991b1b; }
+  .pill.a{ background:var(--amber-l); color:#92400e; }
+  .pill.g{ background:var(--green-l); color:#065f46; }
+  .pill.b{ background:var(--blue-l); color:#1e40af; }
+
+  .note{
+    background:#f8fafc; border-left:3px solid var(--blue); border-radius:0 6px 6px 0;
+    padding:12px 15px; font-size:12.5px; color:#334155; margin-top:14px; line-height:1.7;
+  }
+  .note.warn{ border-left-color:var(--amber); background:#fffdf5; }
+  .note.bad{ border-left-color:var(--red); background:#fff8f8; }
+
+  ol.acts{ margin:8px 0 0 0; padding-left:0; list-style:none; counter-reset:a; }
+  ol.acts li{
+    counter-increment:a; position:relative; padding:11px 0 11px 34px;
+    border-bottom:1px solid #f1f3f7; font-size:13px;
+  }
+  ol.acts li:last-child{ border-bottom:none; }
+  ol.acts li::before{
+    content:counter(a); position:absolute; left:0; top:12px;
+    width:21px; height:21px; border-radius:50%; background:var(--ink); color:#fff;
+    font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  ol.acts li strong{ display:block; margin-bottom:2px; }
+  ol.acts li span{ color:var(--muted); font-size:12.5px; }
+
+  footer{ text-align:center; color:#9aa3b0; font-size:11.5px; margin-top:26px; line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">System Check Report</div>
+    <h1>电脑使用频率 &amp; 显卡驱动异常检查</h1>
+    <div class="sub">采集时间 2026-11-19 10:00 · 全部为只读采样，未改动系统任何设置</div>
+    <div class="meta">
+      <span class="chip">ASUS 台式机</span>
+      <span class="chip">i5-14600KF</span>
+      <span class="chip">32GB</span>
+      <span class="chip">RX 6650 XT</span>
+      <span class="chip">Win10 22H2 · 19045</span>
+    </div>
+  </header>
+
+  <!-- 结论 -->
+  <div class="card">
+    <h2><span class="num">1</span>先说结论</h2>
+    <div class="verdicts" style="margin-top:16px;">
+      <div class="v red">
+        <div class="tag">驱动问题 · 未解决</div>
+        <div class="t">换驱动后游戏照样崩，平均每 2.7 小时一次</div>
+        <div class="d">崩溃模块是 AMD 驱动的 amdxx64.dll，旧驱动 2.6 小时一次、新驱动 2.7 小时一次——基本没变。</div>
+      </div>
+      <div class="v green">
+        <div class="tag">硬件 · 健康</div>
+        <div class="t">没有黑屏、没有蓝屏、没有死机重启</div>
+        <div class="d">30 天内 0 次显卡驱动超时恢复、0 次意外断电、0 个蓝屏转储，硬件层面可以放心。</div>
+      </div>
+      <div class="v amber">
+        <div class="tag">使用习惯 · 需要留意</div>
+        <div class="t">电脑连续开机 71 小时没关过</div>
+        <div class="d">近 5 天零关机零休眠，经常玩到凌晨 1 点，11-13 还有一次通宵到早上 8 点。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 使用频率 -->
+  <div class="card">
+    <h2><span class="num">2</span>这两天的使用频率</h2>
+    <p class="lead">数据来源：系统开关机日志、程序崩溃时记录的游戏启动时间、浏览器访问记录、最近打开的文件。时间均为本机时间。</p>
+
+    <h3>每天 24 小时状态条</h3>
+    <div class="heat">
+      <div class="heat-row">
+        <span class="heat-day">11-15</span>
+        <div class="cells">
+          <div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c"></div><div class="c work"></div><div class="c on"></div><div class="c on"></div><div class="c game"></div><div class="c game"></div><div class="c game"></div><div class="c game"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c game"></div><div class="c game"></div><div class="c game"></div>
+        </div>
+      </div>
+      <div class="heat-row">
+        <span class="heat-day">11-16</span>
+        <div class="cells">
+          <div class="c game"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c work"></div><div class="c on"></div><div class="c on"></div><div class="c work"></div><div class="c game"></div><div class="c game"></div><div class="c work"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c work"></div>
+        </div>
+      </div>
+      <div class="heat-row">
+        <span class="heat-day">11-17</span>
+        <div class="cells">
+          <div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c work"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c game"></div><div class="c game"></div><div class="c game"></div><div class="c game"></div><div class="c game"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c game"></div><div class="c game"></div>
+        </div>
+      </div>
+      <div class="heat-row">
+        <span class="heat-day">11-18</span>
+        <div class="cells">
+          <div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c work"></div><div class="c work"></div><div class="c work"></div><div class="c peak"></div><div class="c peak"></div><div class="c on"></div><div class="c on"></div><div class="c work"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c game"></div><div class="c game"></div><div class="c game"></div>
+        </div>
+      </div>
+      <div class="heat-row">
+        <span class="heat-day">11-19</span>
+        <div class="cells">
+          <div class="c game"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c work"></div><div class="c work"></div>
+        </div>
+      </div>
+      <div class="axis">
+        <span class="heat-day"></span>
+        <div class="cells">
+          <span>0</span><span></span><span></span><span>3</span><span></span><span></span><span>6</span><span></span><span></span><span>9</span><span></span><span></span><span>12</span><span></span><span></span><span>15</span><span></span><span></span><span>18</span><span></span><span></span><span>21</span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#eef1f6"></i>关机 / 无记录</span>
+      <span><i style="background:#cbd5e1"></i>开机但无交互</span>
+      <span><i style="background:#3b82f6"></i>办公上网</span>
+      <span><i style="background:#1d4ed8"></i>高强度使用</span>
+      <span><i style="background:#f59e0b"></i>游戏（魔兽世界）</span>
+    </div>
+
+    <h3>11-17（周二）· 一天怎么过的</h3>
+    <table>
+      <tr><th style="width:120px;">时间</th><th>在做什么</th><th style="width:110px;">依据</th></tr>
+      <tr><td class="n">08:58 – 09:00</td><td>开机上网，简单看了会儿网页（10 次访问）</td><td><span class="pill b">浏览器</span></td></tr>
+      <tr><td class="n">13:43 – 17:23</td><td><b>玩游戏 3 小时 40 分</b>，17:23 游戏崩溃退出</td><td><span class="pill a">崩溃日志</span></td></tr>
+      <tr><td class="n">18:00 前后</td><td>短暂使用，随后闲置</td><td><span class="pill g">系统日志</span></td></tr>
+      <tr><td class="n">22:02 – 23:40</td><td><b>再玩 1 小时 38 分</b>，23:40 崩溃</td><td><span class="pill a">崩溃日志</span></td></tr>
+    </table>
+    <p class="lead" style="margin-top:10px;">合计：游戏 <b>5.3 小时</b>，浏览器几乎没用（15 次），整体是"下午打到晚上"的一天。</p>
+
+    <h3>11-18（周三）· 一天怎么过的</h3>
+    <table>
+      <tr><th style="width:120px;">时间</th><th>在做什么</th><th style="width:110px;">依据</th></tr>
+      <tr><td class="n">10:54 – 15:33</td><td><b>办公 4.5 小时</b>：浏览器 131 次访问，13–14 点最密集。处理产品图片、购销合同（<span class="mono">购销合同.xls</span>、<span class="mono">蔚家购销合同.xls</span>）、电子印章、上传开票资料</td><td><span class="pill b">浏览器+文件</span></td></tr>
+      <tr><td class="n">17:00 – 17:40</td><td>再上一会儿网，收尾</td><td><span class="pill b">浏览器</span></td></tr>
+      <tr><td class="n">21:53 – 次日 00:59</td><td><b>玩游戏 3 小时 06 分</b>，凌晨 0:59 崩溃</td><td><span class="pill a">崩溃日志</span></td></tr>
+    </table>
+    <p class="lead" style="margin-top:10px;">合计：白天办公约 <b>7 小时</b>，晚上游戏 <b>3.1 小时</b>，凌晨 1 点才结束。这一天浏览器里有淘宝、1688、天猫、浙江政务网、电子税务局、德邦物流——很典型的电商对账+发货节奏。</p>
+
+    <h3>11-19（今天，截至 10:00）</h3>
+    <p class="lead" style="margin-top:6px;">08:00 前有零星活动，09:00 后开始使用。<b>09:57 资源管理器（explorer.exe）卡死一次</b>，系统自动重启了它，目前正常。</p>
+
+    <h3>近 6 天每日游戏时长（由崩溃时刻反推，属下限）</h3>
+    <div class="bars">
+      <div class="brow"><span class="lab">11-13</span><div class="track"><div class="fill" style="width:30%;background:#94a3b8;">5.4h</div></div><span class="val">5.4 小时</span></div>
+      <div class="brow"><span class="lab">11-14</span><div class="track"><div class="fill" style="width:100%;background:#dc2626;">17.9h（通宵）</div></div><span class="val">17.9 小时</span></div>
+      <div class="brow"><span class="lab">11-15</span><div class="track"><div class="fill" style="width:35%;background:#94a3b8;">6.2h</div></div><span class="val">6.2 小时</span></div>
+      <div class="brow"><span class="lab">11-16</span><div class="track"><div class="fill" style="width:9%;background:#94a3b8;">1.5h</div></div><span class="val">1.5 小时</span></div>
+      <div class="brow"><span class="lab">11-17</span><div class="track"><div class="fill" style="width:30%;background:#f59e0b;">5.3h</div></div><span class="val">5.3 小时</span></div>
+      <div class="brow"><span class="lab">11-18</span><div class="track"><div class="fill" style="width:17%;background:#f59e0b;">3.1h</div></div><span class="val">3.1 小时</span></div>
+    </div>
+    <div class="note warn">
+      <b>11-13 那次值得单独提一句：</b>从 11-13 晚 20:55 一直玩到 11-14 早上 08:41，<b>连续 11 小时 45 分</b>，游戏崩溃才结束。那天之后紧接着 11-15 就更新了显卡驱动——时间上是贴着来的。
+    </div>
+  </div>
+
+  <!-- 显卡驱动 -->
+  <div class="card">
+    <h2><span class="num">3</span>显卡驱动更新与异常检查</h2>
+
+    <div class="kv" style="margin-top:14px;">
+      <div>显卡型号</div><div>AMD Radeon RX 6650 XT（设备状态 OK，无异常标记）</div>
+      <div>当前驱动版本</div><div class="mono">32.0.21045.16010</div>
+      <div>驱动包日期</div><div class="mono">2026-10-16（厂商编译日期）</div>
+      <div>实际安装时间</div><div class="mono">2026-11-15 11:40　←　从驱动包落地时间确认</div>
+      <div>更新前旧驱动</div><div class="mono">32.0.12033.5029</div>
+      <div>当前显示输出</div><div class="mono">2560 × 1440 @ 280Hz / 32bit</div>
+    </div>
+
+    <h3>更新后到底有没有变好？用"每玩多少小时崩一次"来算</h3>
+    <p class="lead" style="margin-top:4px;">直接比次数不公平（玩得越久崩得越多），所以按游戏时长归一化。</p>
+    <div class="bars" style="margin-top:14px;">
+      <div class="brow"><span class="lab">旧驱动</span><div class="track"><div class="fill" style="width:100%;background:#94a3b8;">0.39 次/小时</div></div><span class="val">每 2.6h 崩</span></div>
+      <div class="brow"><span class="lab">新驱动</span><div class="track"><div class="fill" style="width:96%;background:#dc2626;">0.37 次/小时</div></div><span class="val">每 2.7h 崩</span></div>
+    </div>
+    <div class="note bad">
+      <b>结论：更新驱动没有解决问题。</b>旧驱动期间累计游戏 74.2 小时崩了 29 次，新驱动期间累计 16.1 小时崩了 6 次——崩溃率基本持平（0.39 → 0.37 次/小时）。崩溃还是同一个模块 <span class="mono">amdxx64.dll</span>，同一个异常代码 <span class="mono">0xc0000409</span>，只是出错地址从 0xd0a5d5 挪到了 0xdc4e95（新版本里代码位置变了，bug 还在）。
+    </div>
+
+    <h3>更新后 6 次崩溃记录</h3>
+    <table>
+      <tr><th style="width:130px;">崩溃时间</th><th>程序</th><th>出错模块</th><th style="width:90px;">游戏时长</th></tr>
+      <tr><td class="n">11-15 17:57</td><td>Wow.exe（魔兽世界）</td><td class="mono">amdxx64.dll</td><td class="n">216 分钟</td></tr>
+      <tr><td class="n">11-16 00:09</td><td>Wow.exe</td><td class="mono">amdxx64.dll</td><td class="n">157 分钟</td></tr>
+      <tr><td class="n">11-16 16:42</td><td>Wow.exe</td><td class="mono">amdxx64.dll</td><td class="n">88 分钟</td></tr>
+      <tr><td class="n">11-17 17:23</td><td>Wow.exe</td><td class="mono">amdxx64.dll</td><td class="n">220 分钟</td></tr>
+      <tr><td class="n">11-17 23:40</td><td>Wow.exe</td><td class="mono">amdxx64.dll</td><td class="n">97 分钟</td></tr>
+      <tr><td class="n">11-19 00:59</td><td>Wow.exe</td><td class="mono">amdxx64.dll</td><td class="n">185 分钟</td></tr>
+    </table>
+    <p class="lead" style="margin-top:10px;">全部集中在魔兽世界（Wow.exe），其他程序一个都没有。异常代码 0xc0000409 属于程序内部触发的快速失败保护，典型表现是"游戏直接闪退/报错退出"，不是黑屏。</p>
+
+    <h3>好消息：硬件层面是干净的</h3>
+    <table>
+      <tr><th style="width:230px;">检查项</th><th style="width:110px;">结果</th><th>说明</th></tr>
+      <tr><td>显卡驱动超时恢复（TDR）</td><td><span class="pill g">0 次</span></td><td>没有黑屏、闪屏、"显示驱动已停止响应"</td></tr>
+      <tr><td>意外断电 / 死机重启</td><td><span class="pill g">0 次</span></td><td>30 天内没有 Kernel-Power 41</td></tr>
+      <tr><td>蓝屏转储文件</td><td><span class="pill g">0 个</span></td><td>Minidump 目录为空，没有 BugCheck</td></tr>
+      <tr><td>WHEA 硬件错误</td><td><span class="pill g">1 条（信息级）</span></td><td>11-07 的一条普通硬件事件通报，非错误，可忽略</td></tr>
+      <tr><td>显卡设备状态</td><td><span class="pill g">OK</span></td><td>无黄色感叹号、无 PnP 报错</td></tr>
+    </table>
+    <div class="note">
+      这几项加起来说明：<b>显卡本身没坏，供电和显存也没问题</b>。故障范围被牢牢锁在"魔兽世界 + AMD 驱动"这条软件链路上，不是硬件要报废的前兆。
+    </div>
+
+    <h3>驱动更新后新增的小毛病（都不影响使用）</h3>
+    <table>
+      <tr><th style="width:200px;">现象</th><th style="width:80px;">次数</th><th>判断</th></tr>
+      <tr><td>虚拟显示器驱动加载失败<br><span style="color:#9aa3b0;font-size:11.5px;">ROOT\DISPLAY\0000</span></td><td class="n">4 次</td><td>只发生在 11-16 开机瞬间。这是网易UU远程的 GameViewer 虚拟显示器在和 AMD 抢显示适配器，<b>与显卡驱动无关</b>，每次开机偶发，不影响画面</td></tr>
+      <tr><td>DCOM 网络位置感知服务启动失败</td><td class="n">373 次</td><td>全部挤在开机那几秒里，是 DHCP 服务还没起来的连锁反应，之后完全没影响。属 Windows 开机噪音</td></tr>
+      <tr><td>安全启动变量更新失败</td><td class="n">21 次</td><td>因为 BIOS 里没开安全启动。每天 06:00 和 18:00 各报一次，长期存在，和驱动无关</td></tr>
+      <tr><td>资源管理器卡死</td><td class="n">1 次</td><td>今天 09:57，系统已自动恢复。偶发现象，暂不追责于驱动</td></tr>
+    </table>
+  </div>
+
+  <!-- 其他隐患 -->
+  <div class="card">
+    <h2><span class="num">4</span>另外查出来的几个真问题</h2>
+    <p class="lead">这些跟显卡驱动没关系，但更可能是你觉得"电脑变卡"的原因。</p>
+
+    <h3>① 阿里旺旺渲染进程 CPU 占用异常</h3>
+    <p style="font-size:13px;margin-top:4px;">两个 <span class="mono">AliRender</span> 进程累计吃掉 <b>19,807 秒 + 19,741 秒 ≈ 11 小时 CPU 时间</b>。在 71 小时的开机时间里，相当于一直有一整个核心在忙。这是千牛/旺旺的老毛病——渲染进程不释放，越开越吃资源。</p>
+    <p class="lead">处理：每天关一次千牛再打开，或者直接在任务管理器里结束 AliRender 进程（旺旺会自动重建，不影响聊天记录）。</p>
+
+    <h3>② C 盘只剩 18.1%</h3>
+    <div class="kv" style="margin-top:8px;">
+      <div>C 盘</div><div>200 GB 总量，<b style="color:#dc2626;">仅剩 36.1 GB（18.1%）</b>　低于 20% 警戒线</div>
+      <div>D 盘</div><div>753.6 GB 总量，剩 558 GB（74%）　空间很充裕</div>
+    </div>
+    <p class="lead" style="margin-top:8px;">C 盘紧张会拖慢系统缓存和虚拟内存，建议把千牛/微信的聊天缓存目录迁到 D 盘。优先清：千牛缓存（QianniuTemp / QNCEF1301Temp，常达数 GB）、CrashDumps、Temp、各类 updater 旧版本。</p>
+
+    <h3>③ 内存和进程规模偏大</h3>
+    <p style="font-size:13px;margin-top:4px;">当前 <b>405 个进程</b>，内存用掉 <b>62.3%（19.8 GB / 31.8 GB）</b>。大头是：豆包 ×2（1.3 GB）、微信 ×3（1.4 GB）、搜狗 ×2（1 GB）、QQ（441 MB）、WorkBuddy ×3（1.1 GB）、阿里渲染 ×2（800 MB）。14 个开机自启动项。</p>
+
+    <h3>④ 系统版本已停止支持</h3>
+    <p style="font-size:13px;margin-top:4px;">Windows 10 22H2（Build 19045）已于 2025-10-14 结束官方支持，现在收不到安全更新。你的 CPU（i5-14600KF）完全带得动 Win11，但升级属于大动作，可以等换机或空闲时间再考虑。</p>
+  </div>
+
+  <!-- 建议 -->
+  <div class="card">
+    <h2><span class="num">5</span>接下来怎么弄</h2>
+    <p class="lead">按性价比排序，第 1 条几乎零成本，建议先试。</p>
+    <ol class="acts">
+      <li>
+        <strong>游戏改走 DirectX 11（最优先）</strong>
+        <span>魔兽世界 → 系统 → 高级 → 图形接口，从 DirectX 12 切到 <b>DirectX 11</b>。amdxx64.dll 的崩溃绝大部分集中在 DX12 路径上，这一步能解决七八成，且不改驱动、不冒险。</span>
+      </li>
+      <li>
+        <strong>关掉 AMD 的叠加功能</strong>
+        <span>Radeon 软件里把 Radeon Anti-Lag、Radeon Boost、图像锐化（RIS）、Radeon Chill 全部关掉，这些功能会往游戏里注入钩子，是和 amdxx64 冲突的常见来源。超频/降压也先恢复默认。</span>
+      </li>
+      <li>
+        <strong>如果还想动驱动，用干净安装</strong>
+        <span>不建议回退旧版——旧驱动崩得更早、一样崩。要试就下载 AMD 官网 WHQL 版，先用 DDU 在安全模式彻底卸载，再断网安装，装完再联网。这样能排除残留文件干扰。</span>
+      </li>
+      <li>
+        <strong>清 C 盘 + 定期重启阿里渲染进程</strong>
+        <span>把千牛/微信缓存迁到 D 盘，能立刻腾出几 GB。另外这台机器已经连续开机 71 小时，Windows 长时间不重启，内存碎片和句柄泄漏会累积——<b>建议每周至少重启一次</b>，别只用睡眠。</span>
+      </li>
+      <li>
+        <strong>睡眠设置可以调一下</strong>
+        <span>目前 S3 待机是支持的，但近 5 天一次都没进过睡眠，等于 24 小时满负荷开着。晚上不用时让它睡，对电源、硬盘、风扇寿命都更友好。</span>
+      </li>
+    </ol>
+  </div>
+
+  <footer>
+    数据来源：Windows 事件日志（System / Application，近 7–30 天）、Win32_VideoController、DriverStore<br>
+    崩溃时间线来自 Application Error 事件中记录的进程启动时间戳反推，属游戏时长下限<br>
+    浏览器数据仅统计访问时间分布与域名，未读取页面内容 · 本次检查全程只读，未修改任何系统设置
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+{
+  "comparable": false,
+  "comparison_blockers": [],
+  "metrics_table": [
+    [
+      "平均CPU占用(%)",
+      27.8,
+      "未后测",
+      "不可比较"
+    ],
+    [
+      "峰值CPU占用(%)",
+      39.0,
+      "未后测",
+      "不可比较"
+    ],
+    [
+      "内存占用口径(%)",
+      63.52,
+      "未后测",
+      "不可比较"
+    ],
+    [
+      "磁盘可用空间(GB)",
+      37.11,
+      "未后测",
+      "不可比较"
+    ]
+  ],
+  "alerts": [],
+  "before": {
+    "schema_version": 1,
+    "captured_at": "2026-10-24T06:22:05+00:00",
+    "machine_id": "eba2dbf8f36544fe",
+    "os": "Windows",
+    "method": "windows-cim-v1",
+    "workload": "魔兽世界游戏+办公+PS+千牛/拼多多客服",
+    "interval_seconds": 2,
+    "sample_count": 5,
+    "samples": [
+      {
+        "cpu_percent": 24,
+        "memory_used_percent": 63.487316151698806
+      },
+      {
+        "cpu_percent": 39,
+        "memory_used_percent": 63.50533591085027
+      },
+      {
+        "cpu_percent": 25,
+        "memory_used_percent": 63.512469481505704
+      },
+      {
+        "cpu_percent": 30,
+        "memory_used_percent": 63.5485929241693
+      },
+      {
+        "cpu_percent": 21,
+        "memory_used_percent": 63.522504437200844
+      }
+    ],
+    "metrics": {
+      "cpu_mean_percent": 27.8,
+      "cpu_peak_percent": 39,
+      "memory_used_percent": 63.51524378108498,
+      "disk_total_bytes": 214749409280,
+      "disk_free_bytes": 39844814848
+    },
+    "processes": [
+      {
+        "cpu_percent_one_core": 170,
+        "pid": 37920,
+        "name": "WowClassic",
+        "rss_bytes": 4779413504
+      },
+      {
+        "cpu_percent_one_core": 98,
+        "pid": 26128,
+        "name": "WorkBuddy#3",
+        "rss_bytes": 516902912
+      },
+      {
+        "cpu_percent_one_core": 65,
+        "pid": 26472,
+        "name": "WorkBuddy#1",
+        "rss_bytes": 392155136
+      },
+      {
+        "cpu_percent_one_core": 32,
+        "pid": 2156,
+        "name": "dwm",
+        "rss_bytes": 121147392
+      },
+      {
+        "cpu_percent_one_core": 16,
+        "pid": 5188,
+        "name": "svchost#36",
+        "rss_bytes": 23834624
+      },
+      {
+        "cpu_percent_one_core": 16,
+        "pid": 6668,
+        "name": "WmiPrvSE#1",
+        "rss_bytes": 32948224
+      },
+      {
+        "cpu_percent_one_core": 16,
+        "pid": 14924,
+        "name": "msedgewebview2#5",
+        "rss_bytes": 42049536
+      },
+      {
+        "cpu_percent_one_core": 5,
+        "pid": 4,
+        "name": "System",
+        "rss_bytes": 4116480
+      },
+      {
+        "cpu_percent_one_core": 5,
+        "pid": 21004,
+        "name": "WmiPrvSE#2",
+        "rss_bytes": 16551936
+      },
+      {
+        "cpu_percent_one_core": 5,
+        "pid": 22824,
+        "name": "qianwen",
+        "rss_bytes": 206753792
+      },
+      {
+        "cpu_percent_one_core": 5,
+        "pid": 19372,
+        "name": "msedgewebview2#2",
+        "rss_bytes": 47063040
+      },
+      {
+        "cpu_percent_one_core": 5,
+        "pid": 4052,
+        "name": "atieclxx",
+        "rss_bytes": 17371136
+      },
+      {
+        "cpu_percent_one_core": 0,
+        "pid": 22856,
+        "name": "qianwen#1",
+        "rss_bytes": 14680064
+      },
+      {
+        "cpu_percent_one_core": 0,
+        "pid": 36120,
+        "name": "python",
+        "rss_bytes": 29134848
+      },
+      {
+        "cpu_percent_one_core": 0,
+        "pid": 23424,
+        "name": "qianwen#2",
+        "rss_bytes": 71802880
+      }
+    ],
+    "privacy": "仅进程名、PID、占用；不读取命令行参数、文件内容或凭证。"
+  },
+  "after": null,
+  "conclusion": "这是指定负载下的短时占用对比，不是性能基准，不承诺提速倍数，也不能把CPU下降当作任务速度提高。"
+}

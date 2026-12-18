@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="9GJYgTyeK5Qkytt7A7s82B">
+<head data-page-node-id="bWqLWnVWOqFqxC3rtQmVZR">
+<meta charset="UTF-8" data-page-node-id="MS6McOxRdrFsNxQVZ7L3O6">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="QFQq5lYvmEMczHjYgHRPfH">
+<title>P0 执行手册 · BIOS + 显卡驱动</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#1a1d21; --ink2:#4a5158; --ink3:#868e96;
+    --line:#e3e6ea; --blue:#2f6feb; --green:#12a150; --amber:#e8912d; --red:#d93b3b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;padding:40px 20px 80px;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+  h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:8px 0 10px}
+  .sub{color:var(--ink2);font-size:14px}
+  .sub b{color:var(--ink);font-weight:600}
+
+  .danger{
+    background:#fff5f5;border:1px solid #f6cccc;border-left:4px solid var(--red);
+    border-radius:12px;padding:18px 22px;margin:26px 0;
+  }
+  .danger h3{font-size:15px;font-weight:700;color:#b02828;margin-bottom:8px}
+  .danger p{font-size:13.5px;color:#8a3333}
+  .danger p+p{margin-top:6px}
+
+  .ready{
+    background:#f0f8f3;border:1px solid #cbe8d7;border-left:4px solid var(--green);
+    border-radius:12px;padding:18px 22px;margin:26px 0;
+  }
+  .ready h3{font-size:15px;font-weight:700;color:#0c7a3d;margin-bottom:10px}
+  .ready table{width:100%;border-collapse:collapse;font-size:13px}
+  .ready td{padding:5px 0;vertical-align:top}
+  .ready td:first-child{width:78px;color:var(--ink3);font-weight:600}
+
+  h2.sec{
+    font-size:19px;font-weight:700;margin:40px 0 6px;letter-spacing:-.01em;
+    display:flex;align-items:center;gap:10px;
+  }
+  h2.sec .n{
+    background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;
+    width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;
+  }
+  h2.sec.b .n{background:var(--blue)}
+  h2.sec.g .n{background:var(--green)}
+  .lead{font-size:13.5px;color:var(--ink2);margin-bottom:14px}
+
+  .steps{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px}
+  .step{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .box{
+    flex:0 0 auto;width:19px;height:19px;border:2px solid #c8cdd3;border-radius:5px;margin-top:4px;
+  }
+  .step .body{flex:1}
+  .step .t{font-size:14.5px;font-weight:600;margin-bottom:3px}
+  .step .d{font-size:13px;color:var(--ink2)}
+  .kbd{
+    display:inline-block;background:#f2f4f7;border:1px solid var(--line);border-bottom-width:2px;
+    border-radius:5px;padding:0 6px;font-size:12px;font-weight:600;color:#333;margin:0 2px;
+  }
+  .path{
+    font-family:ui-monospace,Consolas,monospace;font-size:12px;
+    background:#f2f4f7;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:#a3306f;
+  }
+  .tip{
+    margin-top:8px;font-size:12.5px;color:#8a6d1f;background:#fdf8ec;
+    border:1px solid #f0e0b8;border-radius:7px;padding:8px 11px;
+  }
+  .ok{color:var(--green);font-weight:700}
+
+  table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  table.cmp th{text-align:left;padding:11px 16px;background:#fafbfc;font-size:11.5px;letter-spacing:.06em;color:var(--ink3);font-weight:700;border-bottom:1px solid var(--line);text-transform:uppercase}
+  table.cmp td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.cmp tr:last-child td{border-bottom:none}
+  .cb{color:var(--green);font-weight:700}
+  .cn{color:var(--red);font-weight:700}
+
+  .rollback{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;font-size:13.5px;color:var(--ink2)}
+  .rollback b{color:var(--ink)}
+  .rollback p+p{margin-top:9px}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.8}
+</style>
+</head>
+<body data-page-node-id="rEDYTOnevvzX1qZvcBDydK">
+<div class="wrap" data-page-node-id="tR7OY9HELSdFixe13OL0dd">
+
+  <div class="eyebrow" data-page-node-id="KosaSTlEMCV7ewTrbjrM2D">Execution Manual · P0</div>
+  <h1 data-page-node-id="LiAE4MP8kETIBcYA5xMn0X">必须做的两项 · 执行手册</h1>
+  <div class="sub" data-page-node-id="FkVqv31fkPwdaRkj3WDoyD">主机 <b data-page-node-id="zMho82hkvA4wGY6ILvr0jO">ASUS TX GAMING B760M WIFI</b> · CPU <b data-page-node-id="jIHBHepeTElrC9Jmnk8IJk">i5-14600KF</b> · 显卡 <b data-page-node-id="N6EgFJpV5E389omDDitkAz">RX 6650 XT</b> · 生成于 2026-09-23</div>
+
+  <div class="danger" data-page-node-id="slxjezIikZE1ZFs5l7pgzp">
+    <h3 data-page-node-id="uffbAiCqaJa1lfpyEmBKTh">⚠️ 刷 BIOS 的风险必须先说清楚</h3>
+    <p data-page-node-id="POJ3jrTAjgjyE8aaN0ziZB"><b data-page-node-id="ob1Xi8LE6a92kUYjCKdoQU">刷写过程中断电，主板可能直接报废。</b>台式机没有电池兜底，这一点无法规避。</p>
+    <p data-page-node-id="LzPDv40VEYGNFeBZXZXh2Y">建议选在供电稳定的时段操作，全程约 5 分钟不要碰电源键。如果你家电压本来就不稳，最好先接个 UPS 再刷。</p>
+    <p data-page-node-id="bYUEUFFitpXPZ1g6Dfv7NU">其余风险很低 —— 你的 BIOS 文件已通过 SHA256 校验，是正式版（非测试版），且主板自带 EZ Flash 3 恢复机制。</p>
+  </div>
+
+  <div class="ready" data-page-node-id="JvHUK9sTdXUiXPj80puba3">
+    <h3 data-page-node-id="pm2uGYBBZVEC8qQBMD1gGY">✔ 我已经替你准备好并验证过的东西</h3>
+    <table data-page-node-id="BfBok8b0Aa8BQ060rpeppr">
+      <tr data-page-node-id="kKCK0vmA4NPakGquzNjAQ7">
+        <td data-page-node-id="3ItYyEz8WFhm3Bq8KZyuP6">BIOS</td>
+        <td data-page-node-id="FCbw7Z9WnPvNexcEQAhzHt"><b data-page-node-id="rRYk8AyiVU0TirqA0H9FlT">1836 版（2026/05/19 发布）</b> —— 比你现在的 1663 版新了近两年，包含 Intel 微码稳定性修复<br data-page-node-id="1aEnNeJtWbnmYHC5B77tNc">
+        <span class="path" data-page-node-id="IzDN0U6XaGLcgk2SMMHkUJ">优化包\BIOS\TX-GAMING-B760M-WIFI-ASUS-1836.zip</span><br data-page-node-id="mu0C0Q89qPsZGRTQalJB6V">
+        SHA256 已与华硕官方比对：<span class="ok" data-page-node-id="o3lZ0BUfh4KX1spJ7Llqcu">完全一致</span> · 包内 CAP 已确认内嵌型号 <span class="ok" data-page-node-id="WwneFHkW7paScDEODm82Zr">TX GAMING B760M WIFI</span></td>
+      </tr>
+      <tr data-page-node-id="Xll0uEltoFAxH5JuDYO23B">
+        <td data-page-node-id="sAcfMtsMscfloauo0oimFp">驱动</td>
+        <td data-page-node-id="QDQbGu0GIXhBUbmHkEaGxo"><b data-page-node-id="rf2gViPfQkYU54fTVqdESI">AMD 官方自动检测安装工具 26.8.1</b>（2026/08/20）<br data-page-node-id="Mf8w1HXeuhbYJrtT2vEDdq">
+        <span class="path" data-page-node-id="SdGcGQdBDJbArcTm4zpmSC">优化包\显卡驱动\AMD-AutoDetectInstall-26.8.1.exe</span><br data-page-node-id="OMWNKqQlFcYOx40Xiec7ll">
+        数字签名：<span class="ok" data-page-node-id="f8oNfh3JqbdI7XlKkcxV0K">Valid · Advanced Micro Devices</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 class="sec b" data-page-node-id="C6s7DuAuAQihysMOa3r1lR"><span class="n" data-page-node-id="Kh2rcFn9XLry8920ma4HDP">A</span>先做这个：刷 BIOS</h2>
+  <div class="lead" data-page-node-id="73jwttFv9U9hHk8kgZ5wgz">这一步做完会顺带把 CPU 微码从 0x129 升到最新，解决 13/14 代酷睿的电压退化隐患。</div>
+
+  <div class="steps" data-page-node-id="yUDed1AgkX6EFwVm3btWhI">
+    <div class="step" data-page-node-id="m631FlaDmO04UzgOsJyZ9F"><div class="box" data-page-node-id="8D9PjbLDJq8ZjpIotiUzKK"></div><div class="body" data-page-node-id="PfqfkS1wGDmDopHHNnNkgK">
+      <div class="t" data-page-node-id="CXz2dkIzy1oAhT9wzZBBNY">准备一个 U 盘（≥1GB），格式化为 FAT32</div>
+      <div class="d" data-page-node-id="cyBj28tSeYi8WmNHG58P9V">右键 U 盘 → 格式化 → 文件系统选 <b data-page-node-id="SuiSay4GMirCDCoEjnl9Gx">FAT32</b>。注意 EZ Flash 只认 FAT32/FAT16，NTFS 和 exFAT 都不行。U 盘里可以留其他文件，不影响。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="onQVYt8cHyXxtLB0FT24lI"><div class="box" data-page-node-id="ePmgs6Us3oAts4UvExyfS0"></div><div class="body" data-page-node-id="HmzLYh4bGwyERo7bDfADq6">
+      <div class="t" data-page-node-id="7GHXKaQG1pbHTKYeqPgSm8">把 BIOS 文件复制到 U 盘根目录</div>
+      <div class="d" data-page-node-id="ZY6IJwtgLv5XItfbK57Dda">先解压 <span class="path" data-page-node-id="of2emD8bgqzTyKPOsiuBEh">优化包\BIOS\TX-GAMING-B760M-WIFI-ASUS-1836.zip</span>，把里面这两个文件<b data-page-node-id="swucCwnbWaiZAWibQb5JvA">放到 U 盘最外层（根目录）</b>，不要放进子文件夹：<br data-page-node-id="ZUtbqBRNNrc5HPabZ8oQ82">
+      · <span class="path" data-page-node-id="84KEIKlGyCIdG5zMYFuOF1">TX-GAMING-B760M-WIFI-ASUS-1836.CAP</span>（16.8MB，就是 BIOS 本体）<br data-page-node-id="dW5h4p0Sh2cY8r0GrX24R2">
+      · <span class="path" data-page-node-id="I8UXFGiErii3hwwlUAUiZ2">BIOSRenamer.exe</span></div>
+    </div></div>
+
+    <div class="step" data-page-node-id="OEAKZ7K1AYScodW48EnIFH"><div class="box" data-page-node-id="iG11pKR8tGB4vIUUjw5Z3n"></div><div class="body" data-page-node-id="ArAVHwQtt1P2vc02xLjnQe">
+      <div class="t" data-page-node-id="MHy0HuBTPtmZX95TxHENL1">双击 U 盘里的 BIOSRenamer.exe，把文件名改短</div>
+      <div class="d" data-page-node-id="VnfBX4HccR6m9V9eb84Sj7">它会把长长的文件名改成主板识别用的短名。看到窗口一闪而过就成功了。这一步别跳过。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="ZoreCJTluGub0g0Npo8Gpm"><div class="box" data-page-node-id="9NEqQD9EqKpOtqXd3isFEy"></div><div class="body" data-page-node-id="1QZJ4edHhKbqptU8iSuF04">
+      <div class="t" data-page-node-id="KUCNE8rABVvpuiGbK6sQ4d">关掉所有程序，重启，开机时连按 <span class="kbd" data-page-node-id="CZlaAB1mjcw0VOwqEKOC9F">Del</span> 进 BIOS</div>
+      <div class="d" data-page-node-id="n3jJK4Q430MxHDKRq1HbF8">U 盘要一直插着。看到华硕 logo 就连续敲 Del，进不去就重启再试。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="THhR1Rz28H8gGlWiRWscoI"><div class="box" data-page-node-id="YTO5uvJ0782ErXIOHjjMwX"></div><div class="body" data-page-node-id="5O6GRICc5reTpRvnUrvnKs">
+      <div class="t" data-page-node-id="VgTCo8beD3eFnDdxa3JS7k">按 <span class="kbd" data-page-node-id="8hfnR7OFhBvdR0sfCT1nb9">F7</span> 进入「高级模式」</div>
+      <div class="d" data-page-node-id="rkfcZNee62myfm8Cbf1Zd9">默认是 EZ 简易模式，没有刷写入口，必须切到高级模式。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="ev39OBYztCg09YgoCxYrvE"><div class="box" data-page-node-id="UklmvxC8W9WJY69gMcnGtb"></div><div class="body" data-page-node-id="iqr59h4C1RAjyre9kWrEqn">
+      <div class="t" data-page-node-id="rJGKlDM3zYSteoPXlFegbK">找到 <b data-page-node-id="FcjXOJY1yA2vrOvgsQuBXh">Tool</b> 菜单 → <b data-page-node-id="Evggh2OrLpGVE0SVLy9cHR">ASUS EZ Flash 3 Utility</b>，回车打开</div>
+      <div class="d" data-page-node-id="INGdu55L5fw8mNUQ6Hy7Ei">左边 Drive 区域选你的 U 盘，右边 Folder 区域选那个 <span class="path" data-page-node-id="MqKEel8vY2dcnZrHtrZFKF">.CAP</span> 文件，回车确认。系统会二次确认一次，选 Yes。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="YtzBfN9DuHZknlwqPeGn1v"><div class="box" data-page-node-id="QuKNrgfOLeJ4XVZwD0yMTh"></div><div class="body" data-page-node-id="WgxW7YWCATYTweM2U3sKkB">
+      <div class="t" data-page-node-id="xBtD0PO4HeJYizBzRAIPip">等待进度条跑完，<b data-page-node-id="V82v1lUJWXWAD4EIB1QelJ">全程不要断电、不要按任何键</b></div>
+      <div class="d" data-page-node-id="1mK11UfpgZ8rwcYnyX9v6X">大约 2~3 分钟，进度到 100% 后会自动重启。这期间屏幕可能黑一下，属于正常。刷完后 BIOS 设置会全部恢复默认 —— 这是正常的，第 3 步我们再设回来。</div>
+      <div class="tip" data-page-node-id="KEkZJZrcC23OEUFdPzI3QH">顺带说明：这次 BIOS 同时会把 Intel ME 固件升到 16.1.40.2765。ASUS 特别提示 ME 版本<b data-page-node-id="mkWeFZatOIv4nfKltOelwt">降不回去</b>，属正常现象，不影响使用。</div>
+    </div></div>
+  </div>
+
+  <h2 class="sec g" data-page-node-id="VLvB8XY2Ai8rnjo5h92vZq"><span class="n" data-page-node-id="vYUgUexksgTmQ6iTmHTnBx">B</span>紧接着做：确认版本 + 开 XMP</h2>
+  <div class="lead" data-page-node-id="EVeqUaEfAeDkiluEtRhLtE">因为刷完 BIOS 设置已被重置，正好在同一次开机里把 XMP 一起设好，不用跑两趟。</div>
+
+  <div class="steps" data-page-node-id="8Xx8QbNApsEexQYZObaRTY">
+    <div class="step" data-page-node-id="pK6WHjFW6j40YoQfGHO1WX"><div class="box" data-page-node-id="018v1Zwbbe3SPGEnarqGSE"></div><div class="body" data-page-node-id="0CmsMVjD0rsjrSRAioVYLe">
+      <div class="t" data-page-node-id="FpCUdLgW6dQpHghJpD2phT">重启时再按 <span class="kbd" data-page-node-id="VOhhCtkiEDJEeW1GiAV0B1">Del</span> 进 BIOS，先确认版本</div>
+      <div class="d" data-page-node-id="aA128DCNC8FqW4fjjFmTcE">主界面（EZ Mode）右上或中间会有 BIOS 版本号，应该显示 <b data-page-node-id="Jt8lYshvqdqMwYRSSe3GlX">1836</b>。是 1836 就说明刷成功了。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="Po5GNT77AjlQ2YkH7xPLGU"><div class="box" data-page-node-id="fGqp2yb86BuuOpy9Xo3H1C"></div><div class="body" data-page-node-id="JGjYfAJ2gJVzCKGMvsXwj8">
+      <div class="t" data-page-node-id="zlnfl2DrSYvGcQbESGepcA">按 <span class="kbd" data-page-node-id="tEBzbUJRPQHtOVmAMGUenP">F7</span> 进高级模式 → <b data-page-node-id="euM8eWDfEuxZ5ftLo3WCGl">Ai Tweaker</b> 页</div>
+      <div class="d" data-page-node-id="LczHzOl6wRvRoENyfdBHdU">找到 <b data-page-node-id="bJ8PwW9iz8cYCoyAxuYnSM">Ai Overclock Tuner</b> 这一项，默认是 Auto。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="YrpyQEtLJyb3rEsjnWZ1t3"><div class="box" data-page-node-id="bCkpJBJLPj7fjDlM3RZK34"></div><div class="body" data-page-node-id="SeUs6YCyEUtb3qG61leRI5">
+      <div class="t" data-page-node-id="Dfzeuupm2X080H3C2BYeXS">把 Ai Overclock Tuner 改成 <b data-page-node-id="4qY7l7GiEUkfOo7zh1sUdS">XMP I</b></div>
+      <div class="d" data-page-node-id="gyXzC78SRpKAnjPB9ECEnu">改完内存频率会从 4800 跳到内存条标称频率（通常是 6000 或 6400）。</div>
+      <div class="tip" data-page-node-id="dlYCDYSsEikMGa2WWRIwAb">如果改完 <b data-page-node-id="Vjw6AU0uAVTCPEIGgxgeoO">开不了机 / 反复重启</b>：别慌，直接长按电源键关机，拔电源线等 10 秒再插上开机，会自动以安全设置启动，然后重新进 BIOS 把它改回 Auto 即可。内存不会坏。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="ncboXCMg7aNDHuAmkPiwGq"><div class="box" data-page-node-id="uFUoJXkcUhSGQnYJAXX6bd"></div><div class="body" data-page-node-id="jafrmE5dxCJtUWrCwzWnoe">
+      <div class="t" data-page-node-id="7FMtGht5HAhpLjn5LSMtFt">按 <span class="kbd" data-page-node-id="JtOvFxGIcfUy0A12HKtaFO">F10</span> 保存并退出</div>
+      <div class="d" data-page-node-id="KWbvEPISk9oaKGedkPC00n">选 Yes 确认保存。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="JCINS965WJXWCECGbxd22d"><div class="box" data-page-node-id="JJsulXK7HhvX1G5ZwLF6qP"></div><div class="body" data-page-node-id="nB3VJKzybpk8K0r6h0tf8g">
+      <div class="t" data-page-node-id="iEPHLkivVwyqTFBcHFnxdd">进系统后验证</div>
+      <div class="d" data-page-node-id="buB2kOtwrWBYqeIfWQc6Dl">按 <span class="kbd" data-page-node-id="WqFMOAGxjGhhzcABwhzSa8">Ctrl</span>+<span class="kbd" data-page-node-id="6jp1hB1h4reOhz8DaC6G6p">Shift</span>+<span class="kbd" data-page-node-id="oxLA9awaWL2NstBf45l8j2">Esc</span> 打开任务管理器 → 性能 → 内存 → 看「速度」一栏。<br data-page-node-id="ih9wLmFHjEhsI2DcCyTySb">
+      如果显示 <b data-page-node-id="B68yUH4ZufhuJsnhCuyhSW">6000 MT/s 以上</b>（比原来的 4800 高）→ <span class="ok" data-page-node-id="ZdBF5vsz0ASmKAbPMkSAm0">XMP 开启成功</span>。<br data-page-node-id="8IFodIeZ5AvQ05eHnDHjM0">
+      如果还是 4800 → 说明你的内存条本身就是 4800 规格，那就没得开，属正常。</div>
+    </div></div>
+  </div>
+
+  <h2 class="sec" data-page-node-id="XXC4EbjDh3Ids6FsaCc9HZ"><span class="n" data-page-node-id="fhWXTxDuppJ3lzH3FDAOo1">C</span>最后：更新显卡驱动</h2>
+  <div class="lead" data-page-node-id="CAizHYb2RLsdwK1qW0TY9C">这项没有风险，任何时候都能做，建议放在 BIOS 之后。</div>
+
+  <div class="steps" data-page-node-id="HpRqXhv9fOxD0AC3xa9ah2">
+    <div class="step" data-page-node-id="HlQB4OWN1YZrnoITenrE0S"><div class="box" data-page-node-id="USVWJwpwG3CB8iMNzoMovw"></div><div class="body" data-page-node-id="oUR0vRo6rsj0CJevXN2WMo">
+      <div class="t" data-page-node-id="jyRCv6nImEa0g6zOSmeVMC">关闭所有程序，双击运行 <span class="path" data-page-node-id="hZMBDWsxH5c9ggq36Yre2L">优化包\显卡驱动\AMD-AutoDetectInstall-26.8.1.exe</span></div>
+      <div class="d" data-page-node-id="lK1wYVHR2MmtagKkBLCMvz">它会自己识别出你的 RX 6650 XT 和系统版本，然后下载对应的完整驱动包（约 940MB，需要联网）。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="4kxVmI91mYBRBggEMPEstl"><div class="box" data-page-node-id="TrHZyad8eIXbFGADs6DOs7"></div><div class="body" data-page-node-id="ZAE2KYDYVLPwzB9ajvOYH3">
+      <div class="t" data-page-node-id="h2dBhKcKpVfRzPuxItT26B">安装类型选「出厂重置 / Factory Reset」</div>
+      <div class="d" data-page-node-id="nvAazwgTSBpas9bT6DbHOS">这一步会先清掉旧驱动再装新的，避免残留冲突。选完后会出现「附加选项」，保持默认即可，点安装。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="QkVxFjaLsg06h5p0c6szkF"><div class="box" data-page-node-id="LWYpgL10cymb0fz7vLxNFK"></div><div class="body" data-page-node-id="30Tefa10DqiYkt6hGDwpwk">
+      <div class="t" data-page-node-id="nMRQvADC8Vhvj9e8TO5ki1">安装中屏幕会黑屏闪烁几次，属正常</div>
+      <div class="d" data-page-node-id="n0qhWF1HDksgXbdcmyT97n">全程别强制关机。装完提示重启，重启即可。</div>
+    </div></div>
+
+    <div class="step" data-page-node-id="mZfRhd4udjzQp7khmlL50B"><div class="box" data-page-node-id="FbHhbVywKKJTwpnNOcE9t4"></div><div class="body" data-page-node-id="xaBGAVkyDvLY3fjx5amJkX">
+      <div class="t" data-page-node-id="f78ZIqbJQMpLxsUy3Lm0Ny">重启后验证</div>
+      <div class="d" data-page-node-id="3ondi5t6tmsIbjZUspGhiH">打开「设备管理器」→ 显示适配器 → 右键 RX 6650 XT → 属性 → 驱动程序，日期应该是 <b data-page-node-id="BAXsacBH7nb3QFfaNW3ioZ">2026 年</b>，不再是 2025/02。</div>
+    </div></div>
+  </div>
+
+  <h2 class="sec" data-page-node-id="VBRDMysGvV8KPrKaYn5EXj">万一出问题 · 回滚方案</h2>
+  <div class="rollback" data-page-node-id="44F3Wb4Ll3VaKhFZpGeVOl">
+    <p data-page-node-id="gP1oeW4FpeUmN4HRYAzQ5d"><b data-page-node-id="KnnGMDdHiSV1dAliHMCADI">刷完 BIOS 后系统不稳 / 无法启动：</b>进 BIOS 在 <b data-page-node-id="7HEzI8nh9EWq8kbh7bed4c">Exit</b> 页选「Load Optimized Defaults」恢复默认设置。仍然不行就清 CMOS —— 关机拔电源，取下主板纽扣电池等 30 秒再装回（或短接 CLRTC 跳线），BIOS 会回到出厂状态。</p>
+    <p data-page-node-id="WuzwELJawCdosaUkKyf796"><b data-page-node-id="YFGX36BaGGJamSyyb2MayM">XMP 开了之后不稳定：</b>改动未经测试的超频参数，最坏情况是重启几次后自动回落到默认，硬件不会损坏。重新进 BIOS 改回 Auto 就行。</p>
+    <p data-page-node-id="q7Ay7DF5H4C1AD0FrTcvUw"><b data-page-node-id="P3Qrhuyc3mkiqEZ8CILhtL">新驱动有问题：</b>设备管理器 → 显示适配器 → RX 6650 XT → 右键属性 → 驱动程序 → <b data-page-node-id="gDBgmKGe2YWom1gA96DvV5">回退驱动程序</b>。或者重跑一次安装包，安装类型选「仅驱动」。</p>
+    <p data-page-node-id="gahDX7wY8GmP6fkpnk9gvX"><b data-page-node-id="8IeGRHlOh41G16nryPEFn8">刷完后开机变慢/需要反复重启：</b>第一次开机时主板在重新识别硬件，属正常，第二、三次就恢复。若持续超过 3 次，检查 BIOS 里的启动顺序设置。</p>
+  </div>
+
+  <h2 class="sec" data-page-node-id="7F2jSlOApGwsOsiaKlvCbI">我做不到的部分</h2>
+  <table class="cmp" data-page-node-id="z9miZmN9Doy91HViNtbuyf">
+    <thead data-page-node-id="a0r89NtTCoA70u5X7j3LYI"><tr data-page-node-id="7bsY0EjrZ1JzXmLrwv8f4T"><th data-page-node-id="9QNo6fWQRClTwcJPzZfDQX">事项</th><th data-page-node-id="j2t63Wfzb3F9HhX2D3CMoq">能不能代做</th></tr></thead>
+    <tbody data-page-node-id="IjNpYPmTLFoXBnWE2GHpNs">
+      <tr data-page-node-id="4jAiMsNM5T2WE50a3LVnKC">
+        <td data-page-node-id="siWXIxVRjsdNSgZdEqENDX">下载 BIOS 并校验完整性</td>
+        <td data-page-node-id="nEdKJo8VySJ89iCdRfLO7Z"><span class="cb" data-page-node-id="nqXT0ETSqvKHBkFOWMAQLx">✓ 已完成</span> —— 文件已在你机器上，SHA256 与官方一致</td>
+      </tr>
+      <tr data-page-node-id="w6Z8SaSqiGrmb9sE5t4mYZ">
+        <td data-page-node-id="x6L9TXCac1jCLdqi2skJnA">下载驱动并验证数字签名</td>
+        <td data-page-node-id="P9Kxhnf27cPUMaeQFTFDb8"><span class="cb" data-page-node-id="84L9xQKQonk2O8F5urqS2E">✓ 已完成</span> —— 签名有效，签发者为 AMD 官方</td>
+      </tr>
+      <tr data-page-node-id="hWg2wTe8DLMH2nY3uVtRUJ">
+        <td data-page-node-id="DBw3XqshO8MKECJPOLeF23">写入 U 盘、格式化</td>
+        <td data-page-node-id="oq7uKSBK1XU7wRHDqLiGoL"><span class="cn" data-page-node-id="6tC7C0XZaYDuxrStvJfg5R">✗ 需要你做</span> —— 涉及 U 盘，得你插上并确认盘符</td>
+      </tr>
+      <tr data-page-node-id="V43BGryRaMc30EwasYLHTK">
+        <td data-page-node-id="HW2viySdLmLDkxub3HCkcH">刷写 BIOS 本体</td>
+        <td data-page-node-id="RK8DcArnv6yEtxJuCHRuhk"><span class="cn" data-page-node-id="tAt3iJx4ymibdYdErBbq2R">✗ 只能你做</span> —— 必须在 BIOS 环境里人为操作，且过程中断电风险不可控，任何自动化的风险都高于收益</td>
+      </tr>
+      <tr data-page-node-id="1ALZLHQILhVHFKsbcabFtK">
+        <td data-page-node-id="C5xdOmZoIw54BGK7ADixcH">安装显卡驱动</td>
+        <td data-page-node-id="wQi3aZk7zNvdwRHS2qnnHq"><span class="cn" data-page-node-id="x41bJmay1ucABvhaNxSxuN">✗ 建议你做</span> —— 需要管理员权限 + 重启，且安装中屏幕会多次黑屏，需要人现场确认</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer data-page-node-id="kZjMCHhD5oO6BF12AC6kzg">
+    所有文件来源均为官方服务器：BIOS 来自 dlcdnets.asus.com，驱动来自 drivers.amd.com。<br data-page-node-id="OdHa2hzNR6PkuUxNoJWOp1">
+    BIOS 包 SHA256 <span style="font-family:monospace" data-page-node-id="V4jyBFb3VboJmcO3M5MGZ0">1bc5a653…5d036</span>（与华硕官网公布值一致）· 驱动工具 SHA256 <span style="font-family:monospace" data-page-node-id="XkZtPWfPsuSE1UHJT0Qvmy">3eb3229d…dc937</span>。
+  </footer>
+
+</div>
+</body>
+</html>

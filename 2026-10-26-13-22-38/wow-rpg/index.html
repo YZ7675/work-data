@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经典艾泽拉斯 · 60级</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#0e0f13; color:#d8d8d8; min-height:100vh; }
+  button { font-family:inherit; cursor:pointer; }
+  .wrap { max-width:1080px; margin:0 auto; padding:10px; }
+
+  /* 顶栏 */
+  .header { background:#171a21; border:1px solid #2a2e39; border-radius:10px; padding:10px 14px; margin-bottom:10px; }
+  .header .row1 { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
+  .cname { font-size:18px; font-weight:700; }
+  .cmeta { font-size:13px; color:#9aa0ab; }
+  .gold { color:#f5c542; font-size:13px; }
+  .bar { position:relative; height:18px; background:#262a33; border-radius:5px; overflow:hidden; margin-top:5px; }
+  .bar > i { position:absolute; inset:0; transform-origin:left; transition:transform .15s; }
+  .bar > span { position:absolute; inset:0; text-align:center; font-size:11px; line-height:18px; color:#fff; text-shadow:0 1px 2px #000; }
+  .bar.hp > i { background:#3f9e4d; }
+  .bar.rage > i { background:#c03a2b; }
+  .bar.mana > i { background:#2f6fc4; }
+  .bar.energy > i { background:#e6c93f; }
+  .bar.xp { height:12px; } .bar.xp > span { line-height:12px; font-size:10px; } .bar.xp > i { background:#8e44ad; }
+
+  /* 标签页 */
+  .tabs { display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
+  .tabs button { background:#171a21; color:#b9bec7; border:1px solid #2a2e39; padding:7px 16px; border-radius:7px; font-size:14px; }
+  .tabs button.on { background:#2f6fc4; color:#fff; border-color:#2f6fc4; }
+  .panel { background:#171a21; border:1px solid #2a2e39; border-radius:10px; padding:14px; min-height:420px; }
+  h3.pt { font-size:15px; color:#f5c542; margin-bottom:10px; }
+
+  /* 地图与怪物 */
+  .zonegrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:8px; margin-bottom:14px; }
+  .zone { background:#1d212b; border:1px solid #2a2e39; border-radius:8px; padding:10px 12px; cursor:pointer; }
+  .zone:hover { border-color:#2f6fc4; }
+  .zone.cur { border-color:#f5c542; }
+  .zone .zn { font-weight:600; font-size:14px; }
+  .zone .zr { font-size:12px; color:#9aa0ab; }
+  .zone .ztag { font-size:11px; color:#c03a2b; }
+  .mobgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; }
+  .mob { background:#1d212b; border:1px solid #2a2e39; border-radius:8px; padding:10px 12px; }
+  .mob .mn { font-size:14px; font-weight:600; }
+  .mob .ml { font-size:12px; color:#9aa0ab; }
+  .mob .elite { color:#e6c93f; font-size:11px; }
+  .mob button { margin-top:6px; background:#8e2f26; color:#fff; border:none; padding:5px 14px; border-radius:5px; font-size:13px; }
+  .mob button:disabled { background:#3a3e48; cursor:not-allowed; }
+
+  /* 战斗 */
+  .combat { background:#141018; border:1px solid #4a2c2c; border-radius:10px; padding:12px; margin-bottom:12px; }
+  .combat .vs { display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; }
+  .enemybar { height:22px; background:#262a33; border-radius:5px; overflow:hidden; position:relative; margin-bottom:8px; }
+  .enemybar > i { position:absolute; inset:0; background:#a83226; transform-origin:left; transition:transform .1s; }
+  .enemybar > span { position:absolute; inset:0; text-align:center; font-size:12px; line-height:22px; color:#fff; text-shadow:0 1px 2px #000; }
+  .dots { font-size:11px; color:#b17fd4; margin-bottom:6px; min-height:14px; }
+  .abils { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .abils button { position:relative; background:#232838; color:#dfe4ee; border:1px solid #3a4157; border-radius:6px; padding:8px 10px; font-size:12px; min-width:86px; }
+  .abils button:disabled { opacity:.4; cursor:not-allowed; }
+  .abils button .cd { display:block; font-size:10px; color:#8f96a5; }
+  .abils button .cost { display:block; font-size:10px; color:#6fb3ff; }
+  .flee { background:#3a3e48 !important; }
+  .clog { background:#0a0b0e; border-radius:6px; padding:8px 10px; font-size:12px; line-height:1.7; max-height:170px; overflow-y:auto; }
+  .clog .me { color:#7fc97f; } .clog .foe { color:#e07a6a; } .clog .sys { color:#c8a94e; } .clog .crit { color:#ffd75e; font-weight:700; }
+
+  /* 角色/装备 */
+  .eqgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; margin-bottom:12px; }
+  .eqslot { background:#1d212b; border:1px solid #2a2e39; border-radius:8px; padding:8px 10px; font-size:12px; }
+  .eqslot .sn { color:#8f96a5; font-size:11px; }
+  .q0 { color:#9d9d9d; } .q1 { color:#fff; } .q2 { color:#1eff00; } .q3 { color:#0070dd; } .q4 { color:#a335ee; }
+  .statline { color:#9aa0ab; }
+  .stats-box { font-size:13px; line-height:1.9; columns:2; }
+
+  /* 天赋 */
+  .trees { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .tree { background:#1d212b; border:1px solid #2a2e39; border-radius:8px; padding:10px 12px; }
+  .tree h4 { font-size:14px; margin-bottom:4px; }
+  .tree p { font-size:12px; color:#9aa0ab; margin-bottom:8px; }
+  .tree .pips { font-size:13px; letter-spacing:3px; color:#f5c542; margin-bottom:8px; }
+  .tree button { background:#2f6fc4; color:#fff; border:none; padding:5px 14px; border-radius:5px; font-size:12px; }
+  .tree button:disabled { background:#3a3e48; cursor:not-allowed; }
+
+  /* 任务 */
+  .quest { background:#1d212b; border:1px solid #2a2e39; border-radius:8px; padding:10px 12px; margin-bottom:8px; font-size:13px; }
+  .quest .qn { color:#f5c542; font-weight:600; }
+  .quest .qd { color:#9aa0ab; font-size:12px; margin:4px 0; }
+  .quest .prog { font-size:12px; }
+  .quest button { margin-top:6px; background:#3f9e4d; color:#fff; border:none; padding:5px 14px; border-radius:5px; font-size:12px; }
+
+  /* 背包 */
+  .baggrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; }
+  .bagitem { background:#1d212b; border:1px solid #2a2e39; border-radius:8px; padding:8px 10px; font-size:12px; }
+  .bagitem .ops { margin-top:5px; }
+  .bagitem .ops button { background:#2f6fc4; color:#fff; border:none; padding:3px 10px; border-radius:4px; font-size:11px; margin-right:5px; }
+  .bagitem .ops button.sell { background:#6b5320; }
+
+  /* 新建角色 */
+  .create { max-width:640px; margin:40px auto; background:#171a21; border:1px solid #2a2e39; border-radius:12px; padding:24px; }
+  .create h2 { text-align:center; margin-bottom:4px; }
+  .create .sub { text-align:center; color:#9aa0ab; font-size:12px; margin-bottom:16px; }
+  .classgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:8px; margin:12px 0; }
+  .cls { border:2px solid #2a2e39; border-radius:8px; padding:10px; cursor:pointer; text-align:center; }
+  .cls:hover { border-color:#f5c542; }
+  .cls .cn { font-weight:700; font-size:15px; }
+  .cls .cd { font-size:11px; color:#9aa0ab; margin-top:4px; line-height:1.5; }
+  .create input { width:100%; background:#0e0f13; border:1px solid #2a2e39; color:#fff; border-radius:6px; padding:9px 12px; font-size:14px; margin-bottom:10px; }
+  .create .start { width:100%; background:#2f6fc4; color:#fff; border:none; padding:11px; border-radius:8px; font-size:15px; font-weight:600; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#f5c542; color:#222; padding:8px 20px; border-radius:20px; font-size:13px; display:none; z-index:99; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ================= 数据定义 ================= */
+var XP_RATE = 3; // 周年服经验加成
+
+var CLASSES = {
+  warrior: { name:'战士', res:'rage', resName:'怒气', color:'#c79c6e',
+    desc:'怒气驱动，越战越勇。能抗能打。',
+    base:{str:22,agi:14,sta:24,int:8,spi:12}, grow:{str:2.3,agi:1.2,sta:2.6,int:0.2,spi:0.6},
+    abilities:[
+      {key:'heroic', name:'英勇打击', cost:15, cd:0, type:'melee', mult:1.2, flat:1.5, d:'120%武器伤害+等级加成'},
+      {key:'thunder', name:'雷霆一击', cost:20, cd:6, type:'meleeAoe', flat:2.2, apc:0.1, d:'范围物理伤害'},
+      {key:'execute', name:'斩杀', cost:15, cd:0, type:'execute', flat:6, apc:0.6, d:'目标生命<20%时可用，巨额伤害'},
+      {key:'shieldwall', name:'盾墙', cost:10, cd:60, type:'buff', buff:{key:'shieldwall', dur:8, dmgTaken:0.5}, d:'8秒内受伤降低50%'}
+    ],
+    talents:[
+      {key:'arms', name:'武器', max:5, per:0.02, stat:'dmgAll', d:'每点：所有伤害+2%'},
+      {key:'fury', name:'狂怒', max:5, per:0.01, stat:'crit', d:'每点：暴击率+1%'},
+      {key:'prot', name:'防护', max:5, per:0.05, stat:'armorMult', d:'每点：护甲+5%'}
+    ]},
+  rogue: { name:'盗贼', res:'energy', resName:'能量', color:'#fff569',
+    desc:'能量回复快，连击爆发，闪避出众。',
+    base:{str:15,agi:24,sta:20,int:8,spi:12}, grow:{str:1.2,agi:2.6,sta:2.0,int:0.2,spi:0.6},
+    abilities:[
+      {key:'sinister', name:'影袭', cost:40, cd:0, type:'melee', mult:1.3, flat:1.8, d:'130%武器伤害'},
+      {key:'backstab', name:'背刺', cost:60, cd:4, type:'melee', mult:2.0, flat:3, d:'200%武器伤害'},
+      {key:'evisc', name:'刺骨', cost:35, cd:6, type:'meleeAoe', flat:5, apc:0.5, d:'终结技，高额伤害'},
+      {key:'evasion', name:'闪避', cost:20, cd:60, type:'buff', buff:{key:'evasion', dur:10, dodge:0.5}, d:'10秒内闪避+50%'}
+    ],
+    talents:[
+      {key:'assa', name:'刺杀', max:5, per:0.03, stat:'dmgAll', d:'每点：所有伤害+3%'},
+      {key:'combat', name:'战斗', max:5, per:0.03, stat:'haste', d:'每点：攻击速度+3%'},
+      {key:'sub', name:'敏锐', max:5, per:0.015, stat:'crit', d:'每点：暴击率+1.5%'}
+    ]},
+  hunter: { name:'猎人', res:'mana', resName:'法力', color:'#abd473',
+    desc:'远程输出，宠物协同作战。',
+    base:{str:12,agi:22,sta:20,int:10,spi:12}, grow:{str:0.8,agi:2.4,sta:2.2,int:0.5,spi:0.7},
+    abilities:[
+      {key:'arcane', name:'奥术射击', cost:20, cd:6, type:'shot', flat:3, apc:0.3, d:'瞬发远程伤害', manaScale:1.5},
+      {key:'multi', name:'多重射击', cost:40, cd:10, type:'shot', mult:1.5, flat:2, d:'强化武器射击', manaScale:2},
+      {key:'serpent', name:'毒蛇钉刺', cost:25, cd:6, type:'dot', dur:15, tickInt:3, tickFlat:1.0, d:'15秒自然持续伤害', manaScale:1.5}
+    ],
+    talents:[
+      {key:'bm', name:'野兽控制', max:5, per:0.04, stat:'petDmg', d:'每点：宠物伤害+4%'},
+      {key:'mm', name:'射击', max:5, per:0.03, stat:'dmgAll', d:'每点：所有伤害+3%'},
+      {key:'surv', name:'生存', max:5, per:0.03, stat:'hpMult', d:'每点：生命上限+3%'}
+    ]},
+  mage: { name:'法师', res:'mana', resName:'法力', color:'#69ccf0',
+    desc:'爆发法系，控场大师，注意控蓝。',
+    base:{str:8,agi:12,sta:16,int:24,spi:16}, grow:{str:0.2,agi:0.6,sta:1.6,int:2.8,spi:1.2},
+    abilities:[
+      {key:'fireball', name:'火球术', cost:30, cd:2, type:'spell', flat:4.5, spc:0.8, d:'火焰伤害', manaScale:2},
+      {key:'frostbolt', name:'寒冰箭', cost:25, cd:1.5, type:'spell', flat:4, spc:0.8, d:'冰霜伤害', manaScale:1.8},
+      {key:'pyro', name:'炎爆术', cost:60, cd:12, type:'spell', flat:9, spc:1.5, d:'巨额火焰伤害', manaScale:3},
+      {key:'evoc', name:'唤醒', cost:0, cd:120, type:'manaRestore', pct:0.6, d:'回复60%法力'}
+    ],
+    talents:[
+      {key:'arc', name:'奥术', max:5, per:0.01, stat:'spellCrit', d:'每点：法术暴击+1%'},
+      {key:'fire', name:'火焰', max:5, per:0.03, stat:'dmgAll', d:'每点：所有伤害+3%'},
+      {key:'frost', name:'冰霜', max:5, per:0.05, stat:'manaMult', d:'每点：法力上限+5%'}
+    ]},
+  priest: { name:'牧师', res:'mana', resName:'法力', color:'#ffffff',
+    desc:'能打能奶，暗言术·痛持续折磨。',
+    base:{str:8,agi:12,sta:16,int:22,spi:18}, grow:{str:0.2,agi:0.6,sta:1.6,int:2.6,spi:1.4},
+    abilities:[
+      {key:'smite', name:'惩击', cost:20, cd:1.5, type:'spell', flat:3.2, spc:0.7, d:'神圣伤害', manaScale:1.5},
+      {key:'pain', name:'暗言术·痛', cost:30, cd:3, type:'dot', dur:18, tickInt:3, tickFlat:1.3, tickSpc:0.2, d:'18秒暗影持续伤害', manaScale:1.8},
+      {key:'mindblast', name:'心灵震爆', cost:45, cd:8, type:'spell', flat:5, spc:1.0, d:'暗影爆发', manaScale:2.2},
+      {key:'heal', name:'治疗术', cost:40, cd:2.5, type:'heal', flat:8, spc:1.2, d:'治疗自己', manaScale:2.5}
+    ],
+    talents:[
+      {key:'disc', name:'戒律', max:5, per:0.04, stat:'healMult', d:'每点：治疗效果+4%'},
+      {key:'holy', name:'神圣', max:5, per:0.02, stat:'dmgAll', d:'每点：所有伤害+2%'},
+      {key:'shadow', name:'暗影', max:5, per:0.04, stat:'dotMult', d:'每点：持续伤害+4%'}
+    ]},
+  warlock: { name:'术士', res:'mana', resName:'法力', color:'#9482c9',
+    desc:'DOT大师，生命分流以血换蓝。',
+    base:{str:8,agi:12,sta:18,int:22,spi:16}, grow:{str:0.2,agi:0.6,sta:1.8,int:2.6,spi:1.2},
+    abilities:[
+      {key:'shadowbolt', name:'暗影箭', cost:30, cd:2, type:'spell', flat:4.2, spc:0.85, d:'暗影伤害', manaScale:2},
+      {key:'corruption', name:'腐蚀术', cost:25, cd:1.5, type:'dot', dur:18, tickInt:3, tickFlat:1.4, tickSpc:0.25, d:'18秒腐蚀伤害', manaScale:1.5},
+      {key:'immolate', name:'献祭', cost:30, cd:1.5, type:'dot', dur:15, tickInt:3, tickFlat:0.9, tickSpc:0.15, flat:1.8, spc:0.3, d:'先灼烧后持续燃烧', manaScale:1.8},
+      {key:'lifetap', name:'生命分流', cost:0, cd:1.5, type:'lifetap', d:'15%生命转化为法力'}
+    ],
+    talents:[
+      {key:'aff', name:'痛苦', max:5, per:0.04, stat:'dotMult', d:'每点：持续伤害+4%'},
+      {key:'demo', name:'恶魔学识', max:5, per:0.03, stat:'hpMult', d:'每点：生命上限+3%'},
+      {key:'destro', name:'毁灭', max:5, per:0.03, stat:'dmgAll', d:'每点：所有伤害+3%'}
+    ]}
+};
+
+var SLOTS = [
+  {key:'weapon', name:'武器'}, {key:'head', name:'头部'}, {key:'chest', name:'胸甲'},
+  {key:'legs', name:'腿部'}, {key:'feet', name:'脚部'}, {key:'shoulder', name:'肩部'}, {key:'trinket', name:'饰品'}
+];
+var QUALITY = [
+  {name:'粗糙', mult:1.0, w:0}, {name:'普通', mult:1.1, w:55}, {name:'优秀', mult:1.35, w:30},
+  {name:'精良', mult:1.7, w:12}, {name:'史诗', mult:2.2, w:3}
+];
+
+var ZONES = [
+  {key:'northshire', name:'北郡修道院', range:[1,6], dungeon:false,
+   mobs:[{name:'森林狼',l:[1,2]},{name:'迪菲亚暴徒',l:[3,4]},{name:'鱼人袭击者',l:[4,6]}],
+   boss:{name:'加塞尔佐格', l:6}},
+  {key:'elwynn', name:'艾尔文森林', range:[6,12], dungeon:false,
+   mobs:[{name:'河爪豺狼人',l:[6,8]},{name:'迪菲亚路霸',l:[8,10]},{name:'暗皮蛮兵',l:[10,12]}],
+   boss:{name:'霍格', l:11}},
+  {key:'westfall', name:'西部荒野', range:[12,20], dungeon:false,
+   mobs:[{name:'麦田傀儡',l:[12,15]},{name:'迪菲亚强夺者',l:[15,18]},{name:'尘魔',l:[17,20]}],
+   boss:{name:'死矿掠夺者队长', l:20}},
+  {key:'dm', name:'死亡矿井（副本）', range:[16,24], dungeon:true,
+   mobs:[{name:'迪菲亚矿工',l:[16,18],elite:true},{name:'迪菲亚法师',l:[18,21],elite:true},{name:'地精工匠',l:[21,24],elite:true}],
+   boss:{name:'埃德温·范克里夫', l:24}},
+  {key:'redridge', name:'赤脊山', range:[20,30], dungeon:false,
+   mobs:[{name:'黑石兽人',l:[20,23]},{name:'暗皮刺客',l:[23,26]},{name:'黑龙雏龙',l:[26,30]}],
+   boss:{name:'萨瑞尔祖恩', l:30}},
+  {key:'stv', name:'荆棘谷', range:[30,42], dungeon:false,
+   mobs:[{name:'荆棘谷猛虎',l:[30,34]},{name:'血帆海盗',l:[34,38]},{name:'劈颅巨魔',l:[38,42]}],
+   boss:{name:'虎王邦加拉什', l:42}},
+  {key:'sm', name:'血色修道院（副本）', range:[34,42], dungeon:true,
+   mobs:[{name:'血色士兵',l:[34,37],elite:true},{name:'血色法师',l:[37,40],elite:true},{name:'血色勇士',l:[40,42],elite:true}],
+   boss:{name:'莫格莱尼', l:42}},
+  {key:'tanaris', name:'塔纳利斯', range:[42,50], dungeon:false,
+   mobs:[{name:'废土强盗',l:[42,45]},{name:'沙怒巨魔',l:[45,48]},{name:'沙漠蝎',l:[47,50]}],
+   boss:{name:'卡兹穆尔', l:50}},
+  {key:'wpl', name:'西瘟疫之地', range:[50,58], dungeon:false,
+   mobs:[{name:'天灾食尸鬼',l:[50,53]},{name:'诅咒教徒',l:[53,56]},{name:'腐肉缝合怪',l:[55,58]}],
+   boss:{name:'召唤者阿拉基', l:58}},
+  {key:'epl', name:'东瘟疫之地', range:[56,60], dungeon:false,
+   mobs:[{name:'天灾蛛怪',l:[56,58]},{name:'憎恶',l:[58,60]},{name:'死亡骑士',l:[59,60]}],
+   boss:{name:'吞咽者拉姆斯登', l:60}},
+  {key:'strat', name:'斯坦索姆（副本）', range:[56,60], dungeon:true,
+   mobs:[{name:'天灾卫兵',l:[56,58],elite:true},{name:'石像鬼',l:[58,59],elite:true},{name:'侍僧',l:[59,60],elite:true}],
+   boss:{name:'瑞文戴尔男爵', l:60}}
+];
+
+/* ================= 全局状态 ================= */
+var S = null;        // 存档
+var combat = null;   // 战斗状态
+var tab = 'fight';
+var TIMER = null;
+
+function $(id){ return document.getElementById(id); }
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';},1800); }
+function rnd(a,b){ return a + Math.random()*(b-a); }
+function rint(a,b){ return Math.floor(rnd(a,b+1)); }
+function fmt(n){ return n>=10000 ? (n/10000).toFixed(1)+'万' : Math.floor(n); }
+
+/* ================= 数值公式（60版经典规则） ================= */
+function cls(){ return CLASSES[S.classKey]; }
+function baseStat(k){ return Math.floor(cls().base[k] + cls().grow[k]*(S.level-1)); }
+function gearStats(){
+  var g = {str:0,agi:0,sta:0,int:0,spi:0,armor:0,sp:0};
+  for (var s in S.equip){
+    var it = S.equip[s];
+    if (!it || !it.stats) continue;
+    for (var k in it.stats) g[k] = (g[k]||0) + it.stats[k];
+  }
+  return g;
+}
+function talentVal(stat){
+  var v = 0;
+  cls().talents.forEach(function(t){ if (t.stat===stat) v += (S.talents[t.key]||0)*t.per; });
+  return v;
+}
+function stats(){
+  var g = gearStats();
+  var str = baseStat('str')+g.str, agi = baseStat('agi')+g.agi, sta = baseStat('sta')+g.sta,
+      int = baseStat('int')+g.int, spi = baseStat('spi')+g.spi;
+  var hpMax = Math.floor(sta*10*(1+talentVal('hpMult')));
+  var manaMax = cls().res==='mana' ? Math.floor(int*15*(1+talentVal('manaMult'))) : 0;
+  var ap = S.classKey==='hunter' ? agi*2 : (str*2 + S.level);
+  var wpn = S.equip.weapon;
+  var wdps = wpn ? wpn.dps : (2+S.level*0.5);
+  var wspeed = wpn ? wpn.speed : 2.0;
+  wspeed = wspeed/(1+talentVal('haste'));
+  var sp = g.sp || 0;
+  var armor = g.armor + S.level*2;
+  armor = Math.floor(armor*(1+talentVal('armorMult')));
+  var crit = 5 + agi/25 + talentVal('crit')*100;
+  var spellCrit = 5 + int/60 + talentVal('spellCrit')*100;
+  var dodge = 5 + agi/25;
+  var dmgMult = 1 + talentVal('dmgAll');
+  var dotMult = 1 + talentVal('dotMult');
+  var healMult = 1 + talentVal('healMult');
+  var petDmg = 1 + talentVal('petDmg');
+  return {str:str,agi:agi,sta:sta,int:int,spi:spi,hpMax:hpMax,manaMax:manaMax,ap:ap,
+    wdps:wdps,wspeed:wspeed,sp:sp,armor:armor,crit:crit,spellCrit:spellCrit,dodge:dodge,
+    dmgMult:dmgMult,dotMult:dotMult,healMult:healMult,petDmg:petDmg};
+}
+function armorReduction(armor, atkLevel){ return armor/(armor + 400 + 85*atkLevel); }
+function swingDamage(st){
+  var base = (st.wdps + st.ap/14) * st.wspeed * rnd(0.9,1.1);
+  return base * st.dmgMult;
+}
+function xpNeed(l){ return Math.floor((45+5*l)*(10+0.8*l)); }
+function xpForMob(mobL, elite, boss){
+  var diff = mobL - S.level;
+  if (diff <= -9) return 0;
+  var mult = 1;
+  if (diff > 0) mult = 1 + Math.min(diff,4)*0.1;
+  else mult = 1 + diff*0.2;
+  var base = (45+5*mobL)*mult;
+  if (boss) base *= 5; else if (elite) base *= 2;
+  return Math.floor(base*XP_RATE);
+}
+
+/* ================= 装备生成 ================= */
+var WEAPON_NAMES = ['短剑','战斧','重锤','长剑','法杖','匕首','弓'];
+var ARMOR_NAMES = {head:['头巾','头盔','兜帽'],chest:['胸甲','外衣','法袍'],legs:['护腿','短裤','长裙'],feet:['战靴','便鞋','长靴'],shoulder:['护肩','衬肩','披巾'],trinket:['徽章','护符','徽记']};
+var PREFIX = {1:['粗糙的','破旧的'],2:['坚固的','闪亮的'],3:['精良的','附魔的'],4:['史诗的','传世的']};
+function mainStatFor(){ if (S.classKey==='warrior') return 'str'; if (S.classKey==='rogue'||S.classKey==='hunter') return 'agi'; return 'int'; }
+function genItem(ilvl, q, forceSlot){
+  ilvl = Math.max(1, Math.min(63, ilvl));
+  var qm = QUALITY[q].mult;
+  var slotKey = forceSlot || (Math.random()<0.3 ? 'weapon' : SLOTS[rint(1,6)].key);
+  var it = {slot:slotKey, q:q, ilvl:ilvl, stats:{}};
+  var ms = mainStatFor();
+  if (slotKey==='weapon'){
+    var isCaster = (S.classKey==='mage'||S.classKey==='priest'||S.classKey==='warlock');
+    it.dps = Math.round((2+ilvl*0.72)*qm*10)/10;
+    it.speed = isCaster ? 3.0 : (S.classKey==='rogue' ? 1.8 : 2.6);
+    if (isCaster) it.stats.sp = Math.floor(ilvl*0.4*qm);
+    it.name = PREFIX[q][rint(0,1)]+WEAPON_NAMES[rint(0,WEAPON_NAMES.length-1)];
+  } else {
+    var budget = ilvl*qm*0.9;
+    it.stats[ms] = Math.floor(budget*0.55);
+    it.stats.sta = Math.floor(budget*0.45);
+    if (slotKey!=='trinket') it.stats.armor = Math.floor(ilvl*qm*3);
+    if (ms==='int') it.stats.sp = Math.floor(ilvl*0.25*qm);
+    var pool = ARMOR_NAMES[slotKey];
+    it.name = PREFIX[q][rint(0,1)]+pool[rint(0,pool.length-1)];
+  }
+  it.sell = Math.floor(ilvl*qm*rnd(2,5));
+  return it;
+}
+function itemDesc(it){
+  var parts = [];
+  if (it.dps) parts.push('秒伤 '+it.dps+' · 速度 '+it.speed);
+  for (var k in it.stats){
+    var n = {str:'力量',agi:'敏捷',sta:'耐力',int:'智力',spi:'精神',armor:'护甲',sp:'法强'}[k];
+    parts.push('+'+it.stats[k]+' '+n);
+  }
+  return parts.join('，');
+}
+
+/* ================= 存档 ================= */
+function save(){ if (S) localStorage.setItem('wowrpg_save', JSON.stringify(S)); }
+function load(){
+  try { var d = localStorage.getItem('wowrpg_save'); if (d){ S = JSON.parse(d); return true; } } catch(e){}
+  return false;
+}
+
+/* ================= 新角色 ================= */
+function newChar(name, classKey){
+  S = {
+    name:name||'无名勇士', classKey:classKey, level:1, xp:0,
+    talentPoints:0, talents:{}, gold:50,
+    equip:{}, bag:[], hp:0, res:0, zone:'northshire',
+    quests:{}, killedBosses:{}, deaths:0, kills:0
+  };
+  var st = stats();
+  S.hp = st.hpMax;
+  S.res = cls().res==='rage' ? 0 : (cls().res==='energy' ? 100 : st.manaMax);
+  // 初始装备
+  S.equip.weapon = genItem(1, 1, 'weapon');
+  S.equip.chest = genItem(1, 1, 'chest');
+  // 初始化任务
+  ZONES.forEach(function(z){
+    S.quests[z.key] = {a:0, b:0, boss:0, doneA:false, doneB:false, doneBoss:false};
+  });
+  save();
+}
+
+/* ================= 战斗 ================= */
+function mobAt(zone, idx){
+  var z = ZONES.filter(function(x){return x.key===zone;})[0];
+  if (idx==='boss') return {name:z.boss.name, level:z.boss.l, boss:true, elite:true, zone:zone};
+  var m = z.mobs[idx];
+  return {name:m.name, level:rint(m.l[0],m.l[1]), elite:!!m.elite, boss:false, zone:zone, idx:idx};
+}
+function startCombat(zone, idx){
+  if (combat) return;
+  var m = mobAt(zone, idx);
+  var hpBase = m.level*45*(m.boss?3.2:(m.elite?1.9:1));
+  combat = {
+    mob:m, mobHpMax:hpBase, mobHp:hpBase,
+    mobDmg: m.level*3.2*(m.boss?1.9:(m.elite?1.5:1)),
+    swingP:0, swingM:1.2, gcd:0, cds:{}, dots:[], buffs:[], fsr:0, bossCd:8, log:[]
+  };
+  clog('sys','遭遇了 '+m.name+'（'+m.level+'级'+(m.boss?' 首领':m.elite?' 精英':'')+'）！');
+  tab = 'fight';
+  render();
+}
+function clog(cls2, msg){
+  if (!combat) return;
+  combat.log.unshift({c:cls2, m:msg});
+  if (combat.log.length>40) combat.log.pop();
+}
+function endCombat(win){
+  if (!combat) return;
+  var m = combat.mob;
+  if (win){
+    S.kills++;
+    var xp = xpForMob(m.level, m.elite, m.boss);
+    var gold = Math.floor(m.level*rnd(1,3)*(m.boss?8:m.elite?3:1));
+    S.gold += gold;
+    toast('击杀 '+m.name+'，+'+fmt(xp)+' 经验，+'+gold+' 铜');
+    // 任务计数
+    var z = ZONES.filter(function(x){return x.key===m.zone;})[0];
+    var q = S.quests[m.zone];
+    if (!m.boss && m.idx!==undefined){
+      if (m.idx===0 && !q.doneA) q.a++;
+      if (m.idx===1 && !q.doneB) q.b++;
+      if (m.idx===2 && !q.doneB) q.b++;
+    }
+    if (m.boss && !q.doneBoss){ q.boss = 1; S.killedBosses[m.zone] = true; }
+    // 掉落
+    var dropQ = -1;
+    var roll = Math.random()*100;
+    if (m.boss) dropQ = roll<15 ? 4 : 3;
+    else if (m.elite) dropQ = roll<3 ? 4 : (roll<28 ? 3 : (roll<85 ? 2 : -1));
+    else dropQ = roll<3 ? 3 : (roll<18 ? 2 : -1);
+    if (dropQ>=0){
+      var it = genItem(m.level + dropQ*2, dropQ);
+      if (S.bag.length<20){ S.bag.push(it); toast('拾取：'+it.name); }
+      else S.gold += it.sell;
+    }
+    gainXp(xp);
+  }
+  combat = null;
+  save();
+  render();
+}
+function gainXp(x){
+  if (S.level>=60) return;
+  S.xp += x;
+  while (S.level<60 && S.xp >= xpNeed(S.level)){
+    S.xp -= xpNeed(S.level);
+    S.level++;
+    if (S.level>=10) S.talentPoints++;
+    var st = stats();
+    S.hp = st.hpMax;
+    if (cls().res==='mana') S.res = st.manaMax;
+    toast('升级！达到 '+S.level+' 级' + (S.level>=10?'，获得1点天赋':''));
+    if (S.level===60) toast('恭喜满级！经典旧世毕业！');
+  }
+}
+function playerDie(){
+  S.deaths++;
+  combat = null;
+  var st = stats();
+  S.hp = st.hpMax;
+  if (cls().res==='mana') S.res = st.manaMax;
+  if (cls().res==='energy') S.res = 100;
+  toast('你死了……灵魂医师将你复活');
+  save(); render();
+}
+
+/* 战斗主循环：每100ms */
+function gameTick(){
+  if (!S) return;
+  var st = stats();
+  if (!combat){
+    // 脱战回复
+    if (S.hp < st.hpMax) S.hp = Math.min(st.hpMax, S.hp + st.hpMax*0.02);
+    if (cls().res==='mana' && S.res < st.manaMax) S.res = Math.min(st.manaMax, S.res + st.spi/4 + S.level*0.5);
+    if (cls().res==='energy' && S.res < 100) S.res = Math.min(100, S.res + 2);
+    if (cls().res==='rage' && S.res > 0) S.res = Math.max(0, S.res - 1);
+    return;
+  }
+  var c = combat;
+  // GCD / CD
+  if (c.gcd>0) c.gcd -= 0.1;
+  for (var k in c.cds) if (c.cds[k]>0) c.cds[k] -= 0.1;
+  if (c.fsr>0) c.fsr -= 0.1;
+  // 增益
+  c.buffs.forEach(function(b){ b.dur -= 0.1; });
+  c.buffs = c.buffs.filter(function(b){ return b.dur>0; });
+  // 玩家平砍
+  c.swingP -= 0.1;
+  if (c.swingP<=0){
+    c.swingP = st.wspeed;
+    var diff = c.mob.level - S.level;
+    var missC = 5 + Math.max(0,diff)*3;
+    if (Math.random()*100 >= missC){
+      var dmg = swingDamage(st);
+      var crit = Math.random()*100 < st.crit;
+      if (crit) dmg *= 2;
+      dmg *= (1 - armorReduction(c.mob.level*12, S.level));
+      if (diff>=3 && Math.random()<0.15){ dmg*=1.2; }
+      dmg = Math.max(1, Math.floor(dmg));
+      c.mobHp -= dmg;
+      if (cls().res==='rage') S.res = Math.min(100, S.res + 3 + dmg/S.level*0.15);
+      clog(crit?'crit':'me', (crit?'暴击！':'')+'你的平砍对 '+c.mob.name+' 造成 '+dmg+' 点伤害');
+    } else clog('me','你的攻击未命中 '+c.mob.name);
+  }
+  // 猎人宠物
+  if (S.classKey==='hunter'){
+    c.petSwing = (c.petSwing||0) - 0.1;
+    if (c.petSwing<=0){
+      c.petSwing = 2.0;
+      var pd = Math.floor((S.level*1.6 + st.agi*0.3) * st.petDmg * st.dmgMult * rnd(0.85,1.15));
+      c.mobHp -= pd;
+      clog('me','你的宠物撕咬造成 '+pd+' 点伤害');
+    }
+  }
+  // DOT 跳
+  c.dots.forEach(function(d){
+    d.t -= 0.1;
+    if (d.t<=0){
+      d.t = d.intv; d.ticks--;
+      var dd = Math.floor(d.dmg * st.dotMult * st.dmgMult);
+      c.mobHp -= dd;
+      clog('me', d.name+' 对 '+c.mob.name+' 造成 '+dd+' 点持续伤害');
+    }
+  });
+  c.dots = c.dots.filter(function(d){ return d.ticks>0; });
+  // 怪物攻击
+  c.swingM -= 0.1;
+  if (c.swingM<=0){
+    c.swingM = 2.0;
+    var dodgeC = st.dodge;
+    c.buffs.forEach(function(b){ if (b.dodge) dodgeC += b.dodge*100; });
+    var mdiff = c.mob.level - S.level;
+    var mmiss = Math.max(2, 5 - Math.max(0,mdiff)*2);
+    var roll = Math.random()*100;
+    if (roll < mmiss) clog('foe', c.mob.name+' 的攻击未命中你');
+    else if (roll < mmiss+dodgeC) clog('me','你闪避了 '+c.mob.name+' 的攻击');
+    else {
+      var md = c.mobDmg*rnd(0.8,1.2);
+      if (mdiff>=3 && Math.random()<0.15){ md*=1.5; clog('foe', c.mob.name+' 对你造成碾压！'); }
+      md *= (1 - armorReduction(st.armor, c.mob.level));
+      c.buffs.forEach(function(b){ if (b.dmgTaken) md *= b.dmgTaken; });
+      md = Math.max(1, Math.floor(md));
+      S.hp -= md;
+      if (cls().res==='rage') S.res = Math.min(100, S.res + 2 + md/S.level*0.2);
+      clog('foe', c.mob.name+' 对你造成 '+md+' 点伤害');
+    }
+  }
+  // 首领技能
+  if (c.mob.boss){
+    c.bossCd -= 0.1;
+    if (c.bossCd<=0){
+      c.bossCd = 8;
+      var bd = Math.floor(c.mobDmg*2*rnd(0.9,1.1)*(1-armorReduction(st.armor, c.mob.level)));
+      S.hp -= bd;
+      clog('foe', c.mob.name+' 施放重击！对你造成 '+bd+' 点伤害');
+    }
+  }
+  // 蓝量回复（5秒规则）
+  if (cls().res==='mana' && c.fsr<=0) S.res = Math.min(st.manaMax, S.res + (st.spi/4 + S.level*0.5)*0.1);
+  if (cls().res==='energy') S.res = Math.min(100, S.res + 2);
+  // 胜负判定
+  if (c.mobHp<=0) endCombat(true);
+  else if (S.hp<=0) playerDie();
+}
+
+function useAbility(ab){
+  if (!combat) return;
+  var c = combat, st = stats();
+  if (c.gcd>0 || (c.cds[ab.key]||0)>0) return;
+  var cost = ab.cost ? ab.cost + (ab.manaScale? Math.floor(S.level*ab.manaScale):0) : 0;
+  if (ab.type==='lifetap'){
+    var lose = Math.floor(S.hp*0.15);
+    if (S.hp <= lose+1){ toast('生命不足'); return; }
+    S.hp -= lose;
+    S.res = Math.min(st.manaMax, S.res + Math.floor(st.manaMax*0.25));
+    clog('sys','生命分流：损失 '+lose+' 生命，回复法力');
+    c.gcd = 1.5; render(); return;
+  }
+  if (S.res < cost){ toast(cls().resName+'不足'); return; }
+  if (ab.type==='execute' && c.mobHp > c.mobHpMax*0.2){ toast('目标生命需低于20%'); return; }
+  S.res -= cost;
+  if (ab.type==='manaRestore'){
+    S.res = Math.min(st.manaMax, S.res + Math.floor(st.manaMax*ab.pct));
+    clog('sys','你施放了唤醒，法力大量回复');
+  } else if (ab.type==='buff'){
+    c.buffs.push({key:ab.buff.key, dur:ab.buff.dur, dmgTaken:ab.buff.dmgTaken, dodge:ab.buff.dodge});
+    clog('sys','你开启了 '+ab.name+'！');
+  } else if (ab.type==='heal'){
+    var h = Math.floor((ab.flat*S.level + st.sp*ab.spc) * st.healMult * rnd(0.95,1.1));
+    S.hp = Math.min(st.hpMax, S.hp + h);
+    clog('me','你的 '+ab.name+' 治疗了自己 '+h+' 点生命');
+    c.fsr = 5;
+  } else if (ab.type==='dot'){
+    c.dots = c.dots.filter(function(d){ return d.key!==ab.key; });
+    var td = (ab.tickFlat||0)*S.level + st.sp*(ab.tickSpc||0.1);
+    c.dots.push({key:ab.key, name:ab.name, intv:ab.tickInt, t:ab.tickInt, ticks:Math.floor(ab.dur/ab.tickInt), dmg:td});
+    if (ab.flat){
+      var id = Math.floor((ab.flat*S.level + st.sp*(ab.spc||0.3)) * st.dmgMult);
+      c.mobHp -= id;
+      clog('me','你的 '+ab.name+' 造成 '+id+' 点直接伤害');
+    } else clog('me','你对 '+c.mob.name+' 施放了 '+ab.name);
+    c.fsr = 5;
+  } else {
+    // 直接伤害
+    var base;
+    if (ab.type==='melee'||ab.type==='meleeAoe'||ab.type==='execute'){
+      base = swingDamage(st)*(ab.mult||1) + (ab.flat||0)*S.level + st.ap*(ab.apc||0);
+      base *= (1 - armorReduction(c.mob.level*12, S.level));
+    } else if (ab.type==='shot'){
+      base = (ab.mult? swingDamage(st)*ab.mult : 0) + (ab.flat||0)*S.level + st.ap*(ab.apc||0);
+      base *= (1 - armorReduction(c.mob.level*12, S.level));
+    } else {
+      base = (ab.flat||0)*S.level + st.sp*(ab.spc||0.5);
+    }
+    base *= st.dmgMult;
+    var isCrit = Math.random()*100 < (ab.type==='spell' ? st.spellCrit : st.crit);
+    if (isCrit) base *= 2;
+    var dd = Math.max(1, Math.floor(base*rnd(0.92,1.08)));
+    c.mobHp -= dd;
+    clog(isCrit?'crit':'me', (isCrit?'暴击！':'')+'你的 '+ab.name+' 对 '+c.mob.name+' 造成 '+dd+' 点伤害');
+    if (ab.type==='spell'||ab.type==='shot'||ab.type==='dot') c.fsr = 5;
+  }
+  c.gcd = ab.cd>0 ? Math.max(1.5, Math.min(ab.cd,2)) : 1.5;
+  if (ab.cd>0) c.cds[ab.key] = ab.cd;
+  if (c.mobHp<=0) endCombat(true);
+  render();
+}
+function flee(){
+  if (!combat) return;
+  if (Math.random()<0.6){ combat=null; toast('你成功逃脱了'); }
+  else toast('逃跑失败！');
+  render();
+}
+
+/* ================= 渲染 ================= */
+function barHtml(cur, max, clsName){
+  var pct = max>0 ? Math.max(0, Math.min(1, cur/max)) : 0;
+  return '<div class="bar '+clsName+'"><i style="transform:scaleX('+pct+')"></i><span>'+Math.floor(cur)+' / '+Math.floor(max)+'</span></div>';
+}
+function render(){
+  var app = $('app');
+  if (!S){ renderCreate(app); return; }
+  var st = stats();
+  var resBar = '';
+  if (cls().res==='rage') resBar = barHtml(S.res,100,'rage');
+  else if (cls().res==='energy') resBar = barHtml(S.res,100,'energy');
+  else resBar = barHtml(S.res,st.manaMax,'mana');
+  var html = '<div class="header">'
+    + '<div class="row1"><span class="cname" style="color:'+cls().color+'">'+S.name+'</span>'
+    + '<span class="cmeta">'+S.level+' 级 '+cls().name+' · 击杀 '+S.kills+' · 死亡 '+S.deaths+'</span>'
+    + '<span class="gold">'+fmt(S.gold)+' 铜币</span></div>'
+    + barHtml(S.hp, st.hpMax, 'hp') + resBar
+    + '<div class="bar xp"><i style="transform:scaleX('+(S.level>=60?1:S.xp/xpNeed(S.level))+')"></i><span>'+(S.level>=60?'已满级 60':'经验 '+fmt(S.xp)+' / '+fmt(xpNeed(S.level))+'（周年服 ×'+XP_RATE+'）')+'</span></div>'
+    + '</div>'
+    + '<div class="tabs">'
+    + tabBtn('fight','战斗') + tabBtn('char','角色') + tabBtn('talent','天赋'+(S.talentPoints>0?' ('+S.talentPoints+')':'')) + tabBtn('quest','任务') + tabBtn('bag','背包 ('+S.bag.length+'/20)')
+    + '<button onclick="if(confirm(\'确定删除存档重来？\')){localStorage.removeItem(\'wowrpg_save\');location.reload();}">删档重开</button>'
+    + '</div><div class="panel" id="panel"></div>';
+  app.innerHTML = html;
+  var p = $('panel');
+  if (tab==='fight') renderFight(p, st);
+  else if (tab==='char') renderChar(p, st);
+  else if (tab==='talent') renderTalent(p);
+  else if (tab==='quest') renderQuest(p);
+  else renderBag(p);
+}
+function tabBtn(k, name){ return '<button class="'+(tab===k?'on':'')+'" onclick="tab=\''+k+'\';render()">'+name+'</button>'; }
+
+function renderCreate(app){
+  var html = '<div class="create"><h2>经典艾泽拉斯 · 60级</h2>'
+    + '<div class="sub">规则对齐魔兽世界周年服经典旧世（60版本） · 单机网页版</div>'
+    + '<input id="cname" maxlength="12" placeholder="输入角色名">'
+    + '<div class="classgrid">';
+  for (var k in CLASSES){
+    var c = CLASSES[k];
+    html += '<div class="cls" onclick="newChar(document.getElementById(\'cname\').value,\''+k+'\');render()">'
+      + '<div class="cn" style="color:'+c.color+'">'+c.name+'</div><div class="cd">'+c.desc+'</div></div>';
+  }
+  html += '</div><div style="font-size:12px;color:#9aa0ab">点击职业即创建角色并进入游戏。初始地：北郡修道院。</div></div>';
+  app.innerHTML = html;
+}
+
+function renderFight(p, st){
+  var html = '';
+  if (combat){
+    var c = combat;
+    var pct = Math.max(0, c.mobHp/c.mobHpMax);
+    html += '<div class="combat"><div class="vs"><span>战斗中：'+c.mob.name+'（'+c.mob.level+'级'+(c.mob.boss?' 首领':c.mob.elite?' 精英':'')+'）</span><span>'+Math.floor(c.mobHp)+' / '+c.mobHpMax+'</span></div>'
+      + '<div class="enemybar"><i style="transform:scaleX('+pct+')"></i><span>'+c.mob.name+'</span></div>'
+      + '<div class="dots">'+c.dots.map(function(d){return d.name+'('+d.ticks+')';}).join(' · ')+'</div>'
+      + '<div class="abils">';
+    cls().abilities.forEach(function(ab){
+      var cd = combat.cds[ab.key]||0;
+      var cost = ab.cost ? ab.cost + (ab.manaScale?Math.floor(S.level*ab.manaScale):0) : 0;
+      var dis = (combat.gcd>0 || cd>0 || S.res<cost) ? ' disabled' : '';
+      html += '<button'+dis+' onclick="useAbility(cls().abilities.filter(function(a){return a.key===\''+ab.key+'\'})[0])">'
+        + ab.name
+        + (cost? '<span class="cost">'+cost+' '+cls().resName+'</span>' : '')
+        + (cd>0? '<span class="cd">冷却 '+cd.toFixed(1)+'s</span>' : (ab.cd? '<span class="cd">CD '+ab.cd+'s</span>' : ''))
+        + '</button>';
+    });
+    html += '<button class="flee" onclick="flee()">逃跑</button></div>'
+      + '<div class="clog">'+c.log.map(function(l){return '<div class="'+l.c+'">'+l.m+'</div>';}).join('')+'</div></div>';
+  }
+  html += '<h3 class="pt">选择地图</h3><div class="zonegrid">';
+  ZONES.forEach(function(z){
+    var low = z.range[0] > S.level+2;
+    html += '<div class="zone'+(S.zone===z.key?' cur':'')+'" onclick="S.zone=\''+z.key+'\';save();render()">'
+      + '<div class="zn">'+z.name+'</div><div class="zr">'+z.range[0]+' - '+z.range[1]+' 级'+(z.dungeon?' <span class="ztag">副本·精英</span>':'')+'</div>'
+      + (low? '<div class="ztag">等级偏低，危险！</div>' : '')
+      + '</div>';
+  });
+  html += '</div>';
+  var zone = ZONES.filter(function(z){return z.key===S.zone;})[0];
+  html += '<h3 class="pt">'+zone.name+' 的敌人'+(combat?'（战斗中无法攻击新目标）':'')+'</h3><div class="mobgrid">';
+  zone.mobs.forEach(function(m, i){
+    var q = S.quests[zone.key];
+    var needTag = '';
+    if (i===0 && !q.doneA) needTag = ' <span style="color:#f5c542">[任务]</span>';
+    if ((i===1||i===2) && !q.doneB) needTag = ' <span style="color:#f5c542">[任务]</span>';
+    html += '<div class="mob"><div class="mn">'+m.name+needTag+'</div>'
+      + '<div class="ml">'+m.l[0]+' - '+m.l[1]+' 级'+(m.elite?' <span class="elite">精英</span>':'')+'</div>'
+      + '<button'+(combat?' disabled':'')+' onclick="startCombat(S.zone,'+i+')">攻击</button></div>';
+  });
+  var qb = S.quests[zone.key];
+  html += '<div class="mob" style="border-color:#8e2f26"><div class="mn" style="color:#e07a6a">'+zone.boss.name+(!qb.doneBoss?' <span style="color:#f5c542">[任务·首领]</span>':'')+'</div>'
+    + '<div class="ml">'+zone.boss.l+' 级 <span class="elite">首领</span></div>'
+    + '<button'+(combat?' disabled':'')+' onclick="startCombat(S.zone,\'boss\')">挑战首领</button></div>';
+  html += '</div>';
+  p.innerHTML = html;
+}
+
+function renderChar(p, st){
+  var html = '<h3 class="pt">装备</h3><div class="eqgrid">';
+  SLOTS.forEach(function(sl){
+    var it = S.equip[sl.key];
+    html += '<div class="eqslot"><div class="sn">'+sl.name+'</div>'
+      + (it ? '<div class="q'+it.q+'" style="font-weight:600">'+it.name+'</div><div class="statline">'+itemDesc(it)+'</div>'
+            : '<div class="statline">空</div>')
+      + '</div>';
+  });
+  html += '</div><h3 class="pt">属性（含装备与天赋加成）</h3><div class="stats-box">'
+    + '力量 '+st.str+'<br>敏捷 '+st.agi+'<br>耐力 '+st.sta+'<br>智力 '+st.int+'<br>精神 '+st.spi+'<br>'
+    + '生命上限 '+st.hpMax+'<br>'+(st.manaMax? '法力上限 '+st.manaMax+'<br>':'')
+    + '攻击强度 '+st.ap+'<br>武器秒伤 '+st.wdps+' · 速度 '+st.wspeed.toFixed(2)+'<br>'
+    + '法强 '+st.sp+'<br>护甲 '+st.armor+'（减伤 '+(armorReduction(st.armor,S.level)*100).toFixed(1)+'%）<br>'
+    + '物理暴击 '+st.crit.toFixed(1)+'%<br>法术暴击 '+st.spellCrit.toFixed(1)+'%<br>闪避 '+st.dodge.toFixed(1)+'%'
+    + '</div>';
+  p.innerHTML = html;
+}
+
+function renderTalent(p){
+  var html = '<h3 class="pt">天赋（10级起每级1点）· 可用点数：<span style="color:#fff">'+S.talentPoints+'</span></h3><div class="trees">';
+  cls().talents.forEach(function(t){
+    var cur = S.talents[t.key]||0;
+    var pips = '';
+    for (var i=0;i<t.max;i++) pips += i<cur ? '●' : '○';
+    html += '<div class="tree"><h4>'+t.name+'</h4><p>'+t.d+'</p><div class="pips">'+pips+' '+cur+'/'+t.max+'</div>'
+      + '<button'+((S.talentPoints<=0||cur>=t.max)?' disabled':'')+' onclick="addTalent(\''+t.key+'\')">+1</button></div>';
+  });
+  html += '</div><p style="margin-top:12px;font-size:12px;color:#9aa0ab">注：网页版将60版三系天赋树精简为每系一条核心被动，数值参考经典旧世。</p>';
+  p.innerHTML = html;
+}
+function addTalent(k){
+  var t = cls().talents.filter(function(x){return x.key===k;})[0];
+  if (S.talentPoints<=0 || (S.talents[k]||0)>=t.max) return;
+  S.talents[k] = (S.talents[k]||0)+1;
+  S.talentPoints--;
+  save(); render();
+}
+
+function questDef(zone){
+  return {
+    a:{desc:'击杀 8 只 '+zone.mobs[0].name, need:8},
+    b:{desc:'击杀 10 只 '+zone.mobs[1].name+' 或 '+zone.mobs[2].name, need:10},
+    boss:{desc:'讨伐首领 '+zone.boss.name, need:1}
+  };
+}
+function renderQuest(p){
+  var html = '<h3 class="pt">任务日志</h3>';
+  ZONES.forEach(function(z){
+    var q = S.quests[z.key], d = questDef(z);
+    var rows = '';
+    // 任务A
+    if (!q.doneA){
+      rows += '<div class="prog">'+d.a.desc+'（'+Math.min(q.a,8)+'/8）'+(q.a>=8?' <button onclick="turnIn(\''+z.key+'\',\'a\')">完成</button>':'')+'</div>';
+    } else rows += '<div class="prog" style="color:#3f9e4d">✓ '+d.a.desc+'</div>';
+    if (!q.doneB){
+      rows += '<div class="prog">'+d.b.desc+'（'+Math.min(q.b,10)+'/10）'+(q.b>=10?' <button onclick="turnIn(\''+z.key+'\',\'b\')">完成</button>':'')+'</div>';
+    } else rows += '<div class="prog" style="color:#3f9e4d">✓ '+d.b.desc+'</div>';
+    if (!q.doneBoss){
+      rows += '<div class="prog">'+d.boss.desc+'（'+q.boss+'/1）'+(q.boss>=1?' <button onclick="turnIn(\''+z.key+'\',\'boss\')">完成</button>':'')+'</div>';
+    } else rows += '<div class="prog" style="color:#3f9e4d">✓ '+d.boss.desc+'</div>';
+    html += '<div class="quest"><div class="qn">'+z.name+'（'+z.range[0]+'-'+z.range[1]+'级）</div>'+rows+'</div>';
+  });
+  p.innerHTML = html;
+}
+function turnIn(zoneKey, part){
+  var z = ZONES.filter(function(x){return x.key===zoneKey;})[0];
+  var q = S.quests[zoneKey];
+  var rewardXp = Math.floor(xpNeed(S.level)*(part==='boss'?0.5:0.3));
+  var rewardGold = S.level*(part==='boss'?60:25);
+  if (part==='a') q.doneA = true;
+  if (part==='b') q.doneB = true;
+  if (part==='boss') q.doneBoss = true;
+  S.gold += rewardGold;
+  var qual = part==='boss' ? 3 : 2;
+  if (S.bag.length<20){
+    var it = genItem(S.level + (part==='boss'?4:2), qual);
+    S.bag.push(it);
+    toast('任务完成！获得装备：'+it.name);
+  }
+  gainXp(rewardXp);
+  save(); render();
+}
+
+function renderBag(p){
+  var html = '<h3 class="pt">背包（'+S.bag.length+'/20）</h3>';
+  if (!S.bag.length) html += '<p style="color:#9aa0ab;font-size:13px">空空如也。去打怪或做任务获取装备吧。</p>';
+  html += '<div class="baggrid">';
+  S.bag.forEach(function(it, i){
+    html += '<div class="bagitem"><div class="q'+it.q+'" style="font-weight:600">'+it.name+'</div>'
+      + '<div class="statline">'+itemDesc(it)+'</div>'
+      + '<div class="ops"><button onclick="equipItem('+i+')">装备</button><button class="sell" onclick="sellItem('+i+')">出售 '+it.sell+'铜</button></div></div>';
+  });
+  html += '</div>';
+  p.innerHTML = html;
+}
+function equipItem(i){
+  var it = S.bag[i];
+  if (!it) return;
+  var old = S.equip[it.slot];
+  S.equip[it.slot] = it;
+  S.bag.splice(i,1);
+  if (old) S.bag.push(old);
+  save(); render();
+  toast('已装备：'+it.name);
+}
+function sellItem(i){
+  var it = S.bag[i];
+  if (!it) return;
+  S.gold += it.sell;
+  S.bag.splice(i,1);
+  save(); render();
+}
+
+/* ================= 启动 ================= */
+load();
+render();
+TIMER = setInterval(function(){
+  gameTick();
+  if (S && (combat || tab==='fight')) render();
+}, 100);
+setInterval(save, 5000);
+</script>
+</body>
+</html>

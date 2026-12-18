@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>茶苑接龙 · 排七</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #1b5e38;
+    background-image: radial-gradient(ellipse at center, #2a7a4b 0%, #14532d 100%);
+    min-height: 100vh;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    user-select: none;
+  }
+  .topbar {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .topbar h1 { font-size: 20px; font-weight: 600; letter-spacing: 2px; }
+  .topbar .btns button {
+    background: #f5c542;
+    border: none;
+    color: #333;
+    font-size: 14px;
+    padding: 6px 16px;
+    border-radius: 6px;
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .topbar .btns button:hover { background: #ffd75e; }
+
+  /* 牌桌布局 */
+  .table {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 130px 1fr 130px;
+    grid-template-rows: auto auto auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .ai { text-align: center; }
+  .ai .avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #0d3b21;
+    border: 2px solid #f5c542;
+    margin: 0 auto 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .ai.active .avatar { box-shadow: 0 0 12px 4px rgba(245,197,66,.8); }
+  .ai .pname { font-size: 13px; }
+  .ai .pinfo { font-size: 12px; color: #cfcfcf; margin-top: 2px; line-height: 1.5; }
+  .ai .cardbacks { margin-top: 4px; font-size: 12px; color: #f5c542; }
+  .ai-top { grid-column: 2; grid-row: 1; }
+  .ai-left { grid-column: 1; grid-row: 2; }
+  .ai-right { grid-column: 3; grid-row: 2; }
+
+  /* 中央牌面区 */
+  .board {
+    grid-column: 2; grid-row: 2;
+    background: rgba(0,0,0,.25);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .suit-row {
+    display: flex;
+    align-items: center;
+    margin: 4px 0;
+  }
+  .suit-label {
+    width: 30px;
+    font-size: 20px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .red { color: #ff6b6b; }
+  .black { color: #e8e8e8; }
+  .slots { display: flex; gap: 2px; flex: 1; }
+  .slot {
+    width: 30px; height: 42px;
+    border-radius: 4px;
+    background: rgba(255,255,255,.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: rgba(255,255,255,.25);
+  }
+  .slot.center7 { border: 1px dashed rgba(245,197,66,.5); }
+  .slot.played {
+    background: #fff;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .slot.played.red { color: #d63031; }
+  .slot.played.black { color: #2d3436; }
+  .slot.edge { outline: 2px solid #f5c542; }
+
+  /* 日志 */
+  .log {
+    grid-column: 1 / 4; grid-row: 3;
+    background: rgba(0,0,0,.3);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    min-height: 44px;
+    max-height: 90px;
+    overflow-y: auto;
+    line-height: 1.7;
+    color: #d5e8dc;
+  }
+
+  /* 玩家手牌 */
+  .hand-area {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 10px;
+    background: rgba(0,0,0,.3);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .hand-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .hand-info .hint { color: #f5c542; }
+  .hand { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .card {
+    width: 46px; height: 66px;
+    background: #fff;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform .12s;
+    flex-shrink: 0;
+  }
+  .card .r { font-size: 16px; line-height: 1.1; }
+  .card .s { font-size: 18px; line-height: 1.1; }
+  .card.red { color: #d63031; }
+  .card.black { color: #2d3436; }
+  .card.playable { border-color: #f5c542; box-shadow: 0 0 8px rgba(245,197,66,.7); }
+  .card.playable:hover { transform: translateY(-8px); }
+  .card.dim { opacity: .45; cursor: not-allowed; }
+  .card.foldable { border-color: #74b9ff; box-shadow: 0 0 8px rgba(116,185,255,.6); }
+  .card.foldable:hover { transform: translateY(-8px); }
+
+  /* 推倒横幅 */
+  .td-banner {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 8px;
+    background: #f5c542;
+    color: #333;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .td-banner button {
+    background: #d63031;
+    color: #fff;
+    border: none;
+    padding: 5px 18px;
+    border-radius: 5px;
+    margin: 0 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .td-banner button.alt { background: #636e72; }
+
+  /* 结算弹窗 */
+  .modal-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal {
+    background: #fff;
+    color: #333;
+    border-radius: 14px;
+    padding: 24px 28px;
+    width: 92%;
+    max-width: 560px;
+    max-height: 86vh;
+    overflow-y: auto;
+  }
+  .modal h2 { font-size: 20px; margin-bottom: 6px; text-align: center; }
+  .modal .sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 14px; }
+  .modal table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .modal th, .modal td {
+    border: 1px solid #e0e0e0;
+    padding: 7px 6px;
+    text-align: center;
+  }
+  .modal th { background: #f6f3ea; }
+  .modal .badges { font-size: 12px; color: #b33939; }
+  .modal .score-pos { color: #d63031; font-weight: 700; }
+  .modal .score-neg { color: #09814a; font-weight: 700; }
+  .modal .m-btns { text-align: center; }
+  .modal .m-btns button {
+    background: #1b5e38;
+    color: #fff;
+    border: none;
+    padding: 9px 30px;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  /* 规则弹窗 */
+  .rules-body { font-size: 13px; line-height: 1.9; color: #444; }
+  .rules-body b { color: #1b5e38; }
+
+  @media (max-width: 720px) {
+    .slot { width: 22px; height: 34px; font-size: 10px; }
+    .card { width: 38px; height: 56px; }
+    .card .r { font-size: 13px; }
+    .card .s { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>茶苑接龙 · 排七</h1>
+  <div class="btns">
+    <button id="btn-rules">规则</button>
+    <button id="btn-new">新一局</button>
+  </div>
+</div>
+
+<div class="td-banner" id="tdBanner">
+  <span id="tdText"></span>
+  <button id="tdYes">推倒</button>
+  <button id="tdNo" class="alt">继续游戏</button>
+</div>
+
+<div class="table">
+  <div class="ai ai-top" id="ai2">
+    <div class="avatar">对</div>
+    <div class="pname">对家</div>
+    <div class="pinfo"></div>
+    <div class="cardbacks"></div>
+  </div>
+  <div class="ai ai-left" id="ai3">
+    <div class="avatar">左</div>
+    <div class="pname">左家</div>
+    <div class="pinfo"></div>
+    <div class="cardbacks"></div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="ai ai-right" id="ai1">
+    <div class="avatar">右</div>
+    <div class="pname">右家</div>
+    <div class="pinfo"></div>
+    <div class="cardbacks"></div>
+  </div>
+  <div class="log" id="log"></div>
+</div>
+
+<div class="hand-area">
+  <div class="hand-info">
+    <span>你的手牌（<span id="handCount">13</span> 张）　扣牌点：<span id="myFoldPts">0</span></span>
+    <span class="hint" id="hint"></span>
+  </div>
+  <div class="hand" id="hand"></div>
+</div>
+
+<div class="modal-mask" id="settleMask">
+  <div class="modal">
+    <h2 id="settleTitle">本局结算</h2>
+    <div class="sub" id="settleSub"></div>
+    <div id="settleBody"></div>
+    <div class="m-btns"><button id="btnAgain">再来一局</button></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="rulesMask">
+  <div class="modal">
+    <h2>茶苑接龙规则</h2>
+    <div class="rules-body">
+      <b>人数与牌数：</b>4 人，52 张牌（去大小王），每家 13 张。<br>
+      <b>首家：</b>拿到黑桃 7 的玩家先出，且必须出黑桃 7，之后逆时针轮流出牌。<br>
+      <b>接牌：</b>某花色的 7 上桌后，该花色可向两头依序接牌：向上 8→K，向下 6→A。四色各接成一条龙，故称接龙。<br>
+      <b>必出：</b>有牌可出时必须出牌，不得扣牌；无牌可出时，必须扣一张牌。<br>
+      <b>扣牌点：</b>A=1 分 … 9=9 分，10=10 分，J=11，Q=12，K=13。扣得越多越亏。<br>
+      <b>走通：</b>出完全部手牌且面前无扣牌。1 人走通，其余三家扣牌分 ×2；双通 ×4；三通 ×8。<br>
+      <b>独头七：</b>走通者最后一张出的是 7，未通者扣牌分 ×8（优先于走通倍数）。<br>
+      <b>推倒：</b>首轮手握 4 张 A 或 4 张 K 可推倒 +50 分；手握 4 张 7 可推倒 +100 分。<br>
+      <b>全盖：</b>整局从未出牌、手牌全部扣完，也算走通，其扣牌点按比例分摊给其他玩家。<br>
+      <b>结算公式：</b>你的得分 = 其他三家扣牌分之和 − 3 × 你的扣牌分（四家总和为 0）。
+    </div>
+    <div class="m-btns" style="margin-top:14px"><button id="btnCloseRules">知道了</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SUIT_SYMBOLS = ['\u2660', '\u2665', '\u2663', '\u2666']; // 黑桃 红桃 梅花 方块
+  var SUIT_NAMES = ['黑桃', '红桃', '梅花', '方块'];
+  var SUIT_RED = [false, true, false, true];
+  var RANK_LABELS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  var SEAT_NAMES = ['你', '右家', '对家', '左家'];
+
+  var players = [];        // {name, isAI, hand:[], folds:[], played:0, finished:false, quanGai:false, duTou7:false, finishOrder:0}
+  var table = [];          // 每花色 {started, low, high}
+  var current = 0;
+  var busy = false;        // AI 行动中，屏蔽点击
+  var gameOver = false;
+  var finishCounter = 0;
+  var tidaoPending = null; // 人类玩家的推倒资格 {type:'AK'|'7', bonus:50|100}
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- 工具 ----------
+  function cardName(c) {
+    return SUIT_NAMES[c.suit] + RANK_LABELS[c.rank - 1];
+  }
+  function cardPoints(c) { return c.rank; }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function sortHand(hand) {
+    hand.sort(function (a, b) {
+      if (a.suit !== b.suit) return a.suit - b.suit;
+      return a.rank - b.rank;
+    });
+  }
+  function log(msg) {
+    var el = $('log');
+    var line = document.createElement('div');
+    line.textContent = msg;
+    el.appendChild(line);
+    while (el.children.length > 60) el.removeChild(el.firstChild);
+    el.scrollTop = el.scrollHeight;
+  }
+
+  // ---------- 规则核心 ----------
+  function playableCards(p) {
+    return p.hand.filter(function (c) {
+      var st = table[c.suit];
+      if (!st.started) return c.rank === 7;
+      return (st.low > 1 && c.rank === st.low - 1) || (st.high < 13 && c.rank === st.high + 1);
+    });
+  }
+
+  function playCard(p, card) {
+    var idx = p.hand.indexOf(card);
+    p.hand.splice(idx, 1);
+    var st = table[card.suit];
+    if (!st.started) { st.started = true; st.low = 7; st.high = 7; }
+    else if (card.rank < st.low) { st.low = card.rank; }
+    else { st.high = card.rank; }
+    p.played++;
+    p.lastPlayedRank = card.rank;
+    log(SEAT_NAMES[players.indexOf(p)] + ' 出了 ' + cardName(card));
+    checkFinish(p);
+  }
+
+  function foldCard(p, card) {
+    var idx = p.hand.indexOf(card);
+    p.hand.splice(idx, 1);
+    p.folds.push(card);
+    log(SEAT_NAMES[players.indexOf(p)] + ' 扣了 1 张牌');
+    checkFinish(p);
+  }
+
+  function checkFinish(p) {
+    if (p.hand.length === 0 && !p.finished) {
+      p.finished = true;
+      p.finishOrder = ++finishCounter;
+      var seat = SEAT_NAMES[players.indexOf(p)];
+      if (p.played === 0) {
+        p.quanGai = true;
+        log('★ ' + seat + ' 全盖！视为走通，扣牌点将分摊');
+      } else {
+        log('★ ' + seat + ' 走通！');
+        if (p.lastPlayedRank === 7) {
+          p.duTou7 = true;
+          log('★★ ' + seat + ' 最后一张是 7 —— 独头七！未通者扣牌分 ×8');
+        }
+      }
+    }
+  }
+
+  function activePlayers() {
+    return players.filter(function (p) { return !p.finished; });
+  }
+
+  function nextTurn() {
+    if (checkGameEnd()) return;
+    do { current = (current + 1) % 4; } while (players[current].finished);
+    renderAll();
+    var p = players[current];
+    if (p.isAI) {
+      busy = true;
+      setTimeout(function () { aiAct(p); busy = false; nextTurn(); }, 750);
+    } else {
+      renderAll();
+    }
+  }
+
+  function checkGameEnd() {
+    var act = activePlayers();
+    if (act.length <= 1) {
+      if (act.length === 1) {
+        // 剩下一家，手中牌全部转为扣牌
+        var last = act[0];
+        while (last.hand.length > 0) last.folds.push(last.hand.pop());
+        log(SEAT_NAMES[players.indexOf(last)] + ' 剩余手牌全部计入扣牌');
+      }
+      endGame();
+      return true;
+    }
+    return false;
+  }
+
+  // ---------- AI ----------
+  function aiAct(p) {
+    var can = playableCards(p);
+    if (can.length > 0) {
+      // 优先出能为自己开路的牌（同花色相邻牌在手里），其次出大点牌降低扣牌风险
+      var best = can[0], bestScore = -1;
+      can.forEach(function (c) {
+        var sc = c.rank; // 基础：大点优先
+        var hasUp = p.hand.some(function (x) { return x.suit === c.suit && x.rank === c.rank + 1; });
+        var hasDown = p.hand.some(function (x) { return x.suit === c.suit && x.rank === c.rank - 1; });
+        if (hasUp) sc += 20;
+        if (hasDown) sc += 20;
+        if (sc > bestScore) { bestScore = sc; best = c; }
+      });
+      playCard(p, best);
+    } else {
+      // 扣最小点的牌
+      var min = p.hand[0];
+      p.hand.forEach(function (c) { if (cardPoints(c) < cardPoints(min)) min = c; });
+      foldCard(p, min);
+    }
+  }
+
+  // ---------- 推倒 ----------
+  function checkTuidao() {
+    // AI 优先：任一 AI 有资格则立即推倒
+    for (var i = 1; i < 4; i++) {
+      var q = qualifyTuidao(players[i]);
+      if (q) {
+        log(SEAT_NAMES[i] + ' 手握 ' + q.desc + '，推倒！ +' + q.bonus + ' 分');
+        settleTuidao(i, q.bonus);
+        return true;
+      }
+    }
+    var hq = qualifyTuidao(players[0]);
+    if (hq) {
+      tidaoPending = hq;
+      $('tdText').textContent = '你摸到了 ' + hq.desc + '，可以推倒 +' + hq.bonus + ' 分直接获胜，还是继续打？';
+      $('tdBanner').style.display = 'block';
+    }
+    return false;
+  }
+
+  function qualifyTuidao(p) {
+    var counts = {};
+    p.hand.forEach(function (c) { counts[c.rank] = (counts[c.rank] || 0) + 1; });
+    if (counts[7] === 4) return { type: '7', bonus: 100, desc: '四张 7' };
+    if (counts[1] === 4) return { type: 'AK', bonus: 50, desc: '四张 A' };
+    if (counts[13] === 4) return { type: 'AK', bonus: 50, desc: '四张 K' };
+    return null;
+  }
+
+  function settleTuidao(winnerIdx, bonus) {
+    gameOver = true;
+    var scores = [0, 0, 0, 0];
+    scores[winnerIdx] = bonus;
+    showSettle('推倒获胜', SEAT_NAMES[winnerIdx] + ' 推倒，+' + bonus + ' 分，其余玩家 0 分', scores, null);
+  }
+
+  // ---------- 结算 ----------
+  function endGame() {
+    gameOver = true;
+
+    // 1) 原始扣牌点
+    var foldPts = players.map(function (p) {
+      return p.folds.reduce(function (s, c) { return s + cardPoints(c); }, 0);
+    });
+
+    // 2) 全盖分摊
+    var badges = [];
+    players.forEach(function (p, i) {
+      if (p.quanGai && foldPts[i] > 0) {
+        var X = foldPts[i];
+        var othersSum = 0;
+        players.forEach(function (q, j) { if (j !== i) othersSum += foldPts[j]; });
+        if (othersSum > 0) {
+          players.forEach(function (q, j) {
+            if (j !== i) foldPts[j] = Math.round(foldPts[j] * (1 + X / othersSum) * 10) / 10;
+          });
+        }
+        foldPts[i] = 0;
+        badges.push(SEAT_NAMES[i] + ' 全盖，扣牌点 ' + X + ' 已按比例分摊');
+      }
+    });
+
+    // 3) 走通倍数 / 独头七
+    var tongCount = players.filter(function (p) { return p.finished; }).length;
+    var hasDuTou7 = players.some(function (p) { return p.duTou7; });
+    var mults = [1, 1, 1, 1];
+    players.forEach(function (p, i) {
+      if (p.finished) { mults[i] = 1; return; }
+      if (hasDuTou7) mults[i] = 8;
+      else if (tongCount === 1) mults[i] = 2;
+      else if (tongCount === 2) mults[i] = 4;
+      else if (tongCount === 3) mults[i] = 8;
+    });
+    if (hasDuTou7) badges.push('出现独头七，未通者 ×8');
+    else if (tongCount === 1) badges.push('单通，未通者 ×2');
+    else if (tongCount === 2) badges.push('双通，未通者 ×4');
+    else if (tongCount === 3) badges.push('三通，未通者 ×8');
+
+    var adjPts = foldPts.map(function (v, i) { return v * mults[i]; });
+
+    // 4) 最终得分 = 其他三家之和 - 3倍自己
+    var scores = adjPts.map(function (v, i) {
+      var others = 0;
+      adjPts.forEach(function (w, j) { if (j !== i) others += w; });
+      return Math.round((others - 3 * v) * 10) / 10;
+    });
+
+    var myScore = scores[0];
+    var title = myScore > 0 ? '你赢了！' : (myScore < 0 ? '这局输了' : '平局');
+    showSettle(title, badges.join('；'), scores, { foldPts: adjPts, mults: mults });
+  }
+
+  function showSettle(title, sub, scores, detail) {
+    $('settleTitle').textContent = title;
+    $('settleSub').textContent = sub || '';
+    var html = '<table><tr><th>玩家</th>' +
+      (detail ? '<th>扣牌点(加倍后)</th><th>倍数</th>' : '') +
+      '<th>本局得分</th></tr>';
+    players.forEach(function (p, i) {
+      var sc = scores[i];
+      var cls = sc > 0 ? 'score-pos' : (sc < 0 ? 'score-neg' : 'score-zero');
+      var badgeTxt = '';
+      if (p.finished && !p.quanGai) badgeTxt = ' <span class="badges">[走通' + (p.duTou7 ? '·独头七' : '') + ']</span>';
+      if (p.quanGai) badgeTxt = ' <span class="badges">[全盖]</span>';
+      html += '<tr><td>' + SEAT_NAMES[i] + badgeTxt + '</td>' +
+        (detail ? '<td>' + detail.foldPts[i] + '</td><td>×' + detail.mults[i] + '</td>' : '') +
+        '<td class="' + cls + '">' + (sc > 0 ? '+' : '') + sc + '</td></tr>';
+    });
+    html += '</table>';
+    $('settleBody').innerHTML = html;
+    $('settleMask').style.display = 'flex';
+  }
+
+  // ---------- 渲染 ----------
+  function renderBoard() {
+    var html = '';
+    for (var s = 0; s < 4; s++) {
+      var st = table[s];
+      var colorCls = SUIT_RED[s] ? 'red' : 'black';
+      html += '<div class="suit-row"><div class="suit-label ' + colorCls + '">' + SUIT_SYMBOLS[s] + '</div><div class="slots">';
+      for (var r = 1; r <= 13; r++) {
+        var cls = 'slot', inner = RANK_LABELS[r - 1];
+        if (!st.started) {
+          if (r === 7) cls += ' center7'; else inner = '';
+        } else if (r >= st.low && r <= st.high) {
+          cls += ' played ' + colorCls;
+          if (r === st.low || r === st.high) cls += ' edge';
+        } else {
+          inner = '';
+        }
+        html += '<div class="' + cls + '">' + inner + '</div>';
+      }
+      html += '</div></div>';
+    }
+    $('board').innerHTML = html;
+  }
+
+  function renderAIs() {
+    for (var i = 1; i < 4; i++) {
+      var p = players[i];
+      var box = $('ai' + i);
+      box.classList.toggle('active', current === i && !gameOver);
+      var foldPts = p.folds.reduce(function (s, c) { return s + cardPoints(c); }, 0);
+      var status = p.finished ? (p.quanGai ? '全盖' : '走通' + (p.duTou7 ? '·独头七' : '')) : ('手牌 ' + p.hand.length);
+      box.querySelector('.pinfo').innerHTML = status + '<br>扣牌点 ' + foldPts;
+      box.querySelector('.cardbacks').textContent = p.finished ? '' : '剩余 ' + p.hand.length + ' 张';
+    }
+  }
+
+  function renderHand() {
+    var me = players[0];
+    sortHand(me.hand);
+    var isMyTurn = current === 0 && !gameOver && !busy;
+    var can = isMyTurn ? playableCards(me) : [];
+    var mustFold = isMyTurn && can.length === 0 && me.hand.length > 0;
+
+    $('handCount').textContent = me.hand.length;
+    $('myFoldPts').textContent = me.folds.reduce(function (s, c) { return s + cardPoints(c); }, 0);
+
+    var hint = '';
+    if (gameOver) hint = '';
+    else if (!isMyTurn) hint = '等待 ' + SEAT_NAMES[current] + ' 出牌…';
+    else if (mustFold) hint = '你没有可出的牌，点击一张牌扣下（扣小点更划算）';
+    else hint = '轮到你，点击金色边框的牌打出';
+    $('hint').textContent = hint;
+
+    var handEl = $('hand');
+    handEl.innerHTML = '';
+    me.hand.forEach(function (c) {
+      var el = document.createElement('div');
+      var colorCls = SUIT_RED[c.suit] ? 'red' : 'black';
+      el.className = 'card ' + colorCls;
+      var isPlayable = can.indexOf(c) >= 0;
+      if (isPlayable) el.classList.add('playable');
+      else if (mustFold) el.classList.add('foldable');
+      else el.classList.add('dim');
+      el.innerHTML = '<div class="r">' + RANK_LABELS[c.rank - 1] + '</div><div class="s">' + SUIT_SYMBOLS[c.suit] + '</div>';
+      (function (card, playable, foldable) {
+        el.addEventListener('click', function () {
+          if (!isMyTurnNow() || busy || gameOver) return;
+          if (playable) { playCard(me, card); renderAll(); nextTurn(); }
+          else if (foldable) { foldCard(me, card); renderAll(); nextTurn(); }
+        });
+      })(c, isPlayable, mustFold);
+      handEl.appendChild(el);
+    });
+  }
+
+  function isMyTurnNow() { return current === 0 && !gameOver; }
+
+  function renderAll() {
+    renderBoard();
+    renderAIs();
+    renderHand();
+  }
+
+  // ---------- 开局 ----------
+  function newGame() {
+    var deck = [];
+    for (var s = 0; s < 4; s++) for (var r = 1; r <= 13; r++) deck.push({ suit: s, rank: r });
+    shuffle(deck);
+
+    players = [];
+    for (var i = 0; i < 4; i++) {
+      players.push({
+        isAI: i !== 0,
+        hand: deck.slice(i * 13, i * 13 + 13),
+        folds: [],
+        played: 0,
+        finished: false,
+        quanGai: false,
+        duTou7: false,
+        lastPlayedRank: 0,
+        finishOrder: 0
+      });
+    }
+    table = [0, 1, 2, 3].map(function () { return { started: false, low: 7, high: 7 }; });
+    gameOver = false;
+    busy = false;
+    finishCounter = 0;
+    tidaoPending = null;
+    $('log').innerHTML = '';
+    $('tdBanner').style.display = 'none';
+    $('settleMask').style.display = 'none';
+
+    log('新的一局开始，发牌完毕');
+
+    // 推倒检查
+    if (checkTuidao()) return;
+
+    // 黑桃7持有者先出
+    for (var i = 0; i < 4; i++) {
+      var has = players[i].hand.some(function (c) { return c.suit === 0 && c.rank === 7; });
+      if (has) { current = i; break; }
+    }
+    log(SEAT_NAMES[current] + ' 持有黑桃7，先出牌');
+
+    renderAll();
+
+    if (players[current].isAI) {
+      busy = true;
+      setTimeout(function () {
+        var p = players[current];
+        var c = p.hand.filter(function (x) { return x.suit === 0 && x.rank === 7; })[0];
+        playCard(p, c);
+        busy = false;
+        renderAll();
+        nextTurn();
+      }, 800);
+    }
+  }
+
+  // ---------- 事件 ----------
+  $('btn-new').addEventListener('click', newGame);
+  $('btnAgain').addEventListener('click', newGame);
+  $('btn-rules').addEventListener('click', function () { $('rulesMask').style.display = 'flex'; });
+  $('btnCloseRules').addEventListener('click', function () { $('rulesMask').style.display = 'none'; });
+  $('tdYes').addEventListener('click', function () {
+    if (!tidaoPending) return;
+    $('tdBanner').style.display = 'none';
+    log('你 手握 ' + tidaoPending.desc + '，推倒！ +' + tidaoPending.bonus + ' 分');
+    settleTuidao(0, tidaoPending.bonus);
+    tidaoPending = null;
+  });
+  $('tdNo').addEventListener('click', function () {
+    $('tdBanner').style.display = 'none';
+    tidaoPending = null;
+    log('你选择不推倒，继续游戏');
+  });
+
+  newGame();
+})();
+</script>
+</body>
+</html>

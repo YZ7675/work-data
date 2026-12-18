@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="ImlDdmYIL6h5jTWBcxRI0m">
+<head data-page-node-id="OuvAuhqFAcEWUqHLpilzLn">
+<meta charset="UTF-8" data-page-node-id="aq5SR9ODejYbqS8CeZxrsu">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="ANbosn5Fko4AT2zXA0Dg3i">
+<title>天猫儿童塑料桌椅 · 客服话术手册</title>
+<style>
+  :root{
+    --bg:#f5f7fa;
+    --card:#ffffff;
+    --ink:#1a222c;
+    --ink-2:#4a5563;
+    --ink-3:#7b8794;
+    --line:#e3e8ee;
+    --brand:#2f6bd8;
+    --brand-soft:#eaf1fd;
+    --good:#127a5a;
+    --good-soft:#e8f6f1;
+    --warn:#9a6208;
+    --warn-soft:#fdf5e3;
+    --danger:#c0342c;
+    --danger-soft:#fdeeed;
+    --quote:#f2f4f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px;}
+
+  /* header */
+  header{padding:36px 0 20px;}
+  .kicker{font-size:13px;color:var(--brand);font-weight:600;letter-spacing:.08em;margin-bottom:8px;}
+  h1{font-size:27px;line-height:1.35;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--ink-2);font-size:14px;margin-top:10px;max-width:760px;}
+  .meta{margin-top:14px;font-size:12.5px;color:var(--ink-3);}
+
+  /* 使用说明 */
+  .notice{
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);
+    border-radius:10px;padding:16px 20px;margin:22px 0 26px;font-size:13.5px;color:var(--ink-2);
+  }
+  .notice b{color:var(--ink);}
+  .notice .ph{
+    display:inline-block;background:var(--brand-soft);color:var(--brand);
+    border-radius:4px;padding:0 5px;font-weight:600;
+  }
+
+  /* 工具条 */
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(245,247,250,.94);backdrop-filter:blur(8px);
+    padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:24px;}
+  .searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  #q{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;
+    font-size:14px;background:#fff;color:var(--ink);outline:none;font-family:inherit;}
+  #q:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,107,216,.12);}
+  .tools-actions{display:flex;gap:8px;}
+  button.act{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+    padding:10px 13px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap;
+  }
+  button.act:hover{border-color:var(--brand);color:var(--brand);}
+  nav.cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  nav.cats a{
+    font-size:12.5px;color:var(--ink-2);text-decoration:none;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:5px 12px;
+  }
+  nav.cats a:hover{border-color:var(--brand);color:var(--brand);}
+
+  /* 章节 */
+  section{margin-bottom:34px;scroll-margin-top:130px;}
+  h2{font-size:19px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;
+    background:var(--brand);color:#fff;border-radius:8px;font-size:13.5px;font-weight:700;
+  }
+  .sec-note{font-size:13px;color:var(--ink-3);margin:0 0 16px 36px;}
+
+  /* 话术卡 */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin-bottom:14px;
+  }
+  .card h3{font-size:15.5px;font-weight:650;margin-bottom:12px;color:var(--ink);}
+  .row{margin-bottom:12px;}
+  .row:last-child{margin-bottom:0;}
+  .tag{
+    display:inline-block;font-size:11.5px;font-weight:600;border-radius:5px;padding:2px 8px;
+    margin-right:8px;vertical-align:2px;letter-spacing:.02em;
+  }
+  .tag.cust{background:var(--quote);color:var(--ink-2);}
+  .tag.script{background:var(--brand-soft);color:var(--brand);}
+  .tag.tip{background:var(--warn-soft);color:var(--warn);}
+  .tag.ban{background:var(--danger-soft);color:var(--danger);}
+  .cust-text{color:var(--ink-2);font-style:italic;}
+  .script{
+    background:var(--good-soft);border-radius:9px;padding:13px 15px;color:#0d3d30;
+    white-space:pre-wrap;position:relative;font-size:14.5px;
+  }
+  .script .copy{
+    position:absolute;top:8px;right:8px;border:1px solid rgba(18,122,90,.3);background:#fff;
+    color:var(--good);font-size:11.5px;border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit;
+    opacity:0;transition:opacity .15s;
+  }
+  .script:hover .copy{opacity:1;}
+  .script .copy.done{background:var(--good);color:#fff;border-color:var(--good);opacity:1;}
+  .tip{
+    background:var(--warn-soft);border-radius:9px;padding:11px 15px;color:#6b4406;font-size:13.5px;
+  }
+  .ban{background:var(--danger-soft);border-radius:9px;padding:11px 15px;color:#8f221c;font-size:13.5px;}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;font-size:14px;}
+  th{background:#f8fafc;text-align:left;padding:11px 14px;font-weight:650;font-size:13px;
+    color:var(--ink-2);border-bottom:1px solid var(--line);}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);}
+  tr:last-child td{border-bottom:none;}
+  td strong{color:var(--ink);}
+
+  /* 升级清单 */
+  ul.list{padding-left:0;list-style:none;}
+  ul.list li{padding:8px 0 8px 22px;position:relative;color:var(--ink-2);font-size:14px;
+    border-bottom:1px dashed var(--line);}
+  ul.list li:last-child{border-bottom:none;}
+  ul.list li::before{
+    content:"";position:absolute;left:4px;top:16px;width:6px;height:6px;border-radius:50%;
+    background:var(--danger);
+  }
+  ul.list li strong{color:var(--ink);}
+
+  .hidden{display:none!important;}
+  .empty{text-align:center;color:var(--ink-3);padding:40px 0;font-size:14px;display:none;}
+
+  @media print{
+    .toolbar,.copy{display:none!important;}
+    body{background:#fff;}
+    .card{break-inside:avoid;}
+    nav.cats{display:none;}
+  }
+</style>
+</head>
+<body data-page-node-id="VCYaAYuu0oktldQGwzZcsg">
+<div class="wrap" data-page-node-id="7Q6vaAdOhlstQxjCF3CP50">
+
+<header data-page-node-id="IxIEVeyFMPWfDcd68ihJkt">
+  <div class="kicker" data-page-node-id="XB3AKBBdH3GaXOyt6cJwOn">天猫 · 儿童塑料桌椅类目</div>
+  <h1 data-page-node-id="E4Drr7J8jRQMQMcpV4nRLJ">店铺客服话术手册</h1>
+  <p class="sub" data-page-node-id="0Ht64exTcRtQUbxYeZls2g">覆盖售前咨询、下单支付、物流发货、售后处理、客诉安抚、升级红线六大环节。设计目标是让客服"照着抄就能用"：每条都给了参考话术和避坑提示。</p>
+  <div class="meta" data-page-node-id="GmXolcMhYxHU8OAkGYozod">整理日期：2026-09-23｜依据：天猫 7 天无理由退换货服务规范、天猫价保规则、GB 28007-2024《婴幼儿及儿童家具安全技术规范》（2026 年 1 月 1 日起实施）</div>
+</header>
+
+<div class="notice" data-page-node-id="xHzbIFtdVdxC0KU6QK7hvO">
+  <b data-page-node-id="234l6sJvafZh4AV679mKTh">使用前必读</b><br data-page-node-id="AR9eNIKHNUOEUuo4Z5cpF5">
+  1. 话术中所有 <span class="ph" data-page-node-id="kF1dRzYoKB0LcrvsoyNHkV">【　】</span> 内容为占位符，必须先替换成店铺实际参数（尺寸、承重、发货时效、补运费金额、赔付权限等），<b data-page-node-id="aAOWpJFZYGFJVZjI5aULTa">不许原样发出去</b>。<br data-page-node-id="cm4M54oXECAIOHWVpdEQJ8">
+  2. 涉及资质、认证、报告的话术，<b data-page-node-id="eNKsgwOte4VTYQWgXmJiB7">只能表述成"执行标准"和"可提供报告"，不能自己编造 3C 编号或报告结论</b>。<br data-page-node-id="I0UFZkzb3BB6CxjqwxQwFJ">
+  3. 优先级：人身安全类投诉 &gt; 平台介入/监管投诉 &gt; 批量采购纠纷 &gt; 普通退换 &gt; 议价催付。
+</div>
+
+<div class="toolbar" data-page-node-id="m7UMivYTQMM1AVnKwpwpFC">
+  <div class="searchrow" data-page-node-id="6enoLBBPzIscwJKDgX9YZu">
+    <input id="q" type="search" placeholder="搜索关键词，例如：味道、退货、运费、承重、开票、发票、差评、磕伤……" data-page-node-id="I5ayX74zTe9YJEHxmjp34X">
+    <div class="tools-actions" data-page-node-id="aaSYEuWtYr2jnPdKbdJRBo">
+      <button class="act" id="resetSearch" data-page-node-id="YbAjZn06Hm5eiiYIShaBgV">显示全部</button>
+      <button class="act" id="toggleFold" data-page-node-id="cYmclvthsyNCYCoqNaJrLw">只看标题</button>
+      <button class="act" onclick="window.print()" data-page-node-id="9XB6uDJEZgAwmglTarlBZP">打印/存 PDF</button>
+    </div>
+  </div>
+  <nav class="cats" data-page-node-id="huPPguCSEvtFoaBO2D0IYp">
+    <a href="#s1" data-page-node-id="WdNtoxR0nKGenBH6GfCtq9">一、售前咨询</a>
+    <a href="#s2" data-page-node-id="QWDKTTGTtTVyNyV4mzNXbQ">二、下单与支付</a>
+    <a href="#s3" data-page-node-id="ahv0TS9P0LJSkSobAHZUjK">三、物流发货</a>
+    <a href="#s4" data-page-node-id="86OqxWTODNT9nEqw8gPPPX">四、售后处理</a>
+    <a href="#s5" data-page-node-id="0KPyIH0whxJ5JykBu2DnP8">五、客诉与差评</a>
+    <a href="#s6" data-page-node-id="NPoJOWkoKhZwxPKhJIV6JU">六、升级与红线</a>
+    <a href="#s7" data-page-node-id="eYfIBxzeKPEi2ANJFUih52">七、高频 FAQ</a>
+  </nav>
+</div>
+
+<!-- ============ 一 ============ -->
+<section id="s1" data-sec data-page-node-id="Jpt1uIoW1m6ITbuUH8t81M">
+  <h2 data-page-node-id="xAzuG6HnOLSvgbkdbGI4P3"><span class="num" data-page-node-id="W2MTg0I16ZAD5L6NDA95P1">1</span>售前咨询（占比最高，决定转化）</h2>
+  <p class="sec-note" data-page-node-id="kDSaD7DXt0b4G1zXcq6UWe">核心原则：先问需求，再给方案，最后报价。不要一上来就报参数。</p>
+
+  <div class="card" data-page-node-id="hv1GXnZnDxK3rg4bmQ6Nmu">
+    <h3 data-page-node-id="O4aPVWOvqBfMDJyhXAdEJo">1.1 该买多大尺寸 / 幼儿园配什么规格</h3>
+    <div class="row" data-page-node-id="JQo1E8BlE17Cu5dToaFQdX"><span class="tag cust" data-page-node-id="kq5Buj7b2LOdUjPfhgyANf">客户</span><span class="cust-text" data-page-node-id="l6pfLqP3aUQzTaFPPqsScL">"幼儿园用的，买多大的合适？"</span></div>
+    <div class="row" data-page-node-id="bVctmgGfvgr2p4rnzIGHLZ"><span class="tag script" data-page-node-id="jkXJqaKscXLxdA3iqLzhva">参考话术</span>
+      <div class="script" data-page-node-id="S3Yzf34D0fh3UtQyRIb0Hj">亲，先帮您对一下规格～
+我们这款有【规格A：桌面 60×60cm，高 52cm，配 28cm 小椅】和【规格B：桌面 120×60cm，高 55cm，配 30cm 椅】。
+
+给您一个通用参考：
+・小班（3-4 岁）建议桌高 50-52cm
+・中班（4-5 岁）建议桌高 52-55cm
+・大班/学前（5-6 岁）建议桌高 55-60cm
+判断口诀：孩子坐下后，桌面比手肘略高 2-3cm 最舒服。
+
+您把班级年龄段和人数发我，我直接给您配一套最合适的组合 + 报价，省得您来回算。
+<button class="copy" data-page-node-id="c3mynnpW2LOPup3qDqiDe6">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="uBU7qQGQuI95Pf9jswxuFa"><span class="tag tip" data-page-node-id="Z8BV6SDv6EZUjYdmbz36PT">避坑</span>
+      <div class="tip" data-page-node-id="2H1X7kjFB82dkTy50qKrqq">不要替客户拍板"绝对合适"。全部写成"参考""按您提供的年龄段推荐"，避免后续尺寸不合适被投诉货不对板。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="lTOGFEZISKIIA6ABkyBz8X">
+    <h3 data-page-node-id="uFEOS4SRMhyFFQvGpvmDwO">1.2 材质安全 / 有没有味道 / 有没有甲醛</h3>
+    <div class="row" data-page-node-id="3HMUa7TRiabFF4n6YQR2V1"><span class="tag cust" data-page-node-id="OxKKWy58ymFnXn9JiAgARs">客户</span><span class="cust-text" data-page-node-id="B7IenrRMWMomEH9mdAmHOS">"塑料的会不会有味？对孩子安全吗？"</span></div>
+    <div class="row" data-page-node-id="hEGMsArYA3VHmiFUNuFr9Q"><span class="tag script" data-page-node-id="R1awQ1Erz98kn2GusXA9CR">参考话术</span>
+      <div class="script" data-page-node-id="C3rtreLsmBXwjulJAMRDOr">特别理解您的担心，孩子用的东西最怕这个。
+
+咱们这款桌面是【食品接触级 PP 一次成型】，不加回料，桌腿是【加粗钢管 + 环保喷涂】。刚开箱有轻微塑料味属正常，通风 1-2 天基本散净，用温水加少量中性清洁剂擦一遍会更快。
+
+合规这块我们执行的是 GB 28007-2024《婴幼儿及儿童家具安全技术规范》，随批有第三方质检报告（涉及【有害物质限量 / 邻苯二甲酸酯 / 重金属迁移】等项目），报告可以发您看。具体结论以报告为准，超出报告范围的话我不做承诺，这样对您也更负责。
+<button class="copy" data-page-node-id="2KT0kdgWKzHEZeit9Gdn8B">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="UEYoUxHWgbeocysxlgDWFd"><span class="tag ban" data-page-node-id="hY4ZqjjIBqIEPevcQP1iQ9">绝对不能说</span>
+      <div class="ban" data-page-node-id="Z43ZofPOiVBx8R4l0zyIuz">"零甲醛""绝对无毒""婴儿可以啃咬""食品级所以能吃"——这类绝对化用语违反广告法，且一旦被举报，罚款远高于一单利润。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="89LYJlR96bVXXGFzKaSpk5">
+    <h3 data-page-node-id="vBAdWKwtDTgcGvHJHhguRv">1.3 承重多少 / 会不会坐塌</h3>
+    <div class="row" data-page-node-id="1rdO40iq6EYSjnGxf4eMcR"><span class="tag cust" data-page-node-id="ol5oGFzDfcEC5MjiAK0qtd">客户</span><span class="cust-text" data-page-node-id="WQpV5cGzbl9YrexngLNd4O">"承重多少？会不会不结实？"</span></div>
+    <div class="row" data-page-node-id="lLX0LjsAGPIeKxef8a2ojo"><span class="tag script" data-page-node-id="F5UhuIXi0cCeBTV7bWeSWf">参考话术</span>
+      <div class="script" data-page-node-id="yU3N0fq93szRA9GSQi4RyC">静态承重【XX】kg，桌面采用【加厚一体成型】，四个桌角做了 A 字加宽支撑，日常使用是很稳的，成人坐上去试坐也没问题。
+
+不过要跟您说清楚一点：小朋友有站桌面、踩扶手的习惯，这个动作任何桌椅都承受不住，说明书里也写了"禁止攀爬站立、禁止超载"。您收货后可以先用人手用力晃一下、按一下桌面，感受结构稳固度，有松动第一时间找我们。
+<button class="copy" data-page-node-id="xwGST6Bqp0ZCB7SBPFXVOK">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="yHzLAaqAmW5pvKFrG65hKa"><span class="tag tip" data-page-node-id="YOGPX8BxvBRjkXJEAh3Cdd">避坑</span>
+      <div class="tip" data-page-node-id="oQHbU5Ro1VBc6qSNNHfA4c">承重数字必须有实测依据或厂家标注，不能凭感觉写。建议统一口径，避免不同客服报出不同数字被截图对比。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="qKt1a4GDGBv4I6GWSy9Ggk">
+    <h3 data-page-node-id="NLR7yNwwakadZjAmoavLyM">1.4 适用年龄 / 多大孩子能坐</h3>
+    <div class="row" data-page-node-id="VrL57953GoqqwBQBiuMPvL"><span class="tag script" data-page-node-id="G1aaZ9gS5cW9SAEUksP5Yt">参考话术</span>
+      <div class="script" data-page-node-id="qtNBDucmEVRhXJj6aBPE5j">产品适用年龄段是【2-6 岁 / 3-6 岁】，包装和说明书上都有标注适用年龄和警示标识（这也是国标要求）。
+
+低于适用年龄的孩子，建议家长全程看护使用；毕竟小孩子容易站起来扑桌，陪护是最有效的保护。
+<button class="copy" data-page-node-id="gHFYAWRZErhNhW34Oxvf33">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="o2jWLZQuCu15CPcQkBptJe"><span class="tag tip" data-page-node-id="ivYeM6sGGHYEUyotlcv3ip">避坑</span>
+      <div class="tip" data-page-node-id="9V6xlOE3DLJI8leGSxygrE">适用年龄必须和产品标签、说明书一致。客户如果问"1 岁能不能用"，不要直接说"能"，先问用途再看标签。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="DvCM8E0MtLdiTVqI2agoIQ">
+    <h3 data-page-node-id="Xzkdq1bBBptQ55QGmaaaDX">1.5 有没有认证 / 3C / 检测报告（幼儿园采购必问）</h3>
+    <div class="row" data-page-node-id="3rcCszG9XoAiQV8LCmr6UJ"><span class="tag cust" data-page-node-id="ROGgAmJs6i601WbUbTHlO9">客户</span><span class="cust-text" data-page-node-id="RDrhTkwGTXhQwcT93h36LJ">"有检测报告吗？我们园所采购要走资料。"</span></div>
+    <div class="row" data-page-node-id="EFEiGBfatdOXrC4yATbhmU"><span class="tag script" data-page-node-id="OyKdNh9E8IwA5QRHnqLP7m">参考话术</span>
+      <div class="script" data-page-node-id="7KPvxWDpVVLwBUGv0eNGC1">有的。我们执行标准是 GB 28007-2024《婴幼儿及儿童家具安全技术规范》，随批配有第三方检测机构（CMA/CNAS 资质）出具的报告，可以发您电子版。
+
+如果您需要的是【盖章纸质版 / 特定项目报告 / 供应商资质文件】，麻烦您把园所的具体要求发我，我先帮您确认能不能提供，能提供的话【X 个工作日】内给您，避免耽误您走流程。
+
+如果您需要核验报告真伪，我可以把【报告编号 + 出具机构】一起发给您，您可以直接去机构官网查。
+<button class="copy" data-page-node-id="7hHkSXgFfOycaT7QFvDiNv">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="kcOXvTlXPmzesWX4qYcyGn"><span class="tag tip" data-page-node-id="hlhE9P3QIcoZKbznNzTyVU">避坑</span>
+      <div class="tip" data-page-node-id="0wwY8QDSiiBbz2yAIHD3eT">这是最容易踩雷的一类。<strong data-page-node-id="tnQNrko8nR3IUVrfLBta4D">必须是"执行标准"而不是"通过认证"</strong>；有报告就说"可提供报告"，没有就说"我帮您确认"，<strong data-page-node-id="77GlGTH78OGZDTETTBSqAX">绝不允许虚构 3C 编号、报告编号或盖章文件</strong>。这类内容一旦造假，属于平台最重的违规类型之一。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="F5wTXMxKdEw7WwaiDNYvbB">
+    <h3 data-page-node-id="rGYiM66CA5c1vFXhpYFT6r">1.6 批量采购 / 开票 / 报价单</h3>
+    <div class="row" data-page-node-id="9eVJldJgtYjDLrkid4qiC7"><span class="tag cust" data-page-node-id="HkUXJDQH1l63unLFyYG1Ow">客户</span><span class="cust-text" data-page-node-id="NY81J5zorhP7JwvV5XWQRX">"我们要 30 套，能开发票吗？给个报价。"</span></div>
+    <div class="row" data-page-node-id="bWSPsObfbiU6aMWyEec6Tf"><span class="tag script" data-page-node-id="WFxET0VLPRqZ8gIW0L2dBU">参考话术</span>
+      <div class="script" data-page-node-id="TjPs4rlEjEGSkAKeQdf5eb">可以走机构采购价。为了给您算得准，麻烦提供 5 项信息：
+① 单位名称（园所/公司全称）
+② 需要的规格型号 + 数量
+③ 收货地址 + 到货时间要求（比如开学前）
+④ 是否需要发票（普票/专票）及开票信息
+⑤ 有没有品牌、颜色统一的要求
+
+您发我之后，我这边出【报价单 + 供货清单】，包括单价、运费、交期、售后条款。另外补充一下：批量订单我们支持【分批到货 / 到货破损直接补发】，园所收货经常是一批一批拆，这点我们会配合。
+<button class="copy" data-page-node-id="T04MfVbBP6OOoIZqamL3vB">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="mG0jW3GTGIx2yhirMZ86vC"><span class="tag tip" data-page-node-id="5iDUyCwMXDf28kAFd5FlA5">避坑</span>
+      <div class="tip" data-page-node-id="GyGU3i6rWkkZkqQSCj8AZa">批量客户看重的是"不出事"，不是最低价。话术里主动给《供货清单》和售后条款，比降价更容易成单，也降低后续扯皮。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="9bFOoaFQHMwwyBX3Wkd2iB">
+    <h3 data-page-node-id="MK3RTyER46UQIDj7aI09nF">1.7 颜色 / 能否定做 logo</h3>
+    <div class="row" data-page-node-id="YQwKcU1LEd4blgjkxM39Bk"><span class="tag script" data-page-node-id="H3hgCF13cuC9LYT75xekwY">参考话术</span>
+      <div class="script" data-page-node-id="3Y3DHINRrrAazpwiLo88gC">现货颜色有【红 / 黄 / 蓝 / 绿 / 灰】，页面色卡是实拍，但不同显示器会有轻微色差，属于正常范围。
+
+如果需要印园所 logo：【起订量 XX 套】，需要提供矢量文件（AI / EPS / 高清 PNG），工期【加 3-5 个工作日】。
+
+这里先跟您说明一点：定制款属于个性化商品，按平台规则非质量问题不支持 7 天无理由退换。您确认要定制的话，我会先发效果图给您确认，确认后再排产。
+<button class="copy" data-page-node-id="Wbji5gTAK2hLdBAC5vJXlm">复制</button></div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="IfIfXVESc3u27FN8qpev9B">
+    <h3 data-page-node-id="7znGZuFnGAUxLjyo4e8U7V">1.8 议价 / 比价 / "别家更便宜"</h3>
+    <div class="row" data-page-node-id="2WgX3LZsB4Ez3zOiNuxrjN"><span class="tag cust" data-page-node-id="x70Uok8vVeclXckVndWOuu">客户</span><span class="cust-text" data-page-node-id="qKJEfAYzGqRruZsKh7OdEh">"能不能便宜点？别家便宜 20。"</span></div>
+    <div class="row" data-page-node-id="yYw5uk8NuzAM4F4mMIzjB5"><span class="tag script" data-page-node-id="WahtibnwTMYHKtE9h8e9Dv">参考话术</span>
+      <div class="script" data-page-node-id="BAOI8GtRdClEGTex9WswGK">理解您想比价，同一价位段确实有很多选择。
+
+咱们的差价主要在三个地方：①【桌面 PP 不加回料，回料便宜但有味道和脆裂风险】②【边角全部 R 角圆弧处理，不走低价的直角啤边】③【随批质检报告】。孩子用的东西，这三项我认为是值得的。
+
+价格上我能给到的：现在下单可以叠加【店铺券 X 元】，多件可走【采购价】，另外订单含【运费险】，万一不合适退货也有保障。超出我权限的折扣我确实给不了，如果随便答应最后办不到，反而耽误您。
+<button class="copy" data-page-node-id="OnChhin6VHqD5u8agrTz98">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="DpJRd2yHv6vc2BqvFdl3Gi"><span class="tag tip" data-page-node-id="eW8EZA3nVUgmuSRB9qnOwj">避坑</span>
+      <div class="tip" data-page-node-id="1ya8QyLZR4mWJdQ1Cshnjw">不要贬低竞品（"他家都是劣质货"）——容易引起投诉。只说自己的用料和工艺差异。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 二 ============ -->
+<section id="s2" data-sec data-page-node-id="mjygmQqTNnYxxoikjHq4rg">
+  <h2 data-page-node-id="MexKy4dypAi3bEq4xVbr1h"><span class="num" data-page-node-id="EIBp3r8B4HC9TnLUjIdHGT">2</span>下单与支付</h2>
+  <p class="sec-note" data-page-node-id="uQICrdoGqn5HKulJj91tHX">目标：降低拍下不付、减少改地址纠纷。</p>
+
+  <div class="card" data-page-node-id="9pwi6x5t2aGgiYZ21bjnG9">
+    <h3 data-page-node-id="ugD972DKVWURaNRnbyfCK3">2.1 拍下未付款（催付）</h3>
+    <div class="row" data-page-node-id="gdD8dQToV0DEwU10AYu9lP"><span class="tag script" data-page-node-id="ShRTpDMVzDSQCwERLilMzs">参考话术</span>
+      <div class="script" data-page-node-id="BidB6DkvIWvDoRqsOVHxR7">亲，看到您已经拍下了，还没付款～订单会在【XX 分钟】后自动关闭。
+
+有任何顾虑都可以直接问我：价格、尺寸、材质、开票、发货时间，我一条条帮您确认清楚，不买也完全没关系，问清楚最重要。
+<button class="copy" data-page-node-id="YTFLFvdQEofkCeC0DCV3o1">复制</button></div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="HDODVyEUJKOfuVkYtaZbzx">
+    <h3 data-page-node-id="N8zQVr1LUTXmNIZRKHGCW9">2.2 想用券 / 问为什么没便宜</h3>
+    <div class="row" data-page-node-id="w6vfyBsTCSM8CVyEivGRMC"><span class="tag script" data-page-node-id="6zzjomqm9usfhFNaL5GuGm">参考话术</span>
+      <div class="script" data-page-node-id="NRmp9Dn21Qfieu4JAYpNxg">优惠券是平台统一发放的，需要在【店铺首页 / 商品页领券入口】先领取，结算时才会自动抵扣，直接拍下是不生效的。
+
+您先领一下再下单，如果领完发现价格和页面不一致，把截图发我，我帮您核对。
+<button class="copy" data-page-node-id="k5viJGzNdHm19pWBAqAdL3">复制</button></div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="fVp5f50fV2jRXwEVkDeMvi">
+    <h3 data-page-node-id="TdwAkaBHZ5GzQbvgbl7mh1">2.3 改地址 / 备注要求</h3>
+    <div class="row" data-page-node-id="CX2Gkh0N7rObAuCHygZLIW"><span class="tag script" data-page-node-id="533mDcbINAOLCCl9lVOG76">参考话术</span>
+      <div class="script" data-page-node-id="SzRdxVRE4cPwZjAqBCN1UP">可以改。麻烦把【收件人姓名 + 电话 + 详细地址】发我，我这边同步给仓库。
+
+如果已经出单了，我帮您联系物流尝试拦截改派，但拦截不是 100% 成功的。万一失败，建议您到货时直接拒收，我们再重新下单发正确地址，运费由我们承担，您不用额外花钱。整个流程我会一直帮您盯着。
+<button class="copy" data-page-node-id="1JNcTWUE0FuewiIll8mH8C">复制</button></div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="dScfz6pj5wprgHMbJqkOSP">
+    <h3 data-page-node-id="jGb8KKw2hvh27qpSTsL3Fi">2.4 什么时候发货 / 能不能指定到货日</h3>
+    <div class="row" data-page-node-id="3q1bT2HwqS8GX1R0UnV6J0"><span class="tag script" data-page-node-id="LJRVq77eIw08QhvwaYJPPN">参考话术</span>
+      <div class="script" data-page-node-id="my62Xo88Cuz3J1dQDftneO">发货时效：【工作日 15:00 前付款当天发出，之后次日发出】。大促和节假日会顺延 1-3 天，以物流揽收记录为准。
+
+需要赶开学、赶活动的话，麻烦您备注到货时间要求，我尽量协调优先发。但物流在途时效我们没法承诺精确到某一天，建议您预留【3-5 天】的缓冲，更稳妥。
+<button class="copy" data-page-node-id="A7AXqUplBCQFoVCFXkn7o8">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="UrVoHl3YsgGyo2RL7nKx3r"><span class="tag ban" data-page-node-id="NrqDbMmcYNt84owsrKzRdA">绝对不能说</span>
+      <div class="ban" data-page-node-id="WrFDE2pBwfzOalYQi73DQB">"保证 X 月 X 日一定送到""超时我们全额赔"——物流时效不受控，这类承诺是后续所有投诉的源头。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 三 ============ -->
+<section id="s3" data-sec data-page-node-id="n4izrSVYWizJv4BTvVDanB">
+  <h2 data-page-node-id="vUONkgE9A9W6HYNZgRMaDr"><span class="num" data-page-node-id="pUs6oATjtxfesv0xV3alzP">3</span>物流发货（破损少件最高发）</h2>
+  <p class="sec-note" data-page-node-id="aYE0HupYtfA7GQoXmbjJK4">破损类问题的处理速度，直接决定差评率。原则是：先认账、再给方案、不死磕责任。</p>
+
+  <div class="card" data-page-node-id="RxddEUKNigUDjJM5PmFQje">
+    <h3 data-page-node-id="q6WP2iFZ9reBKRp9tuJt82">3.1 查不到物流 / 物流不更新</h3>
+    <div class="row" data-page-node-id="KUJoVfSdrkct0wU9EGMkZ9"><span class="tag script" data-page-node-id="PmQhdAwoEEtAzOXOKwf0Nr">参考话术</span>
+      <div class="script" data-page-node-id="Xm4koiHSXagspmwTObmctR">帮您查了：运单号【XXX】，当前状态【已揽收 / 在途中 / 中转中】，最新轨迹是【X 月 X 日 X 时 · XX 分拨中心】。
+
+物流信息通常有 12-24 小时的同步延迟，暂时不更新是正常的，我这边会持续帮您盯。如果【X 天】后还没有新进展，我立刻帮您走催件或补发，不会让您干等。
+<button class="copy" data-page-node-id="adVCEs4PEg6JBEog7DQdDU">复制</button></div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="cFev4iDxZKdMXBhlou1oHp">
+    <h3 data-page-node-id="vwZMXWOm6S1aWnKdWhPncq">3.2 偏远地区 / 需要补运费</h3>
+    <div class="row" data-page-node-id="p0XqRE5dBfVr7qIyN8DtuL"><span class="tag script" data-page-node-id="wmxFHe07GRpfHYBiTkfyW5">参考话术</span>
+      <div class="script" data-page-node-id="s6zcCGENAT10FCEoCUyeuJ">咱们页面价是【大部分地区包邮】的，您所在地址属于【偏远地区】，物流需要补差价：
+
+・补运费：【XX 元】
+・运输方式：【专线 / 中转仓】
+・参考时效：【X-X 天】
+
+确认可以的话，我给您开一个补运费链接，拍下后我们再安排发货。如果不方便补，也可以帮您取消订单全额退款，不影响您的信用。
+<button class="copy" data-page-node-id="uizulp7f6PvB3NBkkoEddF">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="5hmWa9Rg7kBoYMZQX9AhGb"><span class="tag tip" data-page-node-id="I7ybpE1RELwKhA95CI5tKh">合规提醒</span>
+      <div class="tip" data-page-node-id="nxuN813D00R1AzR5ezW6XS">发往<strong data-page-node-id="wxFBbojwbt9NffeRPGElqb">中国香港 / 中国澳门 / 中国台湾</strong>属于境外配送，需按跨境渠道说明（税费、时效、清关），不能按国内快递口径描述，也不要使用"国外"这类表述。海外地址一律单独走流程。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="PYbc7zD943UCJ5IBKOgClt">
+    <h3 data-page-node-id="NmFZXjp9nCHpfaFBPq6psH">3.3 到货破损 / 少件 / 发错款（重点）</h3>
+    <div class="row" data-page-node-id="Vy8HDKeXtDqeLIm5hmFq6h"><span class="tag cust" data-page-node-id="2Md7XHpBf5XsyQvP8PXdhq">客户</span><span class="cust-text" data-page-node-id="QFR0DYP5sZNA1rJbYqRHnD">"桌子到了，裂了一道口子，椅子也少一把！"</span></div>
+    <div class="row" data-page-node-id="nUOhZ6J1PylRikGQX3LWrj"><span class="tag script" data-page-node-id="AtrmkUpcnaWAgbWkBZQOPX">参考话术</span>
+      <div class="script" data-page-node-id="ySZVAZ1vvu0L79Mle2kIhp">太抱歉了，让您等了这么久还遇到这种情况，这是我们的问题，我马上处理。
+
+麻烦您帮我确认两件事（拍照就行，1 分钟）：
+① 外包装箱有没有明显破损、挤压、水渍痕迹——这决定我们能不能向物流索赔，也能帮您更快拿到补偿
+② 商品破损部位、缺失配件的特写照片，能拍一段开箱视频更好
+
+然后给您 3 个方案，您挑一个，我马上安排：
+A. 补发：缺的【椅腿 / 桌面 / 整把椅子】今天安排发出，运费我们承担，不额外收您一分钱
+B. 换新：整套退回，我们承担来回运费，收到后第一时间发出新的
+C. 部分退款：东西您留着用，我按缺失/破损比例补差价给您
+
+您回复哪个字母就行，剩下的我来跑。
+<button class="copy" data-page-node-id="H3jgakDn3OPEAXRxT22dZa">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="qHDS1O6OobHXcNEaQINICl"><span class="tag tip" data-page-node-id="KE34WkwED3L9XT5ZVlLkpV">避坑</span>
+      <div class="tip" data-page-node-id="5zUDFIiHaf6I7voL7jnoiZ">① 一定要索要"外包装照片"，这是向物流索赔的唯一凭据，也避免客户自己拆坏后甩锅；② 先给方案再谈责任，不要开口就说"是不是您拆的时候弄的"；③ 补发要走平台正常流程，运费由卖家承担。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="cZsdxOr8oGYAPq1AkM9HGD">
+    <h3 data-page-node-id="S2N3xtqbgr88RQB0rXayVc">3.4 物流太慢 / 催派送</h3>
+    <div class="row" data-page-node-id="BOj2YQl9fY56Y0aoJrbPUH"><span class="tag script" data-page-node-id="7tfqJT2ivfHIajKsEPW2Qq">参考话术</span>
+      <div class="script" data-page-node-id="Ss8kOEaP9sFgABPPzuSsfZ">已经帮您催了，同时提交了【催派工单】，网点回复是【XX 情况】。
+
+给您两个选择，您看哪个更合适：
+① 继续等：我每【X 小时】帮您盯一次轨迹，有新进展立刻同步
+② 不等了：我现在给您补发一套，旧的到货您直接拒收，运费我们承担
+<button class="copy" data-page-node-id="fEioGVzHDBFbEzaoKgLKBB">复制</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 四 ============ -->
+<section id="s4" data-sec data-page-node-id="BhFrIFCbvJFnKr9d1OCTXR">
+  <h2 data-page-node-id="NH9Wx2TjDm5DsTCMRs8LVb"><span class="num" data-page-node-id="kwn4DghNnAE3fn1oVsyYHx">4</span>售后处理（退换货 / 安装 / 退款）</h2>
+  <p class="sec-note" data-page-node-id="IDRyrvF9tsvyfE8jMZME3U">规则口径：7 天无理由从签收次日 0 点起算，满 168 小时；商品完好、配件包装齐全；主观原因退货运费由买家承担（有运费险的走保险理赔），质量问题运费由卖家承担，为法定义务。</p>
+
+  <div class="card" data-page-node-id="LkX7fabEY8ONuWyLWV51KB">
+    <h3 data-page-node-id="NteM8zHxAFryTWU62tL6Z9">4.1 质量问题（毛刺 / 开裂 / 掉色 / 晃动）</h3>
+    <div class="row" data-page-node-id="AlBjm9YZukvFSikzsRMP81"><span class="tag script" data-page-node-id="vxuIbkfCUp1LNd96VXGKmc">参考话术</span>
+      <div class="script" data-page-node-id="KfZGlxaVyzBWpu1illWCIn">实在抱歉，这个问题确实不该出现，我先给您道歉。
+
+麻烦您拍【一段 10 秒视频 + 问题部位特写】，我判断一下是运输挤压、配件变形还是安装没到位。判断完给您三条路：
+① 补发配件——最快，【2-3 天】到，运费我们出
+② 整单换新——旧件您退回，来回运费我们出
+③ 部分退款——您继续留用，我按比例退差价
+
+都不满意的话，直接走全额退款也可以。您说哪个，我马上执行。
+<button class="copy" data-page-node-id="I3hw3JpsnEkGSGFlFfKwAS">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="nfQdtBACTifWzFQmCUmo6O"><span class="tag ban" data-page-node-id="qmfZDne2NWPJ6DtJObBWmI">绝对不能说</span>
+      <div class="ban" data-page-node-id="vW2qckJdhNic4MI6Cf89jC">"您先垫付运费，收到后我们再看""这不属于质量问题，运费您自己出"——质量问题运费由卖家承担是《消费者权益保护法》第二十四条的明确规定，硬扛会被平台判责。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="ZL67vHaaS3U8pvYBLdheWa">
+    <h3 data-page-node-id="122TYs5FJpYiltmpbCaFnp">4.2 不会安装 / 装不上</h3>
+    <div class="row" data-page-node-id="B1RTnReEU2OX5T8DWaYSeT"><span class="tag script" data-page-node-id="wtJe4alUqmMv6Gz07QUztk">参考话术</span>
+      <div class="script" data-page-node-id="bph6HJZ8LJHEZy54qw90n1">别急，我一步步带您装，装不上是我们的问题，不是您的问题。
+
+先确认两点：
+① 螺丝孔位能不能对上？（对不上说明批次配套有误）
+② 卡在哪一步了？拍张照片或小视频给我最快
+
+我先发您【安装视频教程】，跟着走一般 10 分钟能装好。如果确实是孔位对不上、配件缺失，我直接给您换一套检查过的新件，或者安排视频连线指导，不额外收费。
+<button class="copy" data-page-node-id="SfvKQKqceKJvEoqGt3xq6X">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="FDeM3ogRyGjulLGJq92jNY"><span class="tag tip" data-page-node-id="5MxLzm3S7nvYQVzHEuZ1bY">避坑</span>
+      <div class="tip" data-page-node-id="I3OaOni1EpH63FhTPgP6XC">安装类问题不要指责客户操作错误，客户听着就像被骂。统一口径："装不上是我们的问题"。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="CmQbOtnp23jDM7fBHt0LCy">
+    <h3 data-page-node-id="lkNWL73AznkXAHHrORcSYV">4.3 想退货（无理由）</h3>
+    <div class="row" data-page-node-id="X5UV71UFaLwOwxHuH291Jj"><span class="tag script" data-page-node-id="pBDTSlHAUhATT95rA6Fwif">参考话术</span>
+      <div class="script" data-page-node-id="gJAvdji2zrI1axX7scC213">可以的，流程我给您说一下：
+
+・时间：签收的次日 0 点起算 7 天（满 168 小时）内都可以申请
+・条件：商品、配件、包装保持完好，不影响二次销售（合理拆封检查是允许的，不影响）
+・运费：无理由退货的退回运费由买家承担；如果您订单有【运费险】，系统会自动赔付一部分，不需要您额外操作
+・质量问题就不一样了：如果是质量或描述不符导致，来回运费我们全额承担
+
+麻烦您在【我的淘宝 → 订单 → 退款/退货】发起申请，原因选"七天无理由"，我这边【48 小时内】给您处理。寄回后记得在系统里填写物流单号，方便我们查收。
+<button class="copy" data-page-node-id="jnw82PKhflBzDriGFN0fQE">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="ofR0KmSQzZqW7bS04BdCNp"><span class="tag tip" data-page-node-id="IrZAJtPeARMBPRQdFwSA0A">合规提醒</span>
+      <div class="tip" data-page-node-id="f1E1QDCkPc87eFOv0DuJCr">不能设置"拆封不退""开箱即视为验收合格"这类条款，属于无效格式条款，平台会判责。合理拆封查验不等于影响商品完好。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="fVZ9kO9JDimw26pqZC5Joe">
+    <h3 data-page-node-id="rMyqCrHCcD3CeaXxC2K0es">4.4 已经用过 / 有污渍，能不能退</h3>
+    <div class="row" data-page-node-id="UFDUidtjs8FND8YtCXQQXX"><span class="tag script" data-page-node-id="wPKSBre9uC8vZmQMM6d1D8">参考话术</span>
+      <div class="script" data-page-node-id="HLjZQr64PHv8XjRnM56kQX">已经实际使用过、有明显污渍或磨损的，可能影响二次销售，就不在无理由退货范围内了，这点先跟您说明，怕您寄回来又退不掉更麻烦。
+
+不过您先别急——如果是有具体的功能问题或质量疑问（比如晃动、开裂、异味大），我按质量问题给您处理，这条不受"无理由"限制。您跟我说下具体情况？
+<button class="copy" data-page-node-id="SDb5UqWQCYFebTdJEEdsfC">复制</button></div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="C3G9r439x159VbPIm4DalD">
+    <h3 data-page-node-id="QXoT86dwohMKxqDBqELPEz">4.5 退款多久到账</h3>
+    <div class="row" data-page-node-id="icFmfhUtnulFAVMCDlEUHr"><span class="tag script" data-page-node-id="KvHWdlquALkFlJutNcyFp1">参考话术</span>
+      <div class="script" data-page-node-id="hpHaK89Ol3vd7dbpFrr16k">・仅退款：处理通过后【XX】到账
+・退货退款：我们收到并验收货物后【1-3 个工作日】原路退回，具体以您支付渠道（支付宝/银行卡）到账时间为准
+进度我帮您盯着，到账前有任何问题随时找我，不用您自己去催。
+<button class="copy" data-page-node-id="pBoyaO4pAtVLqo9yJEZoAi">复制</button></div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="5t7xGvMDEgxYLga7DB9nXE">
+    <h3 data-page-node-id="pVWTYa09GNs5VJX1YHh1Yh">4.6 刚买就降价了 / 价保</h3>
+    <div class="row" data-page-node-id="i0Xjo29xC8TCbD8ZbcOSDf"><span class="tag script" data-page-node-id="0iveId5I2xyIqPJ27ibgxa">参考话术</span>
+      <div class="script" data-page-node-id="yqwaMVQIuvCwsye0FpqIFb">如果确实是【同一商品链接、同一规格】在价保期内降价，可以申请价保补差。您把【订单号 + 商品链接】发我，我帮您核对。
+
+有两类差价通常不计入价保核算：跨店满减、平台红包/券、直播专享价。最终以系统自动核算结果为准，如果系统没算出来但您觉得有疑问，我帮您提交人工复核。
+<button class="copy" data-page-node-id="pMJHar1HgMrdRAp6nnYyeE">复制</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 五 ============ -->
+<section id="s5" data-sec data-page-node-id="A846FiHdYFatPBCRGsTqpz">
+  <h2 data-page-node-id="2rlFfybzrUXgr4qtXcCuwM"><span class="num" data-page-node-id="MSCCUhaa8TGiYrQcJKebSm">5</span>客诉安抚与中差评处理</h2>
+  <p class="sec-note" data-page-node-id="N8pCnhMpWFffkCA31pVu9U">四步法：先共情 → 再确认事实 → 给可执行方案 → 最后谈补偿。顺序错了，客户就不听了。</p>
+
+  <div class="card" data-page-node-id="BPbKCBDYbBOngFumXCvhdx">
+    <h3 data-page-node-id="fqUrnPABMSMzUu26Gsd7ZM">5.1 客户情绪激动 / 说要投诉</h3>
+    <div class="row" data-page-node-id="JKogwCd0PbDNzla1wj90ML"><span class="tag script" data-page-node-id="wgLqHQRCHCVIJwYaQQslsD">参考话术</span>
+      <div class="script" data-page-node-id="dcttMthfSkV1Mz44tgg6O8">非常抱歉给您带来这么差的体验，您的心情我完全理解，换我也生气。
+
+这件事我不推、不绕，现在就把您的问题放在最优先处理。我们先把事实理一下：您遇到的是【复述客户问题】，然后我立刻给您一个今天就能执行的方案——【补发 / 换新 / 退款】。
+
+您方便把【订单号】发我吗？我先动起来，不用您等着。
+<button class="copy" data-page-node-id="qe2O9OOGzP6iEpbjRpLtsQ">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="FqSunDUS6BZLr0vPF6RUoZ"><span class="tag tip" data-page-node-id="mnSl6T7ghCak5LEbmt3wo7">避坑</span>
+      <div class="tip" data-page-node-id="DhnzhVhJvZv3CLETxDGxIH">① 不用"亲，您好，很抱歉"这种模板开头，客户一看就知道是复制粘贴；② 不甩锅物流、工厂、快递；③ 先给一个"今天就能动"的动作，情绪下降最快。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="ONQp9vMk4yWWg39EGzmFi6">
+    <h3 data-page-node-id="pb7fOM1CjVcvSOo5XbCjMZ">5.2 要求赔偿（误工费、打印费、精神损失）</h3>
+    <div class="row" data-page-node-id="ILjabhw7WQXNvPCw6jTvOg"><span class="tag script" data-page-node-id="GvWyxUhcZ7A2fC7tvjyPIO">参考话术</span>
+      <div class="script" data-page-node-id="ofgcymuGPcFJLxaH6MDkBL">您的心情我理解，这个诉求我也会帮您往上反映。
+
+先说我能立刻做到的：①【退款 / 换新】②来回运费我们承担 ③额外补您【XX 元店铺券 / 补发配件】。
+
+至于间接损失（误工、定制印刷、场地等），我作为客服确实没有权限承诺赔付。我如果随口答应最后又办不到，那才是真的耽误您。超出的部分我整理成【问题记录 + 凭证】帮您提交给上级/平台，由他们判断责任和金额，全程我来跟，结果出来第一时间告诉您。
+<button class="copy" data-page-node-id="TtfoM1Ox6eTiH1zBo0DDPF">复制</button></div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="CKKRpKzuYesFjDxzsoycFx">
+    <h3 data-page-node-id="DIb3gn2kZwqtfUbPz9Ihyb">5.3 客户威胁给差评</h3>
+    <div class="row" data-page-node-id="de6MYnGatUt5RaemCDKj5t"><span class="tag script" data-page-node-id="oiQ07AUSh7cuDDrKnysK63">参考话术</span>
+      <div class="script" data-page-node-id="BMv7xYa45ALQEfZ0ScBZ6V">评价是您的权利，我不会因为评价改变处理方案——该给您的售后和补偿，一样都不会少，这一点您放心。
+
+我现在只想先把问题解决掉，让您这件事有个交代。您把具体问题告诉我，我先动起来。
+<button class="copy" data-page-node-id="ttvhAHLWTadp4rloGjcp7F">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="vQWcrVR9jMswogUORwcgiz"><span class="tag ban" data-page-node-id="oOVA6INGOX1pNmvtG2p2ZH">绝对不能说</span>
+      <div class="ban" data-page-node-id="JC9gSC98xBaEHlEi6nsT0B">"给差评就不处理了""改好评给您退款"——后者属于诱导评价，是平台明确违规行为，会被处罚。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="m3eBjvmXBujgeindopOvR1">
+    <h3 data-page-node-id="JoFTBvDe9x6sfsyFMTGoFD">5.4 中差评公开回复（三类高频场景）</h3>
+    <div class="row" data-page-node-id="tZwFeX1XE9ccItBH4FTA03"><span class="tag script" data-page-node-id="hRCjBpruk84mBHgDGVT6PY">质量问题型</span>
+      <div class="script" data-page-node-id="J8QM784G4v8zmioxifc6hw">抱歉让您有不好的体验。孩子用的东西，我们在意的程度和您一样。您反馈的【问题点】，我们已为您【补发配件/全额退款】，并同步工厂复查该批次。后续有任何问题请随时联系客服，我们负责到底。
+<button class="copy" data-page-node-id="LMdiUothPTIDmpKNTarhLp">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="BZYK5E9m86m6wuHcefMrgI"><span class="tag script" data-page-node-id="eA0JXPSO9DqoXF4zK6wLIY">物流延迟型</span>
+      <div class="script" data-page-node-id="mPEX3N1EY0TpK1CVDVDlVh">很抱歉让您久等。您的订单于【X 月 X 日】发出，在【中转环节】出现延误，我们已向快递公司发起投诉并为您做了【补偿/补发】。同时我们已调整该地区的合作快递，尽量避免再次发生。感谢您的反馈。
+<button class="copy" data-page-node-id="GHOOFKNzymBHCBEt70Bx4m">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="kVtisJsmSPBl4DtTjlj7vN"><span class="tag script" data-page-node-id="aEEaWTHS2b32GCtGUsW3Ar">觉得价格不值型</span>
+      <div class="script" data-page-node-id="B4lvkBbFRLVqNFWWMjqKNP">感谢您的真实反馈。我们的成本主要放在【加厚用料、R 角圆弧工艺、随批质检】上，所以和低价款会有差价。如果您觉得买贵了，可以联系我们客服走价保核实；也欢迎您对比后再决定，我们尊重您的选择。
+<button class="copy" data-page-node-id="EiKHF1GB0OXI9B2zrDnTCK">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="8AiBIamAzl3OOGkEozpc3l"><span class="tag tip" data-page-node-id="gH5wjcVVDmALCFbuCTaJAD">避坑</span>
+      <div class="tip" data-page-node-id="VnpF4R9WS0jOYRjDq6OSan">公开回复会被后来的买家看到，作用不是"说服这位客户"，而是"让其他人看到我们负责"。所以：不暴露客户隐私（姓名/电话/地址），不辩解式长篇，不和客户对骂，控制在 3-4 句。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 六 ============ -->
+<section id="s6" data-sec data-page-node-id="GBq4CC7PcdFNhwgno3Zjop">
+  <h2 data-page-node-id="2uPZpD0T9pKEmIZcqgCpVQ"><span class="num" data-page-node-id="6EX4ergAUedOMyZYLbg9ZW">6</span>升级判断与合规红线</h2>
+  <p class="sec-note" data-page-node-id="wyLpYs3d4lcYxqavQ33rXF">这一节是"刹车"，不是"油门"。遇到下列情况，客服不自行处理，直接上报。</p>
+
+  <div class="card" data-page-node-id="h1r5g9HLhVoVEtL9wKZ9yf">
+    <h3 data-page-node-id="jY6IBcS8Pk15HDqpoOJCr4">6.1 必须立刻升级主管的情形</h3>
+    <ul class="list" data-page-node-id="DPiLwQqBDGNJpP3YlQSs4g">
+      <li data-page-node-id="U30bWlCmq6If3e9atNUZHd"><strong data-page-node-id="D3ZqzTBmDkfDWtEYcQZIrB">涉及人身伤害</strong>——孩子磕伤、划伤、夹手，或椅子断裂导致摔倒。这是最高优先级，一律当天下报。</li>
+      <li data-page-node-id="QDtJoIksGklIsH1c8ZS611"><strong data-page-node-id="YMXmjNuDoZTBvL8HONtGOm">客户明确要投诉</strong>——提到平台介入、12315、市场监管、媒体、社交平台曝光。</li>
+      <li data-page-node-id="cPJUXDBdy6awtg1nugCHP5"><strong data-page-node-id="5ChgSLT7zinFsNFVAAsi1o">赔偿金额超出客服权限</strong>——误工费、医疗费、定制印刷费等间接损失。</li>
+      <li data-page-node-id="DHki8qCVvgio8jp8VFEhl6"><strong data-page-node-id="6p5KqyAIvrzphV2GYCmtha">批量采购出现整批问题</strong>——幼儿园/机构整批退货、要求换供应商。金额和影响面都大。</li>
+      <li data-page-node-id="hAm8UDDEKBtDWFGH6sRdFT"><strong data-page-node-id="6DEMiLa5qEfVyZZHVomzYr">质疑资质造假</strong>——客户要求核验报告编号、投诉"宣传与报告不符"。</li>
+      <li data-page-node-id="YqIedpcWtC1rSdCa66nItq"><strong data-page-node-id="v19WnbsKlO8q6w5F26rI9o">客户情绪极端</strong>——出现辱骂、威胁、反复同一诉求 3 次以上未解决。</li>
+      <li data-page-node-id="Bop2ogFHfqik7xRcj0PD1D"><strong data-page-node-id="QGqDVVffJS8lPXPU8PTbWf">大额异常订单</strong>——金额超【XX 元】且要求特殊处理、异常退款。</li>
+    </ul>
+  </div>
+
+  <div class="card" data-page-node-id="OvPrdtNxaefl2EsYtMBfTC">
+    <h3 data-page-node-id="5Ntgpr8n2TqkQOyLLU49OY">6.2 人身伤害类话术（遇到就用，一个字不要改）</h3>
+    <div class="row" data-page-node-id="sTRPWwGZa5YjJicydNnvbv"><span class="tag script" data-page-node-id="yR8DJfkOZUWDIgUnthrUkl">参考话术</span>
+      <div class="script" data-page-node-id="KCJDNC0ZFnALCVA5CG2zgd">先问一句最重要的：孩子现在怎么样？有没有受伤、有没有不舒服？
+
+如果有任何不适，请您务必先带孩子就医检查，孩子的安全是第一位的，其他都往后放。同时请您保留好【就医凭证、受伤部位照片、产品现状照片或视频】，不要急着扔掉产品。
+
+我这边已经把这个情况上报主管，我们会在【X 小时内】有专人联系您跟进处理。这个订单我们负责到底，不会让您一个人跑流程。有任何进展我第一时间告诉您，您随时也可以找我。
+<button class="copy" data-page-node-id="LpWAhMuZ7S4al6pDNr18JI">复制</button></div>
+    </div>
+    <div class="row" data-page-node-id="aCSCx7QfxpKLUInPrJBHF8"><span class="tag ban" data-page-node-id="vNHkNjFbSrHJA7j5vGhmKA">绝对不能说</span>
+      <div class="ban" data-page-node-id="brAUBwUjs6qMCEeggUvuN0">"这肯定是您孩子自己弄的""产品没质量问题我们不负责""您先证明是产品造成的"——在人身伤害场景下，任何推责表述都会被放大成舆情和平台重罚。先安抚、先上报、不表态责任。</div>
+    </div>
+  </div>
+
+  <div class="card" data-page-node-id="tMdiyfBPgUwZJnQiYeeeGi">
+    <h3 data-page-node-id="8tGpjK5apf2D7H1IYkQ6Ba">6.3 合规红线清单（运营和客服都要背下来）</h3>
+    <div class="row" data-page-node-id="IxCDgkZb2oGtXkpEQQVYos"><span class="tag ban" data-page-node-id="aOs01UBQG5JR2nGrF9EjsW">禁用词 / 禁用行为</span>
+      <div class="ban" data-page-node-id="vzeT1afeIFEMATUbBRhYf8">
+        <strong data-page-node-id="go6OyP5rdgPU5NA8JbfDrg">① 绝对化用语：</strong>最安全、零甲醛、无毒无害、绝对不坏、终身不坏、100% 无味、行业第一（无依据）。<br data-page-node-id="ko000I2jhc4oIf3DIv9tZh">
+        <strong data-page-node-id="fK7S4KhqrnFHYzQY9s0mWP">② 功效宣称：</strong>矫正坐姿、预防近视、治疗驼背、促进发育——儿童用品不得宣称功效。<br data-page-node-id="A1JefA6rQp82kfay8h8E5C">
+        <strong data-page-node-id="GAbj5ao6BPTlxQ25GCnGel">③ 资质造假：</strong>编造 3C 编号、报告编号、"国家级认证""国际认证"等无法核验的表述。正确说法是"执行标准 GB 28007-2024"+"可提供第三方检测报告"。<br data-page-node-id="cgNZF0i5oz4tBZMca7mQ1g">
+        <strong data-page-node-id="gR30oXjlGnck0ygecvtQHT">④ 超权限承诺：</strong>随口答应赔付、承诺精确到货时间、承诺"永不涨价"。<br data-page-node-id="PGhkFoFQTBMe6ewwmM8r5R">
+        <strong data-page-node-id="FLczFAKwp7LuLM8dzwHkJj">⑤ 诱导脱离平台：</strong>引导加微信、私下转账、线下交易——平台最重的违规之一。<br data-page-node-id="zj4ejbN3FXenJR6iOJCPXT">
+        <strong data-page-node-id="xoHZ2CRMyw7VjlXQsiatI0">⑥ 涉外表述：</strong>中国香港 / 中国澳门 / 中国台湾的配送按境外渠道单独说明，不得作为"国内包邮"处理。
+      </div>
+    </div>
+    <div class="row" data-page-node-id="59dlbVSHATfMhCG0u8f6qv"><span class="tag tip" data-page-node-id="vHkE7WJUOhNXdR1BlAtNbi">时效提示</span>
+      <div class="tip" data-page-node-id="Dfq9IZ11ezsHbNvEopQTr7">GB 28007-2024 已于 2026 年 1 月 1 日起实施，替代原 GB 28007-2011。如果详情页、客服话术、质检报告中还写着 GB 28007-2011，属于信息过期，<strong data-page-node-id="TbrkS3W2maFPnVqJBH3PRl">建议统一更新为 GB 28007-2024 并更换对应报告</strong>。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 七 ============ -->
+<section id="s7" data-sec data-page-node-id="yBESiGshDxbHEshMePdgv5">
+  <h2 data-page-node-id="QO4x3I7TyyXEqUVzRDgUGo"><span class="num" data-page-node-id="ZeCCR0BYAl9GqQF3lDCkoc">7</span>高频 FAQ 沉淀</h2>
+  <p class="sec-note" data-page-node-id="1bTH0Y4H83VSs2LeZnWFo3">建议直接复制到店铺自动回复/快捷语，减少重复沟通。</p>
+  <table data-page-node-id="XeAImm8HNWdS8giTkk2JQq">
+    <thead data-page-node-id="aGKDfTNTRwu7MbFPpGWGqR">
+      <tr data-page-node-id="9bjRD1qP9GJOnvEUbWJEFe"><th style="width:32%" data-page-node-id="14BbpQcvEYp0MHNpLl7jDx">常见问题</th><th data-page-node-id="FbvgxH8lDsd2VEcmSdE5Pb">标准答复口径</th></tr>
+    </thead>
+    <tbody data-page-node-id="wGyQgDNqygypdazCRjMX3j">
+      <tr data-page-node-id="niNtK5IBZpT0E48pK9L4Uk"><td data-page-node-id="1NmX9Qui6P7eFh8vYHaBxL"><strong data-page-node-id="RhuKsgR2ia1HE0MFrDGdg6">一张桌配几把椅子？</strong></td><td data-page-node-id="KPqSMj4Q8R2Mh42KNrQKWO">60×60cm 方桌建议配 4 把，120×60cm 长桌建议配 6 把。幼儿园通常按 1 桌 4-6 人配置，人数告诉我我帮您算。</td></tr>
+      <tr data-page-node-id="Vu6FwIxZTClsrvdORanmRb"><td data-page-node-id="vCrBVBsAf88cWBugMrMegN"><strong data-page-node-id="UV6CZs7oucAjqBL443W6LS">桌面高度可以调节吗？</strong></td><td data-page-node-id="o6o6uZMGoZ1BB2IXbXoWc1">【本款为固定高度 / 本款为三档可调，调节方式：旋钮+插销】。需要升降款的话我把链接发您对比。</td></tr>
+      <tr data-page-node-id="wWTqTzJjUVtH7aavg3wgzs"><td data-page-node-id="EWBgqPYFHiYmHJkqc4lwvG"><strong data-page-node-id="uGOVQtGdbleX5oTfpQuyJ8">能放在户外/阳台用吗？</strong></td><td data-page-node-id="RtFghCzn59e9kyCWhTpEyW">偶尔户外使用可以，但长期暴晒会加速塑料老化变脆、褪色，建议室内或有遮阳的地方使用，寿命更长。</td></tr>
+      <tr data-page-node-id="l76XMZAsAUmqyWNvJI6M9V"><td data-page-node-id="dGsGbfIWNDjHBkaE4pdnGy"><strong data-page-node-id="32iENr7dC1nGfKxUg8pYe5">桌腿会刮花地板吗？</strong></td><td data-page-node-id="GcxER7NsJrcEzWVcRu8dX6">桌腿底部配有【防滑/防刮脚垫】，正常使用不会刮花。木地板建议配合地垫使用更安心。</td></tr>
+      <tr data-page-node-id="8CScumZz0nzm972GU65n7e"><td data-page-node-id="MP8AZ6GaTUbDajVVEBSsHy"><strong data-page-node-id="bVDR7hkjBu9mXCNktm32it">刚收到有一点塑料味怎么办？</strong></td><td data-page-node-id="7QIb5BqAP0ASnYjj0apFP9">属正常现象（生产和密封运输导致）。通风 1-2 天即可，也可用温水加少量中性清洁剂擦一遍，气味会明显减轻。温度越低散味越慢，属正常。</td></tr>
+      <tr data-page-node-id="ehWLvVpwN51xp1Ao99SVNd"><td data-page-node-id="36iK0inkQpDdmrUc7YS94q"><strong data-page-node-id="861sXnArcsYRLcyF01JrwT">怎么清洁消毒？</strong></td><td data-page-node-id="XAUrKjrFplmxPEYZhqfruU">温水 + 中性清洁剂擦拭即可，擦干后通风。不要用酒精、84 消毒液等强溶剂长时间浸泡，会导致表面发白、变脆。</td></tr>
+      <tr data-page-node-id="nSkNRtrZxD5HfalIMGz6D9"><td data-page-node-id="tdFkTfxLPJnaEinfscdRya"><strong data-page-node-id="U5rVnedMOpGYi7TjHPFzDr">椅子能承重多少？</strong></td><td data-page-node-id="W5ovOYumN8rDeOHigEv4D9">静态承重【XX】kg。日常幼儿使用完全够，但请勿攀爬站立或超载使用。</td></tr>
+      <tr data-page-node-id="YHd2tVKDnKTuoNF0WVEWPq"><td data-page-node-id="BzwTOhmOIoimiIhMO5Li9K"><strong data-page-node-id="rI4WLoC6O8hQRI194HJcci">幼儿园采购怎么开票？</strong></td><td data-page-node-id="8tgLPBg0U9asIxBW6SUTHt">可开【增值税普通/专用发票】，提供单位名称、税号、【开户行及账号、地址电话（专票）】即可，随货或电子版发送。</td></tr>
+      <tr data-page-node-id="fDf9iUVvBnURUsSE6Q13rm"><td data-page-node-id="HFBTwatP31ABlZ2QoiPKni"><strong data-page-node-id="EkNUIH8MxPw43f6CmRuJqC">能发中国香港 / 中国澳门 / 中国台湾吗？</strong></td><td data-page-node-id="YweFNe6PrTnTfG8qlm063E">需走跨境渠道，运费、时效、清关要求与国内不同，我把具体方案和费用发给您，确认后再安排发货。</td></tr>
+      <tr data-page-node-id="Wzsp2p2ciUzIcU9QtZt3Zg"><td data-page-node-id="R2189p3OZVgroFDMqjnaDQ"><strong data-page-node-id="KFPBEGrpYOSrlKZeiraNWQ">要不要自己组装？</strong></td><td data-page-node-id="UUOO6AYrDqNdriEs1HgMWP">【免安装到手即用 / 需简单组装，配件和说明书齐全，附视频教程，10 分钟可完成】。</td></tr>
+      <tr data-page-node-id="HyqDtFMkNPyGNORus24KfF"><td data-page-node-id="irVHJyvJX5wieCtCf1aop2"><strong data-page-node-id="IA25ZXWssupqZPgvp48CEX">有现货吗？多久发？</strong></td><td data-page-node-id="RffCk7hLrIisQVfLHCd6mJ">页面显示【有货】即为现货，工作日 15:00 前付款当天发出，之后次日发出，大促顺延 1-3 天。</td></tr>
+      <tr data-page-node-id="lEHsfCqgmihGgfeWmpTP9D"><td data-page-node-id="FngYShwOBf7u0ldrrdnex0"><strong data-page-node-id="0IQZ6ZVm7UcPQAACDax0G0">可以退换吗？</strong></td><td data-page-node-id="Pzl1KtFBUkB45fsxjNmdsu">支持 7 天无理由（签收次日 0 点起算 168 小时内），商品包装配件完好即可；质量问题来回运费我们承担。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="empty" id="noResult" data-page-node-id="dD0uY07H2gbbhgfRi2ma9J">没找到相关话术，换个关键词试试，比如"破损""退款""差评"。</div>
+
+</div>
+
+<script>
+// 复制按钮
+document.addEventListener('click', function(e){
+  if(!e.target.classList.contains('copy')) return;
+  var btn = e.target;
+  var box = btn.parentElement;
+  var clone = box.cloneNode(true);
+  var c = clone.querySelector('.copy');
+  if(c) c.remove();
+  var text = clone.innerText.trim();
+  function done(){
+    btn.textContent = '已复制';
+    btn.classList.add('done');
+    setTimeout(function(){ btn.textContent='复制'; btn.classList.remove('done'); }, 1600);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+  } else { fallback(text, done); }
+});
+function fallback(text, cb){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position='fixed'; ta.style.left='-9999px';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); cb(); }catch(err){}
+  document.body.removeChild(ta);
+}
+
+// 搜索过滤
+var q = document.getElementById('q');
+var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-sec]'));
+var empty = document.getElementById('noResult');
+
+q.addEventListener('input', function(){
+  var kw = q.value.trim().toLowerCase();
+  if(!kw){
+    cards.forEach(function(c){ c.classList.remove('hidden'); });
+    sections.forEach(function(s){ s.classList.remove('hidden'); });
+    empty.style.display='none';
+    return;
+  }
+  var total = 0;
+  sections.forEach(function(sec){
+    var secText = sec.innerText.toLowerCase();
+    var secHit = secText.indexOf(kw) > -1;
+    var local = 0;
+    Array.prototype.slice.call(sec.querySelectorAll('.card')).forEach(function(c){
+      var hit = c.innerText.toLowerCase().indexOf(kw) > -1;
+      c.classList.toggle('hidden', !hit);
+      if(hit) local++;
+    });
+    var show = local > 0;
+    sec.classList.toggle('hidden', !show);
+    if(show) total++;
+  });
+  empty.style.display = total ? 'none' : 'block';
+});
+
+document.getElementById('resetSearch').addEventListener('click', function(){
+  q.value=''; q.dispatchEvent(new Event('input'));
+});
+var folded = false;
+document.getElementById('toggleFold').addEventListener('click', function(){
+  folded = !folded;
+  var rows = document.querySelectorAll('.script, .tip, .ban, ul.list, table');
+  rows.forEach(function(r){
+    if(folded){
+      if(r.dataset.prev === undefined) r.dataset.prev = r.style.display || '';
+      r.style.display = 'none';
+    } else {
+      r.style.display = r.dataset.prev || '';
+    }
+  });
+  this.textContent = folded ? '展开内容' : '只看标题';
+});
+</script>
+</body>
+</html>

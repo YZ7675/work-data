@@ -1,0 +1,108 @@
+{
+ "before": "2026-12-16 12:08:42",
+ "after": "2026-12-16 12:14:42",
+ "disk_before": {
+  "total": 214749409280,
+  "used": 146948194304,
+  "free": 67801214976
+ },
+ "disk_after": {
+  "total": 214749409280,
+  "used": 150452465664,
+  "free": 64296943616
+ },
+ "winsxs_before": 8077953972,
+ "winsxs_after": 8077953972,
+ "rows": [
+  {
+   "key": "Doubao_update_download",
+   "label": "豆包 旧安装包缓存 update_download",
+   "before": 859518768,
+   "after": 0
+  },
+  {
+   "key": "Doubao_gecko_cache",
+   "label": "豆包 内置浏览器缓存 gecko_cache",
+   "before": 299169613,
+   "after": 0
+  },
+  {
+   "key": "Doubao_Cache",
+   "label": "豆包 Default\\Cache",
+   "before": 113408496,
+   "after": 0
+  },
+  {
+   "key": "Doubao_CodeCache",
+   "label": "豆包 Default\\Code Cache",
+   "before": 4117411,
+   "after": 0
+  },
+  {
+   "key": "Qianwen_remote_cache",
+   "label": "通义千问 remote_resource_cache",
+   "before": 1084893579,
+   "after": 0
+  },
+  {
+   "key": "Qianwen_Cache",
+   "label": "通义千问 Default\\Cache",
+   "before": 379030714,
+   "after": 0
+  },
+  {
+   "key": "WeChat_old_XPlugin",
+   "label": "旧版微信 XPlugin（部分被占用）",
+   "before": 1024217582,
+   "after": 406147392
+  },
+  {
+   "key": "CCVoiceHub",
+   "label": "CCVoiceHub 浏览器缓存",
+   "before": 568698871,
+   "after": 1517516
+  },
+  {
+   "key": "CrashDumps",
+   "label": "CrashDumps 崩溃转储",
+   "before": 377913146,
+   "after": 0
+  },
+  {
+   "key": "pip_cache",
+   "label": "pip 下载缓存",
+   "before": 636994015,
+   "after": 0
+  },
+  {
+   "key": "QClaw_Download",
+   "label": "QClaw Download",
+   "before": 401746344,
+   "after": 0
+  },
+  {
+   "key": "QQ_Partitions",
+   "label": "QQ 内置浏览器缓存",
+   "before": 429960056,
+   "after": 22417384
+  },
+  {
+   "key": "Edge_Default",
+   "label": "Edge 缓存",
+   "before": 127391588,
+   "after": 32095173
+  },
+  {
+   "key": "Windows_WebCache",
+   "label": "Windows WebCache",
+   "before": 52977664,
+   "after": 50348032
+  },
+  {
+   "key": "QQPCMgr",
+   "label": "腾讯电脑管家缓存",
+   "before": 334417324,
+   "after": 0
+  }
+ ]
+}

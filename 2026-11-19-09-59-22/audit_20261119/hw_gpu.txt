@@ -1,0 +1,29 @@
+﻿=== GPU (Win32_VideoController) ===
+名称: GameViewer Virtual Display Adapter
+  驱动版本: 15.6.5.199
+  驱动日期: 02/28/2026 08:00:00
+  状态: OK | 可用性: 8
+  分辨率: x@Hz
+  色彩深度: bit | 显存(32位口径): 0MB
+名称: AMD Radeon RX 6650 XT
+  驱动版本: 32.0.21045.16010
+  驱动日期: 10/16/2026 08:00:00
+  状态: OK | 可用性: 3
+  分辨率: 2560x1440@280Hz
+  色彩深度: 32bit | 显存(32位口径): 4095MB
+
+=== 显示类驱动 (PnPSignedDriver) ===
+AMD Radeon RX 6650 XT | ver 32.0.21045.16010 | 10/16/2026 08:00:00 | Advanced Micro Devices, Inc. | oem55.inf
+GameViewer Virtual Display Adapter | ver 15.6.5.199 | 02/28/2026 08:00:00 | GameViewer | oem61.inf
+
+=== DriverStore 中 nv 包目录时间 ===
+nvdimm.inf_amd64_9bb46b0de5ea33cd | 2019-12-07 17:13
+nvraid.inf_amd64_144351277838b429 | 2019-12-07 17:13
+
+=== 磁盘分区 ===
+D: 753.6GB 剩 558GB
+C: 200GB 剩 36.1GB
+
+=== 显卡 PnP 设备状态 ===
+GameViewer Virtual Display Adapter | 状态:OK | ROOT\DISPLAY\0000
+AMD Radeon RX 6650 XT | 状态:OK | PCI\VEN_1002&DEV_73EF&SUBSYS_0E361002&REV_C1\6&1B090E5A&0&00000008

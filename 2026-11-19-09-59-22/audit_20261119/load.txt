@@ -1,0 +1,87 @@
+﻿=== 当前负载快照 11-19 10:01:55 ===
+内存: 总 31.8GB | 可用 12GB | 使用率 62.3%
+CPU 使用率(3次采样均值): 9%
+
+=== 进程数: 405 ===
+--- 内存占用 Top 15 ---
+Doubao                                814 MB
+Memory Compression                    774 MB
+Weixin                                644 MB
+SogouCloud                            574 MB
+MsMpEng                               539 MB
+Doubao                                519 MB
+AliRender                             445 MB
+QQ                                    441 MB
+WorkBuddy                             411 MB
+WeChatAppEx                           394 MB
+WeChatAppEx                           383 MB
+Weixin                                381 MB
+WorkBuddy                             360 MB
+AliRender                             353 MB
+WorkBuddy                             334 MB
+
+--- CPU 时间 Top 15 (累计) ---
+AliRender                             19807 秒
+AliRender                             19741 秒
+AliRender                              1537 秒
+微信小店助手                                 1528 秒
+AliRender                              1417 秒
+Weixin                                  955 秒
+微信小店助手                                  860 秒
+msedgewebview2                          714 秒
+AliRender                               628 秒
+AliWorkbench                            537 秒
+GameViewer                              523 秒
+Weixin                                  488 秒
+PddService                              482 秒
+SOGOUSmartAssistant                     415 秒
+SogouCloud                              401 秒
+
+=== 磁盘 ===
+D: 总 753.6GB 剩 558GB (74%)
+C: 总 200GB 剩 36.1GB (18.1%)
+
+=== 自启动项 ===
+数量: 14
+  QQNT | "C:\Program Files\Tencent\QQNT\QQ.exe" /background | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  ctfmon | C:\Windows\system32\ctfmon.exe | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  koal_local_sign_server_zjrc | C:\Program Files\ZJRCBankSignServer\koal_local_sign_server_zjrc.exe C:\Program Files\ZJRCBankSignServer\koal_local_sign_server_zjrc.exe | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  GameViewer | "D:\网易UU远程\GameViewer\GameViewer.exe" --auto-run | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  com.tencent.weixinstore.assistant | "D:\微信小店\WeixinStoreAssistant\微信小店助手.exe" --win-auto-start | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  qianwen | "D:\千问\QianwenApp\qianwen.exe" --launch-from=loginitem | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  WorkBuddy.WorkBuddy | D:\新建文件夹\WorkBuddy\WorkBuddy.exe | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  QianwenUpdaterTaskUser1.0.0.10 | "C:\Users\derek\AppData\Local\QianwenUpdater\QianwenUpdater\1.0.0.10\updater.exe" --wake --enable-logging --vmodule=*/components/winhttp/*=1,*/components/update_client/*=2,*/chrome/updater/*=2,*/chrome/updater/quark/*=2,*/quark/utils/*=2 | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  GoogleUpdaterTaskUser159.0.8140.0 | "C:\Users\derek\AppData\Local\Google\GoogleUpdater\159.0.8140.0\updater.exe" --wake | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  AMDNoiseSuppression | "C:\Windows\system32\AMD\ANR\AMDNoiseSuppression.exe" | HKU\S-1-5-21-1707714398-4063925882-3404557983-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  Canon LBP2900 状态窗口 | C:\Windows\System32\spool\drivers\x64\3\CNAB4LAD.EXE  | Common Startup
+  RtkAudUService | "C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf_amd64_6375c9eb2bd56076\RtkAudUService64.exe" -background | HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  RTHDVCPL | "C:\Program Files\Realtek\Audio\HDA\RAVCpl64.exe" -s | HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  SecurityHealth | %windir%\system32\SecurityHealthSystray.exe | HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+
+=== 系统运行时间 ===
+开机于: 2026-11-16 10:46:58 | 已连续运行 71.3 小时
+
+=== 电源计划/睡眠设置 ===
+此系统上有以下睡眠状态:
+    待机 (S3)
+
+此系统上没有以下睡眠状态:
+    待机 (S1)
+	系统固件不支持此待机状态。
+
+    待机 (S2)
+	系统固件不支持此待机状态。
+
+    休眠
+	尚未启用休眠。
+
+    待机(S0 低电量待机)
+	系统固件不支持此待机状态。
+
+    混合睡眠
+	休眠不可用。
+
+    快速启动
+	休眠不可用。
+
+

@@ -1,0 +1,105 @@
+{
+ "captured_at": "2026-12-16 00:25:01",
+ "disk": {
+  "total": 214749409280,
+  "used": 190000148480,
+  "free": 24749260800
+ },
+ "dirs": {
+  "QNCEF_Temp": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\QNCEF1301Temp1",
+   "bytes": 0,
+   "files": 0
+  },
+  "Ali1688_Update": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Ali1688Workbench\\Update",
+   "bytes": 0,
+   "files": 0
+  },
+  "aliworkbench_Update": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\aliworkbench\\Update",
+   "bytes": 0,
+   "files": 0
+  },
+  "NewBeeBoxCache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Programs\\NewBeeBoxCache",
+   "bytes": 0,
+   "files": 0
+  },
+  "NewBeeBox_Roaming": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\NewBeeBox",
+   "bytes": 563583826,
+   "files": 552
+  },
+  "JianyingPro": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\JianyingPro",
+   "bytes": 110372900,
+   "files": 2345
+  },
+  "Chrome_Cache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Google\\Chrome",
+   "bytes": 862800979,
+   "files": 1887
+  },
+  "CloudMusic": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\NetEase\\CloudMusic",
+   "bytes": 89234032,
+   "files": 244
+  },
+  "sogoupdf": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\sogoupdf",
+   "bytes": 478451783,
+   "files": 529
+  },
+  "Local_Temp": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Temp",
+   "bytes": 573565129,
+   "files": 1658
+  },
+  "DingTalk": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\DingTalk_133",
+   "bytes": 153056343,
+   "files": 858
+  },
+  "DingTalk_Roaming": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\DingTalk",
+   "bytes": 530729524,
+   "files": 1117
+  },
+  "SodaMusic": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\SodaMusic",
+   "bytes": 22586148,
+   "files": 1253
+  },
+  "YY_duowan": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\duowan",
+   "bytes": 520085709,
+   "files": 1221
+  },
+  "WPS_addons": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\kingsoft\\wps\\addons",
+   "bytes": 534639618,
+   "files": 10032
+  },
+  "xwechat": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\xwechat",
+   "bytes": 3318252539,
+   "files": 9691
+  },
+  "WeChat_old": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\WeChat",
+   "bytes": 1093330305,
+   "files": 1777
+  },
+  "LarkShell": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\LarkShell",
+   "bytes": 379458717,
+   "files": 6248
+  },
+  "doudian": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\抖店工作台",
+   "bytes": 514366741,
+   "files": 7098
+  }
+ }
+}

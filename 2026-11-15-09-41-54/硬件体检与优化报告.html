@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电脑硬件体检与优化报告</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1f2329; --sub:#6b7280;
+    --line:#e5e7eb; --green:#16a34a; --red:#dc2626; --amber:#d97706;
+    --blue:#2563eb; --blue-bg:#eff6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6;padding:32px 16px}
+  .wrap{max-width:880px;margin:0 auto}
+  header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;border-radius:16px;padding:32px;margin-bottom:24px}
+  header h1{font-size:24px;margin-bottom:8px}
+  header .meta{font-size:13px;color:#cbd5e1}
+  .badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;font-weight:600;margin-right:6px}
+  .b-red{background:#fee2e2;color:#b91c1c}.b-green{background:#dcfce7;color:#15803d}.b-amber{background:#fef3c7;color:#b45309}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+  .card h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .item{background:#f9fafb;border:1px solid var(--line);border-radius:8px;padding:12px}
+  .item .k{font-size:12px;color:var(--sub);margin-bottom:4px}
+  .item .v{font-size:15px;font-weight:600;word-break:break-all}
+  .ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{background:#f9fafb;color:var(--sub);font-weight:600;font-size:13px}
+  .prio{font-weight:700}
+  .p0{color:#b91c1c}.p1{color:#b45309}.p2{color:#15803d}
+  .tag{font-size:12px;padding:1px 8px;border-radius:4px;background:#eff6ff;color:#2563eb}
+  .btn{display:inline-block;background:var(--blue);color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;font-size:14px;margin:4px 6px 0 0}
+  .note{font-size:13px;color:var(--sub);background:#f9fafb;border-left:3px solid var(--blue);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:10px}
+  .risk{font-size:13px;color:#92400e;background:#fffbeb;border-left:3px solid var(--amber);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:10px}
+  ul{margin-left:20px;font-size:14px}
+  li{margin-bottom:6px}
+  .summary-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .sum{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .sum .n{font-size:28px;font-weight:700}
+  .sum .t{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>🖥️ 电脑硬件体检与优化报告</h1>
+  <div class="meta">检测时间：2026-11-15 09:42 · 机型：ASUS 台式机 · 系统：Windows 10 专业版 Build 19045</div>
+</header>
+
+<div class="summary-bar">
+  <div class="sum"><div class="n" style="color:#15803d">✅ 良好</div><div class="t">整体健康度</div></div>
+  <div class="sum"><div class="n" style="color:#b45309">1 项</div><div class="t">建议立即处理</div></div>
+  <div class="sum"><div class="n" style="color:#15803d">3 项</div><div class="t">可免费优化</div></div>
+  <div class="sum"><div class="n" style="color:#2563eb">2 项</div><div class="t">状态优秀</div></div>
+</div>
+
+<div class="card">
+  <h2><span class="dot" style="background:#2563eb"></span>硬件配置一览</h2>
+  <div class="grid">
+    <div class="item"><div class="k">CPU</div><div class="v">i5-14600KF<br><span style="font-weight:400;font-size:12px;color:var(--sub)">14核20线程 · LGA1700</span></div></div>
+    <div class="item"><div class="k">显卡</div><div class="v">AMD RX 6650 XT<br><span style="font-weight:400;font-size:12px;color:var(--sub)">8GB GDDR6 · 2560×1440@280Hz</span></div></div>
+    <div class="item"><div class="k">内存</div><div class="v">32GB DDR5<br><span style="font-weight:400;font-size:12px;color:var(--sub)">2×16GB @ 6000MHz</span></div></div>
+    <div class="item"><div class="k">硬盘</div><div class="v">致态 TiPlus7100<br><span style="font-weight:400;font-size:12px;color:var(--sub)">1TB NVMe SSD · 健康</span></div></div>
+    <div class="item"><div class="k">主板</div><div class="v">ASUS 台式机</div></div>
+    <div class="item"><div class="k">BIOS</div><div class="v">1840<br><span style="font-weight:400;font-size:12px;color:var(--sub)">2026/09/18</span></div></div>
+    <div class="item"><div class="k">电源计划</div><div class="v ok">高性能</div></div>
+    <div class="item"><div class="k">开机时长</div><div class="v">8 小时</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="dot" style="background:#16a34a"></span>关键体检结果</h2>
+  <table>
+    <thead><tr><th>项目</th><th>状态</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>CPU 微码</td><td><span class="badge b-green">✅ 安全</span></td><td>0x133，高于 Intel 建议的 0x12B，无需为电压退化问题刷 BIOS</td></tr>
+      <tr><td>内存频率</td><td><span class="badge b-green">✅ 已优化</span></td><td>DDR5 跑满 6000MT/s，XMP 已正确开启，无性能损失</td></tr>
+      <tr><td>显卡驱动</td><td><span class="badge b-red">⚠️ 严重过期</span></td><td>2025/02/10 版，已超 9 个月未更新</td></tr>
+      <tr><td>显存识别</td><td><span class="badge b-amber">⚠️ 误报</span></td><td>系统误报 4GB，实际为 8GB（32位计数溢出，属正常现象）</td></tr>
+      <tr><td>C 盘空间</td><td><span class="badge b-amber">⚠️ 偏紧</span></td><td>200GB 仅剩 40GB（20%），有清理空间</td></tr>
+      <tr><td>硬盘健康</td><td><span class="badge b-green">✅ 正常</span></td><td>SSD SMART 状态 Healthy</td></tr>
+      <tr><td>开机自启</td><td><span class="badge b-amber">⚠️ 偏多</span></td><td>14 项，含多个可精简项</td></tr>
+      <tr><td>系统版本</td><td><span class="badge b-amber">⚠️ 将停更</span></td><td>Win10 22H2 已于 2025/10/14 停止支持</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="dot" style="background:#dc2626"></span>P0 · 建议立即处理</h2>
+  <table>
+    <thead><tr><th class="prio p0">优先级</th><th>事项</th><th>操作方式</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="prio p0">P0</td>
+        <td><b>更新 AMD 显卡驱动</b><br><span style="font-size:13px;color:var(--sub)">当前 2025/02 版，更新可提升游戏/渲染性能与稳定性，修复已知 Bug</span></td>
+        <td><span class="tag">需人工</span><br>驱动已下载好，双击安装即可（见下方说明）</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">✅ 驱动已下载完成并校验通过（AMD 官方签名 Valid），文件在「优化包/显卡驱动」文件夹。双击 exe 按提示安装即可。</div>
+</div>
+
+<div class="card">
+  <h2><span class="dot" style="background:#2563eb"></span>显卡驱动安装指引</h2>
+  <table>
+    <thead><tr><th>项目</th><th>详情</th></tr></thead>
+    <tbody>
+      <tr><td>版本</td><td>AMD Software: Adrenalin Edition <b>26.10.1 WHQL</b>（官方推荐稳定版）</td></tr>
+      <tr><td>文件位置</td><td><code>优化包/显卡驱动/whql-amd-software-adrenalin-edition-26.10.1-win11-a.exe</code></td></tr>
+      <tr><td>文件大小</td><td>956 MB（1,002,639,984 字节）</td></tr>
+      <tr><td>SHA256</td><td><code style="font-size:11px;word-break:break-all">e4f9394c7cf9b260c6da41e7597ff8a0a36caf04044603b41d0e23b31ce69e45</code></td></tr>
+      <tr><td>数字签名</td><td>Valid · AMD 官方（Advanced Micro Devices）· DigiCert 时间戳</td></tr>
+    </tbody>
+  </table>
+  <div class="note">安装步骤：<b>①</b> 双击 exe 运行安装程序 → <b>②</b> 选择「Factory Reset（出厂重置）」可获得最干净的安装（可选）→ <b>③</b> 按提示重启电脑。安装过程中屏幕会闪烁几次，属正常现象。</div>
+  <div class="risk">⚠️ 安装前请保存所有工作并关闭游戏/占显存的程序；安装会短暂黑屏 + 自动重启，请勿在安装中强制断电。</div>
+</div>
+
+<div class="card">
+  <h2><span class="dot" style="background:#d97706"></span>P1 · 免费性能优化</h2>
+  <table>
+    <thead><tr><th class="prio p1">优先级</th><th>事项</th><th>预期收益</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="prio p1">P1</td>
+        <td><b>清理 C 盘缓存</b><br><span style="font-size:13px;color:var(--sub)">腾讯 AppData 7.16GB + Temp 1.94GB + CrashDumps 0.46GB + pip 缓存 0.59GB ≈ 10GB</span></td>
+        <td>释放约 10GB 空间，缓解 C 盘紧张</td>
+      </tr>
+      <tr>
+        <td class="prio p1">P1</td>
+        <td><b>精简开机自启</b><br><span style="font-size:13px;color:var(--sub)">14 项中可关闭：qianwen、QianwenUpdater、GoogleUpdater×2、koal_local_sign_server 等非常驻项</span></td>
+        <td>加快开机速度，减少后台占用</td>
+      </tr>
+      <tr>
+        <td class="prio p1">P1</td>
+        <td><b>升级到 Windows 11</b><br><span style="font-size:13px;color:var(--sub)">Win10 22H2 已停止安全更新，存在安全隐患</span></td>
+        <td>获得安全更新 + 更好的 13/14 代调度支持</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="dot" style="background:#16a34a"></span>P2 · 存储与系统</h2>
+  <table>
+    <thead><tr><th class="prio p2">优先级</th><th>事项</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="prio p2">P2</td>
+        <td><b>迁移大文件到 D 盘</b></td>
+        <td>D 盘剩 560GB，可将游戏、视频、下载等移过去，减轻 C 盘压力</td>
+      </tr>
+      <tr>
+        <td class="prio p2">P2</td>
+        <td><b>调整页面文件</b></td>
+        <td>当前 20GB 固定，峰值仅 0.2GB，可改为系统托管释放空间（32GB 内存建议 4-8GB）</td>
+      </tr>
+      <tr>
+        <td class="prio p2">P2</td>
+        <td><b>长期考虑加装 M.2</b></td>
+        <td>若 C 盘持续紧张，可加装一块 M.2 作数据盘</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>✅ 已处于优秀状态（无需处理）</h2>
+  <ul>
+    <li><b>CPU 微码 0x133</b>：高于安全阈值 0x12B，Intel 13/14 代电压退化问题已规避</li>
+    <li><b>内存 XMP 已开启</b>：DDR5 6000MT/s 满速运行，无性能浪费</li>
+    <li><b>SSD 健康</b>：致态 TiPlus7100 SMART 状态 Healthy</li>
+    <li><b>电源计划「高性能」</b>：CPU 不会降频，适合游戏/生产力场景</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>📋 执行建议顺序</h2>
+  <ol style="margin-left:20px;font-size:14px">
+    <li><b>第一步</b>：更新 AMD 显卡驱动（收益最大，需人工）</li>
+    <li><b>第二步</b>：清理 C 盘缓存（释放约 10GB）</li>
+    <li><b>第三步</b>：精简开机自启（加快启动）</li>
+    <li><b>第四步</b>：规划 Win11 升级（可选，建议近期完成）</li>
+  </ol>
+  <div class="risk">⚠️ 风险提示：显卡驱动安装、Win11 升级均有重启/黑屏环节，请先保存工作、备份重要数据，并在供电稳定时段操作。台式机无电池，升级 BIOS 类操作务必谨慎（本报告不涉及 BIOS 刷写，无需执行）。</div>
+</div>
+
+</div>
+</body>
+</html>

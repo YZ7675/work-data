@@ -1,0 +1,75 @@
+{
+ "captured_at": "2026-12-16 12:08:42",
+ "disk": {
+  "total": 214749409280,
+  "used": 146948194304,
+  "free": 67801214976
+ },
+ "items": {
+  "1_Doubao_update_download": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Doubao\\User Data\\update\\update_download",
+   "bytes": 859518768
+  },
+  "2_Doubao_gecko_cache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Doubao\\User Data\\gecko_cache",
+   "bytes": 299169613
+  },
+  "3a_Doubao_Cache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Doubao\\User Data\\Default\\Cache",
+   "bytes": 113408496
+  },
+  "3b_Doubao_CodeCache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Doubao\\User Data\\Default\\Code Cache",
+   "bytes": 4117411
+  },
+  "4_Qianwen_remote_cache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Qianwen\\User Data\\Default\\remote_resource_cache",
+   "bytes": 1084893579
+  },
+  "5_Qianwen_Cache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Qianwen\\User Data\\Default\\Cache",
+   "bytes": 379030714
+  },
+  "6_WeChat_old_XPlugin": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\WeChat\\XPlugin",
+   "bytes": 1024217582
+  },
+  "7a_CCVoiceHub_web_cache": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\CCVoiceHub\\web_cache",
+   "bytes": 455921297
+  },
+  "7b_CCVoiceHub_cef_cache": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\CCVoiceHub\\cef_web_service_cache",
+   "bytes": 112777574
+  },
+  "8_CrashDumps": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\CrashDumps",
+   "bytes": 377913146
+  },
+  "9_pip_cache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\pip\\cache",
+   "bytes": 636994015
+  },
+  "10_QClaw_Download": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\QClaw\\Download",
+   "bytes": 401746344
+  },
+  "11_QQ_Partitions_browser_cache": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\QQ\\Partitions",
+   "bytes": 429960056
+  },
+  "12_Edge_Default_cache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default",
+   "bytes": 127391588
+  },
+  "13_Windows_WebCache": {
+   "path": "C:\\Users\\derek\\AppData\\Local\\Microsoft\\Windows\\WebCache",
+   "bytes": 52977664
+  },
+  "14_QQPCMgr_radiumv3": {
+   "path": "C:\\Users\\derek\\AppData\\Roaming\\Tencent\\QQPCMgr\\radiumv3",
+   "bytes": 334417324
+  }
+ },
+ "old_winsxs": 8077953972
+}

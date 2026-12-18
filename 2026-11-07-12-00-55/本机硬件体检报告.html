@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本机硬件体检报告 · 2026-11-07</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1b2430;--sub:#5c6b7a;--line:#e3e9f0;--blue:#1d6fe0;--red:#d3372c;--orange:#c47a0a;--green:#1a8a5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:32px 18px 60px}
+.wrap{max-width:960px;margin:0 auto}
+header{margin-bottom:24px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+.meta{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:18px;box-shadow:0 1px 3px rgba(20,40,70,.04)}
+.verdict{border-left:5px solid var(--red);background:#fff6f5}
+.verdict .tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:4px;margin-right:8px;vertical-align:2px}
+.verdict h2{font-size:19px;margin:0 0 8px;display:inline}
+.verdict p{margin:10px 0 0;color:#40342f}
+h2.sec{font-size:17px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:170px;color:var(--sub);font-weight:500;background:#fafbfd}
+tr:last-child td,tr:last-child th{border-bottom:none}
+code{background:#eef2f7;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px}
+.p0{border-left:4px solid var(--red)}
+.p1{border-left:4px solid var(--orange)}
+.p2{border-left:4px solid var(--blue)}
+.lv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;color:#fff;margin-right:8px}
+.l0{background:var(--red)}.l1{background:var(--orange)}.l2{background:var(--blue)}
+ul{margin:8px 0 0;padding-left:20px}li{margin:6px 0}
+.timeline{font-size:13.5px}
+.timeline .now{background:#fff4f2;font-weight:600}
+.timeline .target{background:#f0f8f3;font-weight:600}
+.ok{color:var(--green);font-weight:600}
+.warn{color:var(--red);font-weight:600}
+.note{font-size:13px;color:var(--sub);margin-top:12px;padding:12px 14px;background:#f7f9fc;border-radius:8px;border:1px dashed var(--line)}
+.foot{font-size:12px;color:var(--sub);text-align:center;margin-top:26px;line-height:1.9}
+@media print{body{background:#fff;padding:0}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body><div class="wrap">
+
+<header>
+<h1>本机硬件体检报告</h1>
+<div class="meta">检测时间：2026-11-07 12:00 · 采集方式：Windows WMI + 注册表只读读取 · 华硕官网 BIOS 列表页核对</div>
+</header>
+
+<div class="card" style="border-left:5px solid #1a8a5a;background:#f2fbf6">
+<b style="color:#1a8a5a">后续更新：问题已解决（2026-11-07 21:24 实测验收）</b>
+<p style="margin:8px 0 0;font-size:14px">BIOS 已从 1663 刷到 <b>1840</b>，CPU 微码从 <b>0x129 → 0x133</b>（高于要求的 0x12F），游戏弹窗消失；内存由 4800 提升到 <b>6000 MHz</b>（XMP 生效），Secure Boot 保持关闭、启动模式未被改动，连续运行 8 小时 20 分稳定。以下为刷写前的诊断记录，保留备查。</p>
+</div>
+
+<div class="card verdict">
+<span class="tag">P0 必须做</span><h2>游戏弹出的提示属实，这台机器需要刷 BIOS</h2>
+<p>本机是 <b>Intel i5-14600KF（14 代桌面处理器）</b>，BIOS 停在 <b>1663 / 2024-08</b>，CPU 微码读出来是 <b>0x129</b>。游戏要求的是 <b>0x12F 或更新</b> 的微码，所以它拦下来了。这不是误报、不是病毒、也不是显卡或内存坏了，是 Intel 13/14 代桌面 CPU 的 Vmin Shift 电压退化问题，修复微码由主板 BIOS 提供，Windows Update 不会推送。</p>
+</div>
+
+<div class="card">
+<h2 class="sec">一、本机现状</h2>
+<table>
+<tr><th>处理器</th><td>Intel Core i5-14600KF · 14 核 / 20 线程（受影响型号范围）</td></tr>
+<tr><th>主板</th><td>ASUSTeK TX GAMING B760M WIFI（天选）· Rev 1.xx · <b>DDR5 版本</b></td></tr>
+<tr><th>当前 BIOS</th><td><b>1663</b>，日期 2024/08/08，AMI</td></tr>
+<tr><th>当前 CPU 微码</th><td class="warn">0x129（低于要求的 0x12B / 0x12F）</td></tr>
+<tr><th>内存</th><td>2 × 16GB KingBank DDR5，实际运行 <b>4800 / 4800 MHz</b> → XMP 未开</td></tr>
+<tr><th>显卡</th><td>AMD Radeon RX 6650 XT，驱动 32.0.12033.5029（2025/02/10）</td></tr>
+<tr><th>系统</th><td>Windows 10 专业版 22H2 · Build 19045</td></tr>
+<tr><th>磁盘</th><td>C: 200GB / 剩 42.3GB（21%）　D: 753.6GB / 剩 559.3GB</td></tr>
+<tr><th>电源功率 / CPU 温度</th><td>未知（本机接口读不到，不做推测）</td></tr>
+</table>
+</div>
+
+<div class="card p0">
+<h2 class="sec"><span class="lv l0">P0</span>刷 BIOS 到 1840（含 0x12F 及后续修复）</h2>
+<p>Intel 13/14 代桌面 CPU 因长期过高电压，内部时钟电路会老化，最低稳定电压逐渐抬升，表现为游戏闪退、着色器编译报「显存不足」、解压/安装报 CRC 错误、随机蓝屏。<b>微码只能阻止继续退化，不能修复已经受损的芯片</b>，所以越早刷越好。</p>
+<table class="timeline">
+<tr><th>版本</th><th>日期</th><th>官方说明要点</th></tr>
+<tr class="now"><td>1663（当前）</td><td>2024/08/15</td><td>对应微码 0x129，仅修复了高温下的高压请求</td></tr>
+<tr><td>1666 / 1805</td><td>2024/09、11</td><td>升级到 0x12B，补上空闲/轻负载时的高压请求</td></tr>
+<tr class="target"><td>1820</td><td>2025/05/27</td><td><b>升级到 0x12F</b>，正是游戏要求的最低版本</td></tr>
+<tr><td>1825 / 1836</td><td>2025/11、2026/05</td><td>继续更新 Intel 微码，增强稳定性与安全性</td></tr>
+<tr class="target"><td><b>1840（推荐）</b></td><td>2026/09/23</td><td>最新正式版：增强内存性能与系统稳定性，增加 CXMT（长鑫）颗粒兼容性，同步升级 Intel ME 16.1.40.2765</td></tr>
+</table>
+<p style="margin-top:14px">本机是金百达 DDR5 内存，1840 的内存兼容性更新顺带有用。<b>已代下载并校验完成</b>：</p>
+<ul>
+<li>文件：<code>优化包/BIOS/TX-GAMING-B760M-WIFI-ASUS-1840.zip</code>（11.5 MB，内含 CAP + BIOSRenamer）</li>
+<li>备用 CAP：<code>优化包/BIOS/1840/TX-GAMING-B760M-WIFI-ASUS-1840.CAP</code></li>
+<li>SHA256 实测 <code>6CBDFCCA…18B1E2</code> 与华硕官网公布值 <span class="ok">逐字一致</span>，包内 CAP 文件名与本机主板型号一致</li>
+<li>已核对是 DDR5 版（非 D4 SKU），两版 BIOS 不通用</li>
+</ul>
+<div class="note"><b>为什么必须你自己刷：</b>刷 BIOS 要在开机前环境里操作，台式机没有电池，刷写过程中断电/重启可能直接报废主板。下载和校验我能代做，刷写这一步必须你人在机器前完成。详见《BIOS更新执行手册》。</div>
+</div>
+
+<div class="card p1">
+<h2 class="sec"><span class="lv l1">P1</span>刷完之后再做的免费优化</h2>
+<ul>
+<li><b>先加载 Intel Default Settings</b>：刷完 BIOS 设置会全部重置，进 BIOS 选 Intel 官方默认档，关掉主板自带的「增强多核 / 解除功耗墙」类选项。别用手动降压、关核心这类偏方。</li>
+<li><b>再开 XMP</b>：现在 DDR5 只跑 4800，等于白买高频条。顺序陷阱——<b>刷 BIOS 会清空设置，XMP 必须在刷完之后设</b>，先设了也会被清掉。正确顺序：刷 BIOS → 确认版本 → 设 Intel 默认 → F10 进系统验证 → 再进 BIOS 开 XMP → F10。</li>
+<li><b>顺手确认 Intel PTT / TPM 2.0 开启</b>：为后面升 Win11 铺路。</li>
+<li><b>显卡驱动偏旧</b>：RX 6650 XT 驱动停在 2025/02，已 21 个月。等 BIOS 稳定后再更新，不要同一天连做两件改动，出问题不好定位。需要的话我可以帮你下官方离线包并校验。</li>
+</ul>
+</div>
+
+<div class="card p2">
+<h2 class="sec"><span class="lv l2">P2</span>观察项，不急</h2>
+<ul>
+<li><b>Win10 22H2 已于 2025/10/14 停止支持</b>，建议后续升 Win11；i5-14600KF 硬件完全支持。但不建议和刷 BIOS 同期进行。</li>
+<li><b>C 盘 200GB 剩 42.3GB（21%）</b>，还在安全线内，暂不用清理。真要腾空间，优先清 AppData 缓存、千牛/QQ 临时目录、CrashDumps。</li>
+<li><b>刷完仍闪退怎么办</b>：微码不修复已老化的硅片。若在 Intel 默认设置、XMP 关闭状态下仍持续崩溃，说明 CPU 可能已经受损。Intel 对受影响的 13/14 代盒装/散片型号延长了保修（最长至购买日起 5 年），整机则先找整机卖家。保留购买凭证、记下崩溃时间和错误信息再走售后。</li>
+</ul>
+</div>
+
+<div class="foot">
+数据来源：本机 Win32_Processor / Win32_BaseBoard / Win32_BIOS / Win32_PhysicalMemory、注册表 CentralProcessor\0\Update Revision；华硕中国官网 TX GAMING B760M WIFI BIOS 列表页；Intel 关于 0x12F 微码与 Vmin Shift 的现行指引。<br>
+本次为只读体检，未对系统做任何改动；下载文件仅做 SHA256 校验，未写入 U 盘、未执行刷写。
+</div>
+
+</div></body></html>
